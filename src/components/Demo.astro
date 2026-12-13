@@ -1,0 +1,17 @@
+---
+import { swash } from '../site.mjs';
+const zh = Astro.props.lang === 'zh';
+---
+<figure class="project-demo">
+  <img src={swash.image} width="1416" height="901"
+    alt={zh
+      ? 'Swash 在英文作文中标出 like learn English，并用中文解释为什么建议改成 like learning English。'
+      : 'Swash marks “like learn English” in an essay and explains in Chinese why it suggests “like learning English”.'} />
+  <figcaption>
+    <span>{zh ? 'Swash 作文批改界面' : 'Essay review in Swash'}</span>
+    <a class="text-link" href={swash.image}>
+      {zh ? '查看原图' : 'View full size'}
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+  </figcaption>
+</figure>

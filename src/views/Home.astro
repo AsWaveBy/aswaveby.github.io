@@ -1,0 +1,138 @@
+---
+import Demo from '../components/Demo.astro';
+import { email, href, plans, swash } from '../site.mjs';
+
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const project = swash[lang];
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title">{zh ? <>做些小工具，<span>解决日常难题。</span></> : 'Small tools for everyday problems.'}</h1>
+      <p class="hero-lede">{zh
+        ? 'Aswaveby 是 Hixz12 创办的独立软件工作室。我们正在开发第一款工具 Swash，帮你练习英语写作。'
+        : 'Aswaveby is an independent software studio founded by Hixz12. We’re building Swash, our first tool, to help you practice writing in English.'}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">
+          {zh ? '查看项目' : 'See the project'}
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="btn btn-secondary" href="#contact">{zh ? '联系我们' : 'Get in touch'}</a>
+      </div>
+    </div>
+
+    <div class="strata" aria-hidden="true">
+      <div class="band band-tint" style="--i:0"></div>
+      <div class="band band-cyan" style="--i:1"></div>
+      <div class="band band-sky" style="--i:2"></div>
+      <div class="band band-azure" style="--i:3"></div>
+      <div class="band band-royal" style="--i:4"></div>
+      <div class="band band-deep" style="--i:5"></div>
+      <div class="band band-navy" style="--i:6"></div>
+    </div>
+  </div>
+</section>
+
+<div class="sea-edge sea-edge-shallow">
+  <div aria-hidden="true">
+    <svg class="swell swell-back"><use href="#swell-back"/></svg>
+    <svg class="swell swell-mid"><use href="#swell-mid"/></svg>
+    <svg class="swell swell-front"><use href="#swell-front"/></svg>
+  </div>
+  <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle hidden>
+    <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+    <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg>
+    <span class="sr-only">{zh ? '暂停动画' : 'Pause animation'}</span>
+  </button>
+</div>
+
+<section class="projects" id="projects" aria-labelledby="projects-title">
+  <div class="wrap project reveal">
+    <div class="project-copy">
+      <span class="status">{project.status}</span>
+      <h2 id="projects-title">{swash.name}</h2>
+      <p class="byline">{project.description}</p>
+      <p>{zh
+        ? 'Swash 会通读你的作文，在原文中标出建议修改的地方，用中文解释原因。每一处改不改，都由你决定。'
+        : 'Swash reads your whole essay, marks passages in the draft and explains each suggestion in Chinese. You decide which edits to keep.'}</p>
+      <p class="correction" lang="en">
+        <del>like learn English</del>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        <ins>like learning English</ins>
+      </p>
+      <p>{project.availability}</p>
+      <p>
+        <a class="text-link" href={href(swash.page, lang)}>
+          {zh ? '了解 Swash' : 'More about Swash'}
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </p>
+    </div>
+    <Demo lang={lang} />
+  </div>
+</section>
+
+<div class="sea-edge sea-edge-deep" aria-hidden="true">
+  <svg class="swell swell-back"><use href="#swell-back"/></svg>
+  <svg class="swell swell-mid"><use href="#swell-mid"/></svg>
+  <svg class="swell swell-front"><use href="#swell-front"/></svg>
+</div>
+
+<section class="deep about" id="about" aria-labelledby="about-title">
+  <div class="wrap deep-columns">
+    <div class="about-head reveal">
+      <svg class="wave-mark" width="124" height="28" viewBox="0 0 124 28" aria-hidden="true">
+        <path d="M2 14a12 12 0 0 1 24 0a12 12 0 0 0 24 0a12 12 0 0 1 24 0a12 12 0 0 0 24 0a12 12 0 0 1 24 0" pathLength="1" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <h2 id="about-title" class="about-name"><span class="sr-only">{zh ? '关于' : 'About '}</span>as <span class="dot">·</span> wave <span class="dot">·</span> by</h2>
+    </div>
+    <div class="about-text reveal" style="--d:1">
+      <p>{zh
+        ? '我是 Hixz12，一名正在学写代码的化学专业学生。Swash 是我做的第一个工具。'
+        : 'I’m Hixz12, a chemistry student learning to code. Swash is the first tool I’m building.'}</p>
+      {zh
+        ? <p>Aswaveby 的名字来自 Soulostar 的曲子《<cite lang="en">As The Waves Wash Over Me</cite>》。对我来说，一个项目就是一道浪。</p>
+        : <p>Aswaveby takes its name from <cite>As The Waves Wash Over Me</cite> by Soulostar. I think of each project as a wave.</p>}
+      <p>
+        <a class="text-link" href={href('about', lang)}>
+          {zh ? '读读我的故事' : 'Read my story'}
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="deep faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap deep-columns">
+    <h2 id="faq-title">{zh ? '常见问题' : 'Common questions'}</h2>
+    <div class="questions">
+      <details>
+        <summary>{zh ? '现在可以试用 Swash 吗？' : 'Can I try Swash yet?'}</summary>
+        {zh
+          ? <p>还不行。Swash 仍在开发中，尚未确定发布日期。你可以先看看<a href="#projects">作文批改截图</a>。</p>
+          : <p>Not yet. Swash is still in development and we haven’t set a release date. You can see an <a href="#projects">example of an essay review</a>.</p>}
+      </details>
+      <details>
+        <summary>{zh ? 'Swash 的源码公开了吗？' : 'Is the Swash source code public?'}</summary>
+        {zh
+          ? <p>暂未公开。Swash 基于 ETOLucy 的 En-IntelliSense <a href={swash.upstream}>历史 MIT 版本</a>开发。<a href={swash.license}>查看 MIT 许可及版权声明</a>。</p>
+          : <p>The Swash source code is still private. We’re building on an <a href={swash.upstream}>earlier MIT-licensed version</a> of ETOLucy’s En-IntelliSense. See the <a href={swash.license}>MIT license and copyright notices</a>.</p>}
+      </details>
+      <details>
+        <summary>{zh ? '以后会收费吗？' : 'Will there be a subscription?'}</summary>
+        <p>{plans[lang]} <a href={href('pricing', lang)}>{zh ? '了解订阅计划' : 'Read about our plans'}</a></p>
+      </details>
+      <details>
+        <summary>{zh ? '用 Swash 批改作文时，谁会收到我的文字？' : 'Where does my writing go for AI feedback in Swash?'}</summary>
+        <p>{project.data}</p>
+      </details>
+      <details>
+        <summary>{zh ? '怎么联系工作室？' : 'How can I reach the studio?'}</summary>
+        <p>{zh ? '有项目、订阅计划或隐私方面的问题，请发邮件至 ' : 'For questions about projects, subscriptions or privacy, email us at '}<a href={`mailto:${email}`}>{email}</a>{zh ? '。' : '.'}</p>
+      </details>
+    </div>
+  </div>
+</section>

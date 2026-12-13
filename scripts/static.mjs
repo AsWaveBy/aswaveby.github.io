@@ -1,0 +1,74 @@
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
+import { routes } from '../src/site.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const dist = join(root, 'dist');
+const generated = [...routes.map(({ path }) => path.slice(1) + 'index.html'), 'sitemap.xml'];
+const resources = [
+  'robots.txt',
+  'assets/Aswaveby-icon-color-1024px.png',
+  'assets/Aswaveby-icon-color.svg',
+  'assets/Aswaveby-logo-color.svg',
+  'assets/Aswaveby-logo-white.svg',
+  'assets/en-intellisense/LICENSE.txt',
+  'assets/en-intellisense/demo-chinese-logic.png',
+  'assets/fonts/Figtree-OFL.txt',
+  'assets/fonts/figtree-latin-wght-normal.woff2',
+  'assets/swash/LICENSE.txt',
+  'assets/swash/demo-chinese-logic.png',
+  'assets/site.css',
+];
+const expected = new Set([...generated, ...resources]);
+
+// Refuse links in both the file and its parent directories.
+function checked(base, name, optional = false) {
+  const file = resolve(base, name);
+  if (!file.startsWith(resolve(base) + sep)) throw new Error('Invalid path: ' + name);
+  for (let target = file; target !== resolve(root); target = dirname(target)) {
+    const stat = lstatSync(target, { throwIfNoEntry: !optional });
+    if (stat && (target === file ? !stat.isFile() : !stat.isDirectory())) {
+      throw new Error('Unexpected file type: ' + target);
+    }
+  }
+  return file;
+}
+
+function copy(from, to, files) {
+  for (const name of files) {
+    const target = checked(to, name, true);
+    mkdirSync(dirname(target), { recursive: true });
+    copyFileSync(checked(from, name), target);
+  }
+}
+
+function inspect(dir) {
+  for (const item of readdirSync(dir, { withFileTypes: true })) {
+    const file = join(dir, item.name);
+    if (item.isDirectory()) inspect(file);
+    else if (!item.isFile() || !expected.has(relative(dist, file).split(sep).join('/'))) {
+      throw new Error('Unexpected build output: ' + file);
+    }
+  }
+}
+
+for (const name of generated) checked(dist, name);
+inspect(dist);
+if (process.argv.includes('--pages')) {
+  for (const name of expected) checked(dist, name);
+  // A missing destination is fine. Never overwrite local edits or unknown files.
+  for (const name of generated) {
+    const target = checked(root, name, true);
+    if (!existsSync(target)) continue;
+    const current = readFileSync(target);
+    if (current.equals(readFileSync(join(dist, name)))) continue;
+    const committed = execFileSync('git', ['show', 'HEAD:' + name], { cwd: root });
+    if (!committed.equals(current)) throw new Error('Review local changes first: ' + name);
+  }
+  copy(dist, root, generated);
+} else {
+  copy(root, dist, resources);
+}
+console.log(`${routes.length} pages, sitemap and ${resources.length} static files verified in dist.`);

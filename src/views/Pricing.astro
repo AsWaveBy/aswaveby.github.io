@@ -1,0 +1,22 @@
+---
+import { email, href, plans, swash } from '../site.mjs';
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+---
+<article class="reading">
+  <h1>{zh ? '收费与订阅计划' : 'Pricing and subscriptions'}</h1>
+  <p class="lede">{plans[lang]}</p>
+
+  <h2>{zh ? '哪些部分会收费？' : 'What would I pay for?'}</h2>
+  <p>{zh
+    ? '按目前的设想，核心代码公开后，你无需订阅就能免费使用核心软件。付费订阅只涵盖额外服务。'
+    : 'Under this plan, you could use the core software for free once we release the code. A paid subscription would cover only extra services.'}</p>
+  <p>{zh
+    ? '哪些产品会提供订阅，什么时候开放，都还没定。每档的名称、服务内容和价格也在讨论中。目前官网不接受购买。'
+    : 'We haven’t decided which products will offer subscriptions or when. We’re still working out the name, services and price for each tier. You can’t make purchases on this site.'}</p>
+
+  <h2>{zh ? '现在能用 Swash 吗？' : 'Can I use Swash today?'}</h2>
+  <span class="status">{swash[lang].status}</span>
+  <p>{swash[lang].availability} <a href={href(swash.page, lang)}>{zh ? '查看 Swash 项目详情' : 'See how Swash works'}</a></p>
+  <p>{zh ? '想了解未来的付费服务，可以写信到 ' : 'For questions about future paid services, email '}<a href={`mailto:${email}`}>{email}</a>{zh ? '。' : '.'}</p>
+</article>

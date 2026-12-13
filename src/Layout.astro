@@ -1,0 +1,193 @@
+---
+import Icons from './components/Icons.astro';
+import { email, founder, href, languages, origin, pages, studio } from './site.mjs';
+
+const { id, lang } = Astro.props;
+const zh = lang === 'zh';
+const home = id === 'home';
+const other = zh ? 'en' : 'zh';
+const [, title, description] = pages[id][lang];
+const url = origin + href(id, lang);
+const image = origin + '/assets/Aswaveby-icon-color-1024px.png';
+const crumbs = home ? [] : ['home', ...(id === 'swash' ? ['projects'] : []), id];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization', '@id': origin + '/#studio', name: 'Aswaveby',
+      url: origin + '/', logo: image, email, sameAs: [studio],
+      founder: { '@type': 'Person', name: 'Hixz12', url: founder },
+    },
+    {
+      '@type': 'WebSite', '@id': origin + '/#website', name: 'Aswaveby',
+      url: origin + '/', inLanguage: Object.values(languages),
+      publisher: { '@id': origin + '/#studio' },
+    },
+    ...(!home ? [{
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((key, index) => ({
+        '@type': 'ListItem', position: index + 1,
+        name: pages[key][lang][0], item: origin + href(key, lang),
+      })),
+    }] : []),
+  ],
+};
+---
+<!doctype html>
+<html lang={languages[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#06163E" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href={url} />
+    {Object.entries(languages).map(([key, code]) => (
+      <link rel="alternate" hreflang={code} href={origin + href(id, key)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={origin + href(id, 'en')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aswaveby" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content={zh ? 'zh_CN' : 'en_US'} />
+    <meta property="og:locale:alternate" content={zh ? 'en_US' : 'zh_CN'} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <link rel="icon" href="/assets/Aswaveby-icon-color.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/Aswaveby-icon-color-1024px.png" />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+    {home && <script is:inline>
+      // Support old bookmarks on static hosts as well as the main site.
+      if (location.pathname === '/') {
+        const url = new URL(location.href);
+        const lang = url.searchParams.get('lang');
+        if (lang === 'en' || lang === 'zh') {
+          url.pathname = lang === 'zh' ? '/zh/' : '/';
+          url.searchParams.delete('lang');
+          location.replace(url.href);
+        }
+      }
+      try {
+        if (localStorage.getItem('aswaveby-motion') === 'paused') {
+          document.documentElement.classList.add('motion-paused');
+        }
+      } catch {}
+    </script>}
+  </head>
+  <body id="top">
+    <Icons home={home} />
+    <a class="skip" href="#main">{zh ? '跳到正文' : 'Skip to content'}</a>
+    <header class="wrap nav">
+      <a class="nav-logo" href={href('home', lang)} aria-label={zh ? 'Aswaveby 首页' : 'Aswaveby home'}>
+        <picture>
+          <source srcset="/assets/Aswaveby-logo-white.svg" media="(prefers-color-scheme: dark)" />
+          <img src="/assets/Aswaveby-logo-color.svg" alt="Aswaveby" width="127" height="32" />
+        </picture>
+      </a>
+      <nav class="nav-links" aria-label={zh ? '主导航' : 'Main'}>
+        <a class="lang-toggle" lang={languages[other]} hreflang={languages[other]}
+          data-language={other} href={href(id, other)}>{zh ? 'English' : '中文'}</a>
+        <button type="button" class="menu" aria-controls="navigation" aria-label={zh ? '菜单' : 'Menu'} hidden>
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path class="open-icon" d="M2 4h16M2 10h16M2 16h16"/>
+            <path class="close-icon" d="M4 4l12 12M4 16 16 4"/>
+          </svg>
+        </button>
+        <div class="nav-items" id="navigation">
+          {['projects', 'pricing', 'about', 'contact'].map(key => (
+            <a href={href(key, lang)} aria-current={id === key ? 'page' : undefined}
+              class:list={{ 'current-section': key === 'projects' && id === 'swash' }}>
+              {pages[key][lang][0]}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="deep site-footer" id="contact" tabindex="-1">
+      <div class="wrap footer-row">
+        <a class="footer-logo" href="#top" aria-label={zh ? 'Aswaveby，返回顶部' : 'Aswaveby, back to top'}>
+          <img src="/assets/Aswaveby-logo-white.svg" alt="Aswaveby" width="111" height="28" />
+        </a>
+        <nav class="footer-links" aria-label={zh ? '联系方式和网站说明' : 'Contact and policies'}>
+          <a href={'mailto:' + email}><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>{email}</a>
+          <a href={studio}><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>{zh ? '工作室 GitHub' : 'Studio GitHub'}</a>
+          <a href={founder}>{zh ? '创始人 GitHub' : 'Founder’s GitHub'}</a>
+          {['privacy', 'terms'].map(key => <a href={href(key, lang)}>{pages[key][lang][0]}</a>)}
+        </nav>
+        <p class="copyright">© 2026 Aswaveby</p>
+      </div>
+    </footer>
+    <script is:inline>
+      const menu = document.querySelector('.menu');
+      const setMenu = open => menu.setAttribute('aria-expanded', String(open));
+      setMenu(false);
+      menu.hidden = false;
+      menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          menu.focus();
+        }
+      });
+
+      const language = document.querySelector('[data-language]');
+      function pairLink() {
+        const url = new URL(language.href);
+        url.search = location.search;
+        url.searchParams.delete('lang');
+        url.hash = location.hash;
+        language.href = url.href;
+      }
+      pairLink();
+      window.addEventListener('hashchange', pairLink);
+      try {
+        if (localStorage.getItem('aswaveby-lang') === language.dataset.language) {
+          language.classList.add('preferred');
+          language.title = language.dataset.language === 'zh' ? '上次选择的语言' : 'Previously selected language';
+        }
+      } catch {}
+      language.addEventListener('click', () => {
+        try { localStorage.setItem('aswaveby-lang', language.dataset.language); } catch {}
+      });
+    </script>
+    {home && <script is:inline>
+      const root = document.documentElement;
+      const motion = document.querySelector('[data-motion-toggle]');
+      motion.setAttribute('aria-pressed', String(root.classList.contains('motion-paused')));
+      motion.hidden = false;
+      motion.addEventListener('click', () => {
+        const paused = root.classList.toggle('motion-paused');
+        motion.setAttribute('aria-pressed', String(paused));
+        try { localStorage.setItem('aswaveby-motion', paused ? 'paused' : 'playing'); } catch {}
+      });
+      root.classList.add('js');
+      if ('IntersectionObserver' in window) {
+        const waves = new IntersectionObserver(entries => {
+          for (const entry of entries) entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+        });
+        document.querySelectorAll('.hero, .sea-edge').forEach(el => waves.observe(el));
+        const reveal = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              reveal.unobserve(entry.target);
+            }
+          }
+        });
+        document.querySelectorAll('.reveal').forEach(el => reveal.observe(el));
+        root.classList.add('observe');
+      }
+    </script>}
+  </body>
+</html>

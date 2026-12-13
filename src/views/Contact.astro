@@ -1,0 +1,18 @@
+---
+import { email, founder, href, studio } from '../site.mjs';
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+---
+<article class="reading">
+  <h1>{zh ? '联系工作室' : 'Contact the studio'}</h1>
+  <p class="lede"><a href={`mailto:${email}`}>{email}</a></p>
+  {zh ? (
+    <p>如果你想了解我们的<a href={href('projects', lang)}>项目</a>或<a href={href('pricing', lang)}>付费服务计划</a>，或是对<a href={href('privacy', lang)}>网站隐私</a>有疑问，欢迎给我们写信。</p>
+  ) : (
+    <p>Email us with questions about our <a href={href('projects', lang)}>projects</a>, <a href={href('pricing', lang)}>plans for paid services</a> or <a href={href('privacy', lang)}>privacy on this site</a>.</p>
+  )}
+
+  <h2>GitHub</h2>
+  <p><a href={studio}>{zh ? 'Aswaveby 工作室主页' : 'Aswaveby studio'}</a></p>
+  <p><a href={founder}>{zh ? '创始人 Hixz12 的个人主页' : 'Personal profile of Hixz12, our founder'}</a></p>
+</article>

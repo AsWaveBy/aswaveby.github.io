@@ -1,0 +1,40 @@
+---
+import { email, href, swash } from '../site.mjs';
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+---
+<article class="reading">
+  <h1>{zh ? '网站隐私说明' : 'Website privacy notice'}</h1>
+  <p class="lede">
+    <time datetime="2026-12-13">{zh ? '2026 年 12 月 13 日生效' : 'Effective December 13, 2026'}</time>
+  </p>
+  {zh ? (
+    <p>Aswaveby 是 Hixz12 运营的独立软件工作室。本说明仅适用于官网 aswaveby.com。想了解 Swash 如何处理草稿和 AI 批改请求，请看 <a href={href(swash.page, lang)}>Swash 项目介绍</a>。</p>
+  ) : (
+    <p>Hixz12 runs Aswaveby, an independent software studio. This notice applies only to aswaveby.com. The <a href={href(swash.page, lang)}>Swash project page</a> explains how Swash handles drafts and requests for AI feedback.</p>
+  )}
+
+  <h2>{zh ? '浏览器里保存的偏好' : 'Preferences in your browser'}</h2>
+  <p>{zh
+    ? '当你切换语言或暂停首页动画时，网站会在当前浏览器里记住你的选择。你可以在浏览器设置中清除 aswaveby.com 的网站数据，重置这些偏好。我们没有在网页中添加访问统计脚本或广告。'
+    : 'Your browser remembers your choice of language and whether you paused the homepage animations. To reset these preferences, clear the site data for aswaveby.com in your browser settings. We haven’t added analytics scripts or ads to these pages.'}</p>
+
+  <h2>{zh ? '访问请求与日志' : 'Web requests and logs'}</h2>
+  <p>{zh
+    ? '我们自行托管官网，通过 Cloudflare 提供访问。为加载页面、保护网站和排查故障，Cloudflare 和我们的服务器可能会处理你请求的网址、IP 地址等信息。'
+    : 'We host the website on our own server and use Cloudflare to deliver it. Cloudflare and our server may process the URL you request and your IP address to serve pages, protect the site and troubleshoot problems.'}</p>
+  <p>{zh
+    ? '我们已在服务器上关闭本站的常规访问日志。服务器的错误日志和 Cloudflare 的日志仍可能包含请求详情和 IP 地址。'
+    : 'We’ve disabled routine access logging for this site on our server. Server error logs and Cloudflare logs may still include request details and IP addresses.'}</p>
+
+  <h2>{zh ? '外部链接' : 'Links to other sites'}</h2>
+  <p>{zh
+    ? '打开 GitHub 等外部网站的链接后，对方会按照自己的隐私政策处理你的访问信息。'
+    : 'When you follow a link to GitHub or another website, that site handles information about your visit under its own privacy policy.'}</p>
+
+  <h2>{zh ? '联系邮件与隐私问题' : 'Email and privacy questions'}</h2>
+  <p>{zh
+    ? '如果你发来邮件，我们会用你的邮箱地址和邮件内容处理来信并回复。双方的邮件服务商会按照各自的政策处理邮件。'
+    : 'If you email us, we use your address and the contents of your message to handle your inquiry and respond. Your email provider and ours process messages under their own policies.'}</p>
+  <p>{zh ? '如有隐私问题或涉及个人信息的请求，请发邮件至 ' : 'For privacy questions or requests about your personal information, email '}<a href={`mailto:${email}`}>{email}</a>{zh ? '。' : '.'}</p>
+</article>

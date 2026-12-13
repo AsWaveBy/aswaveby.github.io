@@ -1,0 +1,37 @@
+---
+import { href, swash } from '../site.mjs';
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+---
+<article class="reading">
+  <h1>{zh ? '关于 Aswaveby' : 'About Aswaveby'}</h1>
+  <p class="lede">{zh
+    ? 'Aswaveby 是 Hixz12 创办的独立软件工作室。我们做些小工具，解决日常难题，希望这些工具能帮到美国和世界各地的用户。'
+    : 'Aswaveby is an independent software studio founded by Hixz12. We build small tools for everyday problems. We hope they’ll be useful to people in the United States and around the world.'}</p>
+  {zh ? (
+    <p>我们从英语写作练习起步，今后也会探索其他领域。我们计划把工具的核心代码免费开源，另提供<a href={href('pricing', lang)}>可选的付费服务</a>。</p>
+  ) : (
+    <p>We’re starting with English writing practice and plan to explore other fields, too. We aim to make the core of each tool free and open source and offer <a href={href('pricing', lang)}>optional paid services</a>.</p>
+  )}
+
+  <h2>{zh ? '创始人的故事' : 'A note from the founder'}</h2>
+  {zh ? (
+    <>
+      <p>我是 Hixz12，一名正在学写代码的化学专业学生。<a href={href(swash.page, lang)}>{swash.name}</a> 是我做的第一个工具。</p>
+      <p>Aswaveby 的名字来自 Soulostar 的曲子《<cite lang="en">As The Waves Wash Over Me</cite>》。对我来说，一个项目就是一道浪。</p>
+      <p>听这首曲子时，我会想到阳光下的海浪，涌上来，拂过，又退回去，像时间一样。我想在这里记下自己一路学了什么、做了什么。</p>
+      <p>我在 GitHub 上找到过不少正好用得上的工具，其中有一套邮件管理系统。看到别人把自己的想法做成工具，帮到了我，我也想把自己的想法分享出来。</p>
+      <p>我开始做 Swash，是因为写英语作文时，我总想弄明白 AI 为什么建议我换个说法。等到下次动笔，我还想翻出当时的草稿，对照修改建议，看看这次能不能自己写好。</p>
+      <p>以后我想继续学化学，试着用机器学习和深度学习做预测。也许下一个项目就和化学有关。</p>
+    </>
+  ) : (
+    <>
+      <p>I’m Hixz12, a chemistry student learning to code. <a href={href(swash.page, lang)}>{swash.name}</a> is the first tool I’m building.</p>
+      <p>Aswaveby takes its name from <cite>As The Waves Wash Over Me</cite> by Soulostar. I think of each project as a wave.</p>
+      <p>When I listen to that track, I picture waves in the sunlight, rolling in, washing over me and receding. They remind me of time passing. I want to keep a record here of what I learn and make along the way.</p>
+      <p>I’ve found plenty of useful tools on GitHub, including an email management system. Seeing how someone else’s idea could help me made me want to share my own.</p>
+      <p>I started building Swash because I wanted to understand why AI suggested changes to my English essays. The next time I sit down to write, I’d like to pull up my old draft alongside the feedback and see if I can get it right on my own.</p>
+      <p>I want to keep studying chemistry and explore how to use machine learning and deep learning to make predictions. Maybe my next project will be about chemistry.</p>
+    </>
+  )}
+</article>

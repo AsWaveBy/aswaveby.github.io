@@ -1,0 +1,43 @@
+---
+import { email, href, plans, swash } from '../site.mjs';
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+---
+<article class="reading">
+  <h1>{zh ? '网站使用条款' : 'Website terms of use'}</h1>
+  <p class="lede">
+    <time datetime="2026-12-13">{zh ? '2026 年 12 月 13 日生效' : 'Effective December 13, 2026'}</time>
+  </p>
+  <p>{zh
+    ? 'Aswaveby 是 Hixz12 运营的独立软件工作室。本条款仅适用于官网 aswaveby.com。你可以在这里了解工作室、查看项目进展并找到联系方式。'
+    : 'Hixz12 runs Aswaveby, an independent software studio. These terms apply only to aswaveby.com. You can use this site to learn about the studio, follow our projects and find ways to contact us.'}</p>
+
+  <h2>{zh ? '项目与订阅计划' : 'Projects and subscriptions'}</h2>
+  <p>{zh ? 'Swash 仍在开发中，' : 'Swash is in development. '}{swash[lang].availability}</p>
+  <p>{plans[lang]}</p>
+  {zh ? (
+    <p>官网目前不接受订单或付款。<a href={href('pricing', lang)}>订阅计划</a>中的服务内容、价格和开放时间均未确定。</p>
+  ) : (
+    <p>This site currently accepts no orders or payments. The services, prices and launch dates for the <a href={href('pricing', lang)}>proposed subscriptions</a> are still undecided.</p>
+  )}
+
+  <h2>{zh ? '网站内容与截图' : 'Site content and screenshots'}</h2>
+  <p>{zh
+    ? '网站文字、标识、图片和项目截图的权利归各自的权利人所有。Swash 截图展示的是开发中的界面。转载或改编网站内容时，请遵守相应的许可条件，必要时向权利人取得授权。'
+    : 'The text, logos, images and project screenshots on this site belong to their respective rights holders. The Swash screenshot shows a work in progress. If you republish or adapt content, follow the applicable license and obtain permission from the rights holder when required.'}</p>
+
+  <h2>{zh ? '开源许可' : 'Open-source licenses'}</h2>
+  {zh ? (
+    <p>Swash 基于 <a href={swash.upstream}>ETOLucy 的 En-IntelliSense 历史版本</a>开发。该版本采用 MIT 许可。<a href={swash.license}>Swash 的 MIT 许可全文</a>保留了 Hixz12 和 ETOLucy 的版权声明。软件许可不会自动适用于网站上的文字、标识或截图。</p>
+  ) : (
+    <p>Swash builds on <a href={swash.upstream}>an earlier MIT-licensed version of En-IntelliSense by ETOLucy</a>. The <a href={swash.license}>MIT license for Swash</a> includes copyright notices for both Hixz12 and ETOLucy. A software license does not automatically cover this website’s text, logos or screenshots.</p>
+  )}
+
+  <h2>{zh ? '外部链接' : 'Links to other sites'}</h2>
+  <p>{zh
+    ? 'GitHub 等外部网站由各自的运营者管理。访问这些网站时，适用对方的使用条款和隐私政策。'
+    : 'GitHub and other sites we link to are run by their own operators. Their terms and privacy policies apply when you visit them.'}</p>
+
+  <h2>{zh ? '联系我们' : 'Contact us'}</h2>
+  <p>{zh ? '如需咨询本条款或网站内容的使用许可，请发邮件至 ' : 'For questions about these terms or permission to reuse content, email '}<a href={`mailto:${email}`}>{email}</a>{zh ? '。' : '.'}</p>
+</article>
