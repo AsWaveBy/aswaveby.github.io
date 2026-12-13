@@ -1,6 +1,6 @@
 ---
 import Demo from '../components/Demo.astro';
-import { href, plans, swash } from '../site.mjs';
+import { href, swash } from '../site.mjs';
 
 const { lang } = Astro.props;
 const zh = lang === 'zh';
@@ -11,27 +11,26 @@ const copy = swash[lang];
   <span class="status">{copy.status}</span>
   <p class="lede">{copy.description}</p>
   <p>{zh
-    ? 'Swash 会通读你的英语作文，在原文中标出建议修改的地方，并用中文讲解原因。你可以逐条决定是否采纳。'
-    : 'Swash reads your whole essay, highlights passages in your draft and explains each suggested edit in Chinese. You choose which edits to accept.'}</p>
-  <p>{copy.availability}</p>
+    ? 'Swash 会通读你的英语作文，在原文中标出建议修改的地方，并用中文讲解原因。'
+    : 'Swash reads your whole essay and marks the spots in your draft that could be better. Each suggested edit comes with an explanation in Chinese.'}</p>
+  <p>{zh
+    ? '它还在内部开发，暂时没有下载或试用版。'
+    : 'It’s still in private development, so there’s nothing to download or try yet.'}</p>
 
   <Demo lang={lang} />
 
   <h2>{zh ? '草稿保存在哪里？' : 'Where does my writing go?'}</h2>
   <p>{copy.data}</p>
-  <p>{zh
-    ? '这个官网只展示 Swash 的截图，不接收作文，也不会调用 AI 模型。'
-    : 'This website shows a screenshot of Swash. It doesn’t accept essays or send requests to an AI model.'}</p>
 
   <h2>{zh ? 'Swash 从哪里来？' : 'Where did Swash come from?'}</h2>
   {zh ? (
-    <p>Swash 源自 ETOLucy 开发的 <a href={swash.upstream}>En-IntelliSense（现名 WriteMelo）</a>，是该项目早期 MIT 版本（134c9f9）的一个分支。这个版本已经支持全文审阅、中文讲解和逐条采纳建议。</p>
+    <p>Swash 源自 ETOLucy 开发的 <a href={swash.upstream}>En-IntelliSense（现名 WriteMelo）</a>，是该项目早期 MIT 版本（134c9f9）的一个分支。这个版本已经能审阅全文、用中文讲解修改。</p>
   ) : (
-    <p>Swash is a fork of an earlier MIT-licensed version of ETOLucy’s <a href={swash.upstream}>En-IntelliSense (now WriteMelo)</a>. That version (134c9f9) already supported full-essay review, explanations in Chinese and the option to accept edits one at a time.</p>
+    <p>Swash is a fork of an early MIT-licensed version (134c9f9) of ETOLucy’s <a href={swash.upstream}>En-IntelliSense (now WriteMelo)</a>. Most of the review itself, Chinese explanations included, already worked in that version.</p>
   )}
   <p>{zh
-    ? '我们重新设计了 Swash 的界面。切换写作格式时，已写的正文会保留。如果新建草稿会覆盖正文，Swash 会先请你确认。'
-    : 'We redesigned the interface for Swash. Switching writing formats now keeps your text intact. If starting a new draft would overwrite your work, Swash asks you to confirm first.'}</p>
+    ? '我重新设计了 Swash 的界面。切换写作格式时，已写的正文会保留。如果新建草稿会覆盖正文，Swash 会先请你确认。'
+    : 'I redesigned the interface. Switching writing formats now keeps your text, and if a new draft would overwrite your work, Swash asks first.'}</p>
   <p>{zh
     ? '「Writing flow」现在会根据审阅结果，显示还有多少处问题待修改。'
     : '“Writing flow” now shows how many issues from the review still need attention.'}</p>
@@ -40,7 +39,10 @@ const copy = swash[lang];
   <p>{copy.release}</p>
   <p><a href={swash.license}>{zh ? 'Swash 的 MIT 许可及 Hixz12 和 ETOLucy 的版权声明' : 'Swash MIT License and copyright notices for Hixz12 and ETOLucy'}</a></p>
 
-  <h2>{copy.costQuestion}</h2>
-  <p>{plans[lang]}</p>
-  <p><a href={href('pricing', lang)}>{zh ? '查看价格说明' : 'See pricing details'}</a></p>
+  <h2>{zh ? '要花钱吗？' : 'What will it cost?'}</h2>
+  {zh ? (
+    <p>核心功能会免费。不想自己配置模型的话，以后可以订阅付费版，用我托管的 AI 批改。具体看<a href={href('pricing', lang)}>价格页</a>。</p>
+  ) : (
+    <p>The core will be free. If you’d rather not set up a model yourself, paid plans will give you hosted AI feedback. The <a href={href('pricing', lang)}>pricing page</a> has the details.</p>
+  )}
 </article>

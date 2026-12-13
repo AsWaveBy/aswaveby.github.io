@@ -1,6 +1,6 @@
 ---
 import Demo from '../components/Demo.astro';
-import { email, href, plans, swash } from '../site.mjs';
+import { email, href, swash } from '../site.mjs';
 
 const { lang } = Astro.props;
 const zh = lang === 'zh';
@@ -10,16 +10,16 @@ const project = swash[lang];
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-grid">
     <div class="hero-copy">
-      <h1 id="hero-title">{zh ? <>用小工具，<span>解决日常难题。</span></> : 'Small tools for everyday problems.'}</h1>
+      <h1 id="hero-title">{zh ? <>AI 为什么<span>要改我这句话？</span></> : 'Why did AI change my sentence?'}</h1>
       <p class="hero-lede">{zh
-        ? 'Aswaveby 是 Hixz12 创办并运营的独立软件工作室。我们的第一款工具 Swash 会批改英语作文，用中文讲清每处修改的原因。'
-        : 'Hixz12 founded and runs Aswaveby, an independent software studio. Swash reviews English essays and explains in Chinese why it suggests each change. '}{project.availability}</p>
+        ? '写英语作文时，我总想问这个。我是 Hixz12，Aswaveby 是我一个人的软件工作室。我正在做的 Swash 会在草稿里标出要改的地方，用中文讲清原因。它还没正式推出。'
+        : 'I kept asking that while practicing English essays. I’m Hixz12, and Aswaveby is my one-person software studio. I’m building Swash to answer it: it marks up your draft and explains each suggested edit in Chinese. It’s not out yet.'}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href={href(swash.page, lang)}>
           {zh ? '看 Swash 如何批改' : 'See how Swash works'}
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
-        <a class="btn btn-secondary" href={href('contact', lang)}>{zh ? '联系我们' : 'Contact us'}</a>
+        <a class="btn btn-secondary" href={href('contact', lang)}>{zh ? '联系我' : 'Get in touch'}</a>
       </div>
     </div>
 
@@ -55,8 +55,8 @@ const project = swash[lang];
       <h2 id="projects-title">{swash.name}</h2>
       <p class="byline">{project.description}</p>
       <p>{zh
-        ? 'Swash 会通读你的作文，在原文中标出建议修改的地方，用中文解释原因。每一处改不改，都由你决定。'
-        : 'Swash reads your whole essay, marks passages in the draft and explains each suggestion in Chinese. You decide which edits to keep.'}</p>
+        ? '这是我实测时，Swash 给出的一条修改建议。'
+        : 'Here’s a real suggestion from one of my test runs.'}</p>
       <p>
         <a class="text-link" href={href(swash.page, lang)}>
           {zh ? '了解 Swash' : 'More about Swash'}
@@ -85,11 +85,11 @@ const project = swash[lang];
     </div>
     <div class="about-text reveal" style="--d:1">
       <p>{zh
-        ? '我是 Hixz12，一名正在学写代码的化学专业学生。Swash 是我做的第一个工具。'
-        : 'I’m Hixz12, a chemistry student learning to code. Swash is the first tool I’m building.'}</p>
+        ? '我是化学专业的学生，还在学写代码，Swash 是我动手做的第一个工具。'
+        : 'I’m a chemistry student learning to code, and Swash is my first project.'}</p>
       {zh
-        ? <p>Aswaveby 的名字来自 Soulostar 的曲子《<cite lang="en">As The Waves Wash Over Me</cite>》。对我来说，一个项目就是一道浪。</p>
-        : <p>Aswaveby takes its name from <cite>As The Waves Wash Over Me</cite> by Soulostar. I think of each project as a wave.</p>}
+        ? <p>名字取自 Soulostar 的曲子《<cite lang="en">As The Waves Wash Over Me</cite>》，我把每个项目都看作一道浪。</p>
+        : <p>The name comes from Soulostar’s track <cite>As The Waves Wash Over Me</cite>. To me, every project is a wave.</p>}
       <p>
         <a class="text-link" href={href('about', lang)}>
           {zh ? '读读我的故事' : 'Read my story'}
@@ -107,27 +107,33 @@ const project = swash[lang];
       <details>
         <summary>{zh ? '现在可以试用 Swash 吗？' : 'Can I try Swash yet?'}</summary>
         {zh
-          ? <p>还不能试用，也不能注册或下载。你可以先看看<a href="#projects">作文批改示例</a>。</p>
-          : <p>Not yet. You can’t sign up or download Swash, but you can see an <a href="#projects">example of an essay review</a>.</p>}
+          ? <p>还不行。现在能看的，只有上面那条<a href="#projects">示例批改</a>。</p>
+          : <p>Not yet. For now, the closest thing is the <a href="#projects">sample edit</a> further up the page.</p>}
       </details>
       <details>
         <summary>{zh ? 'Swash 的源码公开了吗？' : 'Is the Swash source code public?'}</summary>
-        <p>{project.release}</p>
+        <p>{zh
+          ? '还没有。仓库会在正式发布时按 MIT 许可开源，在那之前保持私有。'
+          : 'Not until launch. The repository stays private until then, and Swash will be released under the MIT License.'}</p>
         {zh
-          ? <p>Swash 源自 ETOLucy 开发的 <a href={swash.upstream}>En-IntelliSense（现名 WriteMelo）</a>，是该项目早期 MIT 版本的一个分支。<a href={swash.license}>查看 MIT 许可及双方的版权声明</a>。</p>
-          : <p>Swash is a fork of an earlier MIT-licensed version of ETOLucy’s <a href={swash.upstream}>En-IntelliSense (now WriteMelo)</a>. See the <a href={swash.license}>MIT License and both copyright notices</a>.</p>}
+          ? <p>Swash 是从 ETOLucy 开发的 <a href={swash.upstream}>En-IntelliSense（现名 WriteMelo）</a>早期 MIT 版本分出来的，所以<a href={swash.license}>许可文件</a>里同时保留了 ETOLucy 和我的版权声明。</p>
+          : <p>It started as a fork of an early MIT-licensed version of ETOLucy’s <a href={swash.upstream}>En-IntelliSense (now WriteMelo)</a>, so the <a href={swash.license}>license</a> keeps ETOLucy’s copyright notice next to mine.</p>}
       </details>
       <details>
         <summary>{project.costQuestion}</summary>
-        <p>{plans[lang]} <a href={href('pricing', lang)}>{zh ? '查看价格说明' : 'See pricing details'}</a></p>
+        {zh
+          ? <p>核心功能会免费，付费版提供托管 AI 批改，<a href={href('pricing', lang)}>详情见价格页</a>。</p>
+          : <p>The core will be free; paid plans will cover hosted AI. <a href={href('pricing', lang)}>Details on the pricing page</a>.</p>}
       </details>
       <details>
         <summary>{zh ? '用 Swash 批改作文时，谁会收到我的文字？' : 'Where does my writing go for AI feedback in Swash?'}</summary>
-        <p>{project.data}</p>
+        {zh
+          ? <p>草稿存在你自己的浏览器里，批改时，相关文字会发给你选的模型服务商。<a href={href(swash.page, lang)}>Swash 页</a>有完整说明。</p>
+          : <p>Your drafts stay on your device, and the text you send for feedback goes to the AI provider you picked. <a href={href(swash.page, lang)}>The Swash page</a> has the full picture.</p>}
       </details>
       <details>
-        <summary>{zh ? '怎么联系工作室？' : 'How can I reach the studio?'}</summary>
-        <p>{zh ? '有项目、订阅计划或隐私方面的问题，请发邮件至 ' : 'For questions about projects, subscriptions or privacy, email us at '}<a href={`mailto:${email}`}>{email}</a>{zh ? '。' : '.'}</p>
+        <summary>{zh ? '怎么联系我？' : 'How can I reach you?'}</summary>
+        <p>{zh ? '发邮件到 ' : 'Email me at '}<a href={`mailto:${email}`}>{email}</a>{zh ? ' 就行。' : '.'}</p>
       </details>
     </div>
   </div>

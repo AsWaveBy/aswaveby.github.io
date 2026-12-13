@@ -1,5 +1,5 @@
 ---
-import { email, href, plans, swash } from '../site.mjs';
+import { email, href, swash } from '../site.mjs';
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 ---
@@ -9,16 +9,14 @@ const zh = lang === 'zh';
     <time datetime="2026-12-13">{zh ? '2026 年 12 月 13 日生效' : 'Effective December 13, 2026'}</time>
   </p>
   <p>{zh
-    ? 'Aswaveby 是 Hixz12 创办并运营的独立软件工作室。本条款仅适用于官网 aswaveby.com。你可以在这里了解工作室、查看项目进展并找到联系方式。'
-    : 'Hixz12 founded and runs Aswaveby, an independent software studio. These terms apply only to aswaveby.com. You can use this site to learn about the studio, follow our projects and find ways to contact us.'}</p>
+    ? 'Aswaveby 由 Hixz12 运营。本条款仅适用于官网 aswaveby.com。你可以在这里了解工作室、查看项目进展并找到联系方式。'
+    : 'Aswaveby is an independent software studio run by Hixz12. These terms apply only to aswaveby.com. You can use this site to learn about the studio, follow our projects and find ways to contact us.'}</p>
 
   <h2>{zh ? '项目与订阅计划' : 'Projects and subscriptions'}</h2>
-  <p>{swash[lang].availability}</p>
-  <p>{plans[lang]}</p>
   {zh ? (
-    <p>官网不接收作文，也不接受注册、订单或付款。<a href={href('pricing', lang)}>查看价格说明</a>。</p>
+    <p>官网不提供任何购买，也不接收作文、注册、订单或付款。订阅计划见<a href={href('pricing', lang)}>价格页</a>。</p>
   ) : (
-    <p>This site doesn’t accept essays, registrations, orders or payments. <a href={href('pricing', lang)}>See pricing details</a>.</p>
+    <p>This site doesn’t offer anything for purchase and doesn’t accept essays, registrations, orders or payments. Planned subscriptions are described on the <a href={href('pricing', lang)}>pricing page</a>.</p>
   )}
 
   <h2>{zh ? '网站内容与截图' : 'Site content and screenshots'}</h2>

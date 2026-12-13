@@ -4,15 +4,15 @@ const { lang } = Astro.props;
 const zh = lang === 'zh';
 ---
 <article class="reading">
-  <h1>{zh ? '联系工作室' : 'Contact the studio'}</h1>
+  <h1>{zh ? '联系我' : 'Get in touch'}</h1>
   <p class="lede"><a href={`mailto:${email}`}>{email}</a></p>
   {zh ? (
-    <p>如果你对我们的<a href={href('projects', lang)}>项目</a>、<a href={href('pricing', lang)}>未来的订阅服务</a>或<a href={href('privacy', lang)}>网站隐私</a>有疑问，欢迎给我们写信。</p>
+    <p>如果你对我的<a href={href('projects', lang)}>项目</a>、<a href={href('pricing', lang)}>未来的订阅服务</a>或<a href={href('privacy', lang)}>网站隐私</a>有疑问，欢迎给我写信。</p>
   ) : (
-    <p>Email us with questions about our <a href={href('projects', lang)}>projects</a>, <a href={href('pricing', lang)}>planned subscriptions</a> or <a href={href('privacy', lang)}>privacy on this site</a>.</p>
+    <p>Email me with questions about my <a href={href('projects', lang)}>projects</a>, the <a href={href('pricing', lang)}>planned subscriptions</a> or <a href={href('privacy', lang)}>privacy on this site</a>.</p>
   )}
 
   <h2>GitHub</h2>
-  <p><a href={studio}>{zh ? 'Aswaveby 工作室主页' : 'Aswaveby studio'}</a></p>
-  <p><a href={founder}>{zh ? '创始人 Hixz12 的 GitHub 主页' : 'Hixz12, our founder, on GitHub'}</a></p>
+  <p><a href={studio}>{zh ? 'Aswaveby 工作室主页' : 'Aswaveby studio page'}</a></p>
+  <p><a href={founder}>{zh ? '我的个人主页' : 'My personal page'}</a></p>
 </article>

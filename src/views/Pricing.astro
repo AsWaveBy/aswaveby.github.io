@@ -5,21 +5,20 @@ const zh = lang === 'zh';
 ---
 <article class="reading">
   <h1>{zh ? '价格' : 'Pricing'}</h1>
-  <p class="lede">{swash[lang].availability}</p>
-  <p>{zh
-    ? '目前没有可购买的服务，官网不接受注册、订单或付款。'
-    : 'No services are for sale. This site doesn’t accept registrations, orders or payments.'}</p>
+  <p class="lede">{zh
+    ? '现在还没有东西可以买。下面是我对 Swash 收费的打算。'
+    : 'Nothing’s for sale yet. Here’s how I plan to charge for Swash once it’s out.'}</p>
 
-  <h2>{swash[lang].costQuestion}</h2>
+  <h2>{zh ? '免费的核心功能和两档订阅' : 'A free core and two optional plans'}</h2>
   <p>{plans[lang]}</p>
-  <p><a href={href(swash.page, lang)}>{zh ? '看 Swash 如何批改' : 'See how Swash works'}</a></p>
+  <p><a href={href(swash.page, lang)}>{zh ? 'Swash 能做什么' : 'What Swash does'}</a></p>
 
   <h2>{zh ? '订阅价格与税费' : 'Subscription prices and taxes'}</h2>
   <p>{zh
-    ? '开放订阅前，我们会以美元公布两档订阅的月费。'
-    : 'We’ll publish the monthly price of each plan in US dollars before subscriptions open.'}</p>
+    ? '开放订阅前，我会以美元公布两档订阅的月费。'
+    : 'I’ll publish the monthly price of each plan in US dollars before subscriptions open.'}</p>
   <p>{zh
-    ? '我们计划通过第三方销售商（merchant of record）向全球用户销售订阅。该销售商将负责处理交易及适用的销售税或增值税。'
-    : 'We plan to sell subscriptions worldwide through a merchant of record. This provider will handle transactions and any applicable sales tax or VAT.'}</p>
+    ? '我计划通过第三方销售商（merchant of record）向全球用户销售订阅，由它处理交易和适用的销售税或增值税。'
+    : 'I plan to sell subscriptions worldwide through a merchant of record, which will handle the transactions and any applicable sales tax or VAT.'}</p>
   <p>{zh ? '如有价格方面的问题，请发邮件至 ' : 'For pricing questions, email '}<a href={`mailto:${email}`}>{email}</a>{zh ? '。' : '.'}</p>
 </article>
