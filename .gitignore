@@ -1,0 +1,7 @@
+# Whitelist: only the public site is committed. Everything else stays local.
+/*
+!/.gitignore
+!/.nojekyll
+!/CNAME
+!/index.html
+!/assets/
