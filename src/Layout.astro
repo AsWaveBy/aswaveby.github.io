@@ -2,20 +2,23 @@
 import Icons from './components/Icons.astro';
 import { email, founder, href, languages, origin, pages, studio } from './site.mjs';
 
-const { id, lang } = Astro.props;
+const { id, lang, errorTitle } = Astro.props;
 const zh = lang === 'zh';
 const home = id === 'home';
 const other = zh ? 'en' : 'zh';
-const [, title, description] = pages[id][lang];
-const url = origin + href(id, lang);
-const image = origin + '/assets/Aswaveby-icon-color-1024px.png';
-const crumbs = home ? [] : ['home', ...(id === 'swash' ? ['projects'] : []), id];
-const schema = {
+const [, title, description] = id ? pages[id][lang] : [];
+const url = id && origin + href(id, lang);
+const image = `${origin}/assets/swash/share-${lang}.png`;
+const imageAlt = zh
+  ? 'Aswaveby 标志和 Swash 的英语作文修改建议，附中文解释。'
+  : 'The Aswaveby logo and a suggested edit to an English essay, explained in Chinese by Swash.';
+const crumbs = !id || home ? [] : ['home', ...(id === 'swash' ? ['projects'] : []), id];
+const schema = id && {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Organization', '@id': origin + '/#studio', name: 'Aswaveby',
-      url: origin + '/', logo: image, email, sameAs: [studio],
+      url: origin + '/', logo: origin + '/assets/Aswaveby-icon-color-1024px.png', email, sameAs: [studio],
       founder: { '@type': 'Person', name: 'Hixz12', url: founder },
     },
     {
@@ -38,32 +41,40 @@ const schema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{title ?? errorTitle}</title>
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#06163E" media="(prefers-color-scheme: dark)" />
-    <link rel="canonical" href={url} />
-    {Object.entries(languages).map(([key, code]) => (
-      <link rel="alternate" hreflang={code} href={origin + href(id, key)} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={origin + href(id, 'en')} />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Aswaveby" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={url} />
-    <meta property="og:image" content={image} />
-    <meta property="og:locale" content={zh ? 'zh_CN' : 'en_US'} />
-    <meta property="og:locale:alternate" content={zh ? 'en_US' : 'zh_CN'} />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image} />
+    {id ? (
+      <>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={url} />
+        {Object.entries(languages).map(([key, code]) => (
+          <link rel="alternate" hreflang={code} href={origin + href(id, key)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={origin + href(id, 'en')} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Aswaveby" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={url} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={imageAlt} />
+        <meta property="og:locale" content={zh ? 'zh_CN' : 'en_US'} />
+        <meta property="og:locale:alternate" content={zh ? 'en_US' : 'zh_CN'} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={image} />
+        <meta name="twitter:image:alt" content={imageAlt} />
+        <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+      </>
+    ) : <meta name="robots" content="noindex" />}
     <link rel="icon" href="/assets/Aswaveby-icon-color.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/Aswaveby-icon-color-1024px.png" />
-    <link rel="stylesheet" href="/assets/site.css" />
-    <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+    <link rel="stylesheet" href="/assets/site.css?v=20261213-swash" />
     {home && <script is:inline>
       // Support old bookmarks on static hosts as well as the main site.
       if (location.pathname === '/') {
@@ -94,7 +105,7 @@ const schema = {
       </a>
       <nav class="nav-links" aria-label={zh ? '主导航' : 'Main'}>
         <a class="lang-toggle" lang={languages[other]} hreflang={languages[other]}
-          data-language={other} href={href(id, other)}>{zh ? 'English' : '中文'}</a>
+          data-language={other} href={href(id ?? 'home', other)}>{zh ? 'English' : '中文'}</a>
         <button type="button" class="menu" aria-controls="navigation" aria-label={zh ? '菜单' : 'Menu'} hidden>
           <svg class="icon" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <path class="open-icon" d="M2 4h16M2 10h16M2 16h16"/>

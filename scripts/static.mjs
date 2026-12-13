@@ -6,19 +6,25 @@ import { routes } from '../src/site.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = join(root, 'dist');
-const generated = [...routes.map(({ path }) => path.slice(1) + 'index.html'), 'sitemap.xml'];
+const errorPages = ['404.html', 'zh/404/index.html'];
+const generated = [
+  ...routes.map(({ path }) => path.slice(1) + 'index.html'),
+  ...errorPages,
+  'sitemap.xml',
+];
 const resources = [
   'robots.txt',
   'assets/Aswaveby-icon-color-1024px.png',
   'assets/Aswaveby-icon-color.svg',
   'assets/Aswaveby-logo-color.svg',
   'assets/Aswaveby-logo-white.svg',
-  'assets/en-intellisense/LICENSE.txt',
-  'assets/en-intellisense/demo-chinese-logic.png',
   'assets/fonts/Figtree-OFL.txt',
   'assets/fonts/figtree-latin-wght-normal.woff2',
   'assets/swash/LICENSE.txt',
-  'assets/swash/demo-chinese-logic.png',
+  'assets/swash/review.png',
+  'assets/swash/share-en.png',
+  'assets/swash/share-zh.png',
+  'assets/swash/suggestion.png',
   'assets/site.css',
 ];
 const expected = new Set([...generated, ...resources]);
@@ -71,4 +77,4 @@ if (process.argv.includes('--pages')) {
 } else {
   copy(root, dist, resources);
 }
-console.log(`${routes.length} pages, sitemap and ${resources.length} static files verified in dist.`);
+console.log(`${routes.length} pages, ${errorPages.length} error pages, sitemap and ${resources.length} static files verified in dist.`);

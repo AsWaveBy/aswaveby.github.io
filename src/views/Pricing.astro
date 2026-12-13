@@ -4,19 +4,22 @@ const { lang } = Astro.props;
 const zh = lang === 'zh';
 ---
 <article class="reading">
-  <h1>{zh ? '收费与订阅计划' : 'Pricing and subscriptions'}</h1>
-  <p class="lede">{plans[lang]}</p>
-
-  <h2>{zh ? '哪些部分会收费？' : 'What would I pay for?'}</h2>
+  <h1>{zh ? '价格' : 'Pricing'}</h1>
+  <p class="lede">{swash[lang].availability}</p>
   <p>{zh
-    ? '按目前的设想，核心代码公开后，你无需订阅就能免费使用核心软件。付费订阅只涵盖额外服务。'
-    : 'Under this plan, you could use the core software for free once we release the code. A paid subscription would cover only extra services.'}</p>
-  <p>{zh
-    ? '哪些产品会提供订阅，什么时候开放，都还没定。每档的名称、服务内容和价格也在讨论中。目前官网不接受购买。'
-    : 'We haven’t decided which products will offer subscriptions or when. We’re still working out the name, services and price for each tier. You can’t make purchases on this site.'}</p>
+    ? '目前没有可购买的服务，官网不接受注册、订单或付款。'
+    : 'No services are for sale. This site doesn’t accept registrations, orders or payments.'}</p>
 
-  <h2>{zh ? '现在能用 Swash 吗？' : 'Can I use Swash today?'}</h2>
-  <span class="status">{swash[lang].status}</span>
-  <p>{swash[lang].availability} <a href={href(swash.page, lang)}>{zh ? '查看 Swash 项目详情' : 'See how Swash works'}</a></p>
-  <p>{zh ? '想了解未来的付费服务，可以写信到 ' : 'For questions about future paid services, email '}<a href={`mailto:${email}`}>{email}</a>{zh ? '。' : '.'}</p>
+  <h2>{swash[lang].costQuestion}</h2>
+  <p>{plans[lang]}</p>
+  <p><a href={href(swash.page, lang)}>{zh ? '看 Swash 如何批改' : 'See how Swash works'}</a></p>
+
+  <h2>{zh ? '订阅价格与税费' : 'Subscription prices and taxes'}</h2>
+  <p>{zh
+    ? '开放订阅前，我们会以美元公布两档订阅的月费。'
+    : 'We’ll publish the monthly price of each plan in US dollars before subscriptions open.'}</p>
+  <p>{zh
+    ? '我们计划通过第三方销售商（merchant of record）向全球用户销售订阅。该销售商将负责处理交易及适用的销售税或增值税。'
+    : 'We plan to sell subscriptions worldwide through a merchant of record. This provider will handle transactions and any applicable sales tax or VAT.'}</p>
+  <p>{zh ? '如有价格方面的问题，请发邮件至 ' : 'For pricing questions, email '}<a href={`mailto:${email}`}>{email}</a>{zh ? '。' : '.'}</p>
 </article>

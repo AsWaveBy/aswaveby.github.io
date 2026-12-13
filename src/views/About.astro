@@ -6,12 +6,15 @@ const zh = lang === 'zh';
 <article class="reading">
   <h1>{zh ? '关于 Aswaveby' : 'About Aswaveby'}</h1>
   <p class="lede">{zh
-    ? 'Aswaveby 是 Hixz12 创办的独立软件工作室。我们做些小工具，解决日常难题，希望这些工具能帮到美国和世界各地的用户。'
-    : 'Aswaveby is an independent software studio founded by Hixz12. We build small tools for everyday problems. We hope they’ll be useful to people in the United States and around the world.'}</p>
+    ? 'Aswaveby 是 Hixz12 创办并运营的独立软件工作室。我们用小工具解决日常难题。'
+    : 'Hixz12 founded and runs Aswaveby, an independent software studio. We build small tools for everyday problems.'}</p>
+  <p>{zh
+    ? '我们的第一款工具 Swash 帮助中文母语者练习英语写作。它会批改英语作文，用中文解释每处修改的原因。'
+    : 'Our first tool, Swash, helps native Chinese speakers practice writing in English. It reviews essays and explains each edit in Chinese. '}{swash[lang].availability}</p>
   {zh ? (
-    <p>我们从英语写作练习起步，今后也会探索其他领域。我们计划把工具的核心代码免费开源，另提供<a href={href('pricing', lang)}>可选的付费服务</a>。</p>
+    <p>Swash 正式发布时将开源，核心功能免费。届时你可以自行配置 AI 模型，服务商可能另行收费。我们也计划提供<a href={href('pricing', lang)}>两档可选的月付订阅</a>，由我们托管 AI 批改，月费包含模型用量费用。</p>
   ) : (
-    <p>We’re starting with English writing practice and plan to explore other fields, too. We aim to make the core of each tool free and open source and offer <a href={href('pricing', lang)}>optional paid services</a>.</p>
+    <p>The core of Swash will be free and open source. You’ll be able to connect your own AI model, and your provider may charge you. We also plan to offer <a href={href('pricing', lang)}>two optional monthly subscriptions</a> for hosted AI feedback, with model usage included.</p>
   )}
 
   <h2>{zh ? '创始人的故事' : 'A note from the founder'}</h2>

@@ -2,16 +2,31 @@
 import { swash } from '../site.mjs';
 const zh = Astro.props.lang === 'zh';
 ---
-<figure class="project-demo">
-  <img src={swash.image} width="1416" height="901"
-    alt={zh
-      ? 'Swash 在英文作文中标出 like learn English，并用中文解释为什么建议改成 like learning English。'
-      : 'Swash marks “like learn English” in an essay and explains in Chinese why it suggests “like learning English”.'} />
-  <figcaption>
-    <span>{zh ? 'Swash 作文批改界面' : 'Essay review in Swash'}</span>
-    <a class="text-link" href={swash.image}>
-      {zh ? '查看原图' : 'View full size'}
+<div class="demo">
+  <figure class="project-demo">
+    <img src={swash.preview} width="840" height="438"
+      alt={zh
+        ? "Swash 建议把“I didn't wrote down the time.”改成“I didn't write down the time.”，并用中文解释原因。"
+        : "Swash suggests changing “I didn't wrote down the time.” to “I didn't write down the time.” and explains why in Chinese."} />
+    <figcaption>
+      <span>{zh ? 'Swash 开发界面中的一条建议' : 'Grammar feedback in a development build of Swash'}</span>
+      <a class="text-link" href={swash.image}>
+        {zh ? '查看原图' : 'View full size'}
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </figcaption>
+  </figure>
+  <div class="demo-example">
+    <p>{zh
+      ? '这篇示例作文里，作者第一次做化学实验，忘了记下变色所用的时间。'
+      : 'In this sample essay, a student forgets to time a color change during their first chemistry experiment.'}</p>
+    <p class="correction" lang="en">
+      <del><span class="sr-only">Original wording, </span>didn't wrote</del>
       <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-    </a>
-  </figcaption>
-</figure>
+      <ins><span class="sr-only">Suggested wording, </span>didn't write</ins>
+    </p>
+    {zh
+      ? <p><em lang="en">didn't</em> 已经表示过去，后面的动词用原形 <em lang="en">write</em>。你可以只采纳这一处修改，也可以保留原句。</p>
+      : <p><em>Didn't</em> already marks the past tense, so the verb stays in its base form, <em>write</em>. You can accept just this edit or keep the original sentence.</p>}
+  </div>
+</div>

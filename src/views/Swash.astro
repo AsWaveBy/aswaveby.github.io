@@ -10,24 +10,12 @@ const copy = swash[lang];
   <h1>{swash.name}</h1>
   <span class="status">{copy.status}</span>
   <p class="lede">{copy.description}</p>
+  <p>{zh
+    ? 'Swash 会通读你的英语作文，在原文中标出建议修改的地方，并用中文讲解原因。你可以逐条决定是否采纳。'
+    : 'Swash reads your whole essay, highlights passages in your draft and explains each suggested edit in Chinese. You choose which edits to accept.'}</p>
   <p>{copy.availability}</p>
 
   <Demo lang={lang} />
-
-  <h2>{zh ? '一句话可以怎么改？' : 'How does Swash suggest an edit?'}</h2>
-  <p>{zh
-    ? '图里的作文写的是为什么要学英语。Swash 结合全文，在原文中标出可以改进的地方，用中文解释每条建议。'
-    : 'The essay above is about why learning English matters. Swash reads the whole draft for context, marks passages in the text and explains each suggestion in Chinese.'}</p>
-  <p class="correction" lang="en">
-    <del>like learn English</del>
-    <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-    <ins>like learning English</ins>
-  </p>
-  {zh ? (
-    <p>这里说的是喜欢做某件事，<em lang="en">like</em> 后面可以接动名词 <em lang="en">learning</em>。你可以只采纳这一处修改，也可以保留原句。</p>
-  ) : (
-    <p>Here, the writer enjoys an activity, so Swash suggests the <em>-ing</em> form after <em>like</em>. You can accept just this change or keep your wording.</p>
-  )}
 
   <h2>{zh ? '草稿保存在哪里？' : 'Where does my writing go?'}</h2>
   <p>{copy.data}</p>
@@ -35,15 +23,24 @@ const copy = swash[lang];
     ? '这个官网只展示 Swash 的截图，不接收作文，也不会调用 AI 模型。'
     : 'This website shows a screenshot of Swash. It doesn’t accept essays or send requests to an AI model.'}</p>
 
-  <h2>{zh ? '源码与许可' : 'Source code and license'}</h2>
+  <h2>{zh ? 'Swash 从哪里来？' : 'Where did Swash come from?'}</h2>
   {zh ? (
-    <p>我们基于 ETOLucy 的 <a href={swash.upstream}>En-IntelliSense 历史版本（134c9f9）</a>开发 Swash。该版本采用 MIT 许可。</p>
+    <p>Swash 源自 ETOLucy 开发的 <a href={swash.upstream}>En-IntelliSense（现名 WriteMelo）</a>，是该项目早期 MIT 版本（134c9f9）的一个分支。这个版本已经支持全文审阅、中文讲解和逐条采纳建议。</p>
   ) : (
-    <p>We’re building Swash on an <a href={swash.upstream}>earlier version of ETOLucy’s En-IntelliSense (134c9f9)</a> licensed under MIT.</p>
+    <p>Swash is a fork of an earlier MIT-licensed version of ETOLucy’s <a href={swash.upstream}>En-IntelliSense (now WriteMelo)</a>. That version (134c9f9) already supported full-essay review, explanations in Chinese and the option to accept edits one at a time.</p>
   )}
-  <p><a href={swash.license}>{zh ? 'Swash 的 MIT 许可和版权声明' : 'Swash MIT license and copyright notices'}</a></p>
+  <p>{zh
+    ? '我们重新设计了 Swash 的界面。切换写作格式时，已写的正文会保留。如果新建草稿会覆盖正文，Swash 会先请你确认。'
+    : 'We redesigned the interface for Swash. Switching writing formats now keeps your text intact. If starting a new draft would overwrite your work, Swash asks you to confirm first.'}</p>
+  <p>{zh
+    ? '「Writing flow」现在会根据审阅结果，显示还有多少处问题待修改。'
+    : '“Writing flow” now shows how many issues from the review still need attention.'}</p>
 
-  <h2>{zh ? '以后会收费吗？' : 'Will there be a charge?'}</h2>
-  <p>{plans[lang]}{zh ? '是否会为 Swash 提供付费服务还没确定。' : ' We haven’t decided whether to offer paid services for Swash.'}</p>
-  <p><a href={href('pricing', lang)}>{zh ? '查看工作室的订阅计划' : 'See the studio’s subscription plans'}</a></p>
+  <h2>{zh ? '源码与许可' : 'Source code and license'}</h2>
+  <p>{copy.release}</p>
+  <p><a href={swash.license}>{zh ? 'Swash 的 MIT 许可及 Hixz12 和 ETOLucy 的版权声明' : 'Swash MIT License and copyright notices for Hixz12 and ETOLucy'}</a></p>
+
+  <h2>{copy.costQuestion}</h2>
+  <p>{plans[lang]}</p>
+  <p><a href={href('pricing', lang)}>{zh ? '查看价格说明' : 'See pricing details'}</a></p>
 </article>

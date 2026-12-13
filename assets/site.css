@@ -255,14 +255,16 @@ a {
   align-items: center;
   justify-content: center;
   gap: var(--sp-2);
-  height: 48px;
+  min-height: 48px;
+  max-width: 100%;
   padding: 0 var(--sp-4);
   border-radius: var(--r-control);
   border: 1px solid transparent;
   font: inherit;
   font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;
+  text-align: center;
+  overflow-wrap: anywhere;
   transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out;
 }
 
@@ -323,7 +325,7 @@ a {
 
 @media (max-width: 479px) {
   .hero-actions { gap: var(--sp-2); margin-top: var(--sp-4); }
-  .btn { padding-inline: var(--sp-3); }
+  .hero-actions .btn { flex-grow: 1; padding-inline: var(--sp-3); }
 }
 
 @media (min-width: 960px) {
@@ -342,18 +344,19 @@ a {
 /* Strata: layers of water, crest to floor, bleeding off the right edge */
 .strata {
   grid-column: content-start / full-end;
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: var(--sp-2);
-  --u: 0.42;
 }
 
 @media (max-width: 639px) {
-  .strata { gap: var(--sp-1); }
+  /* Keep the moving sea edge in view without pushing Swash below the fold. */
+  .hero { padding-block: var(--sp-4); }
+  .hero-lede { margin-top: var(--sp-3); }
 }
 
 @media (min-width: 640px) {
-  .strata { --u: 0.8; }
+  .strata { display: flex; --u: 0.8; }
 }
 
 @media (min-width: 960px) {
@@ -577,11 +580,19 @@ h2 {
   border: 2px solid var(--brand);
 }
 
-.correction, .source-links, .project-demo figcaption {
+.source-links, .project-demo figcaption {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--sp-2);
+}
+.correction {
+  display: grid;
+  grid-template-columns: minmax(0, auto) auto minmax(0, auto);
+  justify-content: start;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--ink-2);
 }
 .correction del { text-decoration-thickness: 1px; }
 .correction ins { color: var(--ink); font-weight: 600; text-decoration-color: var(--brand); text-underline-offset: 4px; }
@@ -590,9 +601,19 @@ h2 {
 .source-links a, .text-link { font-weight: 600; }
 .source-links a:hover, .text-link:hover { color: var(--link-hover); }
 
+.demo {
+  width: min(100%, 28rem);
+  min-width: 0;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.demo-example { margin-top: var(--sp-4); }
+.demo-example p { text-wrap: pretty; }
+.demo-example p + p { margin-top: var(--sp-2); }
 .project-demo {
   position: relative;
-  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   margin: 0;
   font-size: 14px;
   line-height: 20px;
@@ -604,9 +625,11 @@ h2 {
   border: 1px solid var(--line-strong);
 }
 .project-demo figcaption {
-  margin-top: var(--sp-3);
+  margin-top: var(--sp-2);
   justify-content: space-between;
 }
+.project-demo figcaption span { flex: 1 1 14em; }
+.project-demo .text-link { min-height: 44px; }
 
 .text-link {
   display: inline-flex;
@@ -618,12 +641,12 @@ h2 {
 .text-link .icon { width: 18px; height: 18px; }
 .text-link:hover { text-decoration: underline; }
 
-/* Make the full screenshot clickable with one keyboard stop. */
+/* Extend the single link over just the image row, regardless of the preview ratio. */
 .project-demo .text-link::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
-  aspect-ratio: 1416 / 901;
+  grid-row: 1 / 2;
+  inset: 0;
   cursor: zoom-in;
 }
 .project-demo:focus-within img { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -631,8 +654,7 @@ h2 {
 @media (max-width: 479px) {
   .project h2 { font-size: 26px; line-height: 34px; }
   .project-copy .byline { font-size: 14px; line-height: 22px; }
-  .correction { font-size: 14px; }
-  .correction, .source-links { gap: var(--sp-1) var(--sp-2); }
+  .source-links { gap: var(--sp-1) var(--sp-2); }
   .correction .icon { width: 16px; }
 }
 
@@ -663,6 +685,7 @@ h2 {
   gap: var(--sp-4);
 }
 .about-head .wave-mark { color: var(--accent); margin-bottom: var(--sp-4); }
+.about-name { margin-top: var(--sp-2); color: var(--on-deep-2); font-weight: 500; }
 .about-name .dot { color: var(--accent); }
 
 .about-text {
@@ -835,7 +858,8 @@ main { flex: 1; }
 .reading p, .reading ul { margin-top: var(--sp-3); text-wrap: pretty; }
 .reading p { line-height: 1.75; }
 .reading .lede { font-size: 19px; color: var(--ink-2); line-height: 1.55; }
-.reading .project-demo { margin-block: var(--sp-5); }
+.reading .demo { margin-block: var(--sp-5); }
+.reading .demo-example p:first-child { margin-top: 0; }
 .reading a:not(.btn):hover { color: var(--link-hover); }
 .reading .status { margin-top: var(--sp-3); }
 .reading h2 .status { margin: 0 0 0 var(--sp-2); vertical-align: middle; }

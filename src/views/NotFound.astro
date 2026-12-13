@@ -1,0 +1,17 @@
+---
+import Layout from '../Layout.astro';
+import { href } from '../site.mjs';
+
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const heading = zh ? '找不到这个页面' : 'Page not found';
+---
+<Layout lang={lang} errorTitle={`404 · ${heading} · Aswaveby`}>
+  <article class="reading">
+    <h1>404 · {heading}</h1>
+    <p class="lede">{zh
+      ? '网址可能有误，或者你打开的链接已经失效。'
+      : 'The address may be incorrect or the link may be out of date.'}</p>
+    <p><a class="btn btn-primary" href={href('home', lang)}>{zh ? '返回首页' : 'Back to the homepage'}</a></p>
+  </article>
+</Layout>
