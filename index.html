@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aswaveby · Independent software studio</title>
-  <meta name="description" content="Hixz12 runs Aswaveby, an independent software studio. The first project is a planned adaptation of ETOLucy’s En-IntelliSense for English writing practice.">
+  <title>Aswaveby · Hixz12’s independent software studio</title>
+  <meta name="description" content="Hixz12 runs Aswaveby, an independent software studio. See how Swash, an English writing tool in development, explains suggested edits in Chinese.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#06163E" media="(prefers-color-scheme: dark)">
@@ -12,8 +12,8 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Aswaveby">
-  <meta property="og:title" content="Aswaveby · Independent software studio">
-  <meta property="og:description" content="Hixz12 runs Aswaveby, an independent software studio. The first project is a planned adaptation of ETOLucy’s En-IntelliSense for English writing practice.">
+  <meta property="og:title" content="Aswaveby · Hixz12’s independent software studio">
+  <meta property="og:description" content="Hixz12 runs Aswaveby, an independent software studio. See how Swash, an English writing tool in development, explains suggested edits in Chinese.">
   <meta property="og:url" content="https://aswaveby.com/">
   <meta property="og:image" content="https://aswaveby.com/assets/Aswaveby-icon-color-1024px.png">
   <meta property="og:locale" content="en_US">
@@ -365,7 +365,7 @@
       color: var(--ink-2);
       font-size: 18px;
       line-height: 28px;
-      text-wrap: pretty;
+      text-wrap: balance;
     }
 
     .hero-actions {
@@ -649,7 +649,7 @@
     .correction del { text-decoration-thickness: 1px; }
     .correction ins { color: var(--ink); font-weight: 600; text-decoration-color: var(--brand); text-underline-offset: 4px; }
     .correction .icon { color: var(--link); }
-    .source-links { margin-top: var(--sp-4); column-gap: var(--sp-4); }
+    .source-links { margin-top: var(--sp-4); column-gap: var(--sp-4); font-size: 14px; }
     .source-links a, .text-link { font-weight: 600; }
     .source-links a:hover, .text-link:hover { color: var(--link-hover); }
 
@@ -675,6 +675,7 @@
       display: inline-flex;
       align-items: center;
       gap: var(--sp-1);
+      font-size: 16px;
       text-decoration: none;
     }
     .text-link .icon { width: 18px; height: 18px; }
@@ -685,7 +686,7 @@
       content: "";
       position: absolute;
       inset: 0 0 auto;
-      aspect-ratio: 1418 / 902;
+      aspect-ratio: 1416 / 901;
       cursor: zoom-in;
     }
     .project-demo:focus-within img { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -693,7 +694,8 @@
     @media (max-width: 479px) {
       .project h2 { font-size: 26px; line-height: 34px; }
       .project-copy .byline { font-size: 14px; line-height: 22px; }
-      .correction, .source-links { font-size: 14px; gap: var(--sp-1) var(--sp-2); }
+      .correction { font-size: 14px; }
+      .correction, .source-links { gap: var(--sp-1) var(--sp-2); }
       .correction .icon { width: 16px; }
     }
 
@@ -859,6 +861,10 @@
       .footer-links { margin-left: auto; }
     }
 
+    @media (min-width: 800px) and (max-width: 959px) {
+      .footer-row, .footer-links { column-gap: var(--sp-3); }
+    }
+
     .deep ::selection { background: var(--accent); color: var(--deep); }
 
     /* ---------- Chinese ---------- */
@@ -918,7 +924,7 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title" data-i18n="heroTitle">Small tools for everyday problems.</h1>
-          <p class="hero-lede" data-i18n="heroLede">I’m Hixz12. I run Aswaveby, an independent software studio. I plan to adapt En-IntelliSense so I can revisit my English drafts and understand each correction.</p>
+          <p class="hero-lede" data-i18n="heroLede">I’m Hixz12. I run Aswaveby, an independent software studio.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects">
               <span data-i18n="heroBrowse">See the project</span>
@@ -956,28 +962,29 @@
     <section class="projects" id="projects" aria-labelledby="projects-title">
       <div class="wrap project reveal">
         <div class="project-copy">
-          <span class="status" data-i18n="projectStatus">Planned adaptation</span>
-          <h2 id="projects-title" data-i18n="projectTitle">English writing practice</h2>
-          <p class="byline" data-i18n="projectByline">Based on En-IntelliSense by ETOLucy</p>
-          <p data-i18n="projectWhy">I chose En-IntelliSense because it marks the exact words in a draft and explains the suggested changes in Chinese.</p>
+          <span class="status" data-i18n="projectStatus">In development</span>
+          <h2 id="projects-title">Swash</h2>
+          <p class="byline" data-i18n="projectByline">English writing practice for native Chinese speakers</p>
+          <p data-i18n="projectReview">This essay is about why learning English matters. Swash reads the whole draft to understand the writer’s point, marks phrases in the text and explains each suggestion in Chinese.</p>
           <p class="correction" lang="en">
             <del>like learn English</del>
             <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             <ins>like learning English</ins>
           </p>
-          <p data-i18n="projectExample">In the original screenshot, the coach explains that <em>like</em> can take an <em>-ing</em> form or an infinitive. It suggests <em>learning</em> here.</p>
-          <p data-i18n="projectPlan">I want to revisit a draft, try the sentence again on my own, then compare it with the feedback.</p>
+          <p data-i18n="projectExample">Here, Swash suggests the <em>-ing</em> form after <em>like</em>. You can apply just that change or keep your wording.</p>
+          <p data-i18n="projectAvailability">Swash has no public release, trial or download yet.</p>
+          <p data-i18n="projectOrigin">Aswaveby is building Swash on an MIT-licensed version of ETOLucy’s En-IntelliSense.</p>
           <div class="source-links">
-            <a href="https://github.com/ETOLucy/WriteMelo/tree/134c9f9d17097f165a942c59c743c38755ab4ef3" data-i18n="sourceLink">Original on GitHub (134c9f9)</a>
-            <a href="assets/en-intellisense/LICENSE.txt" data-i18n="licenseLink">MIT license for this version</a>
+            <a href="https://github.com/ETOLucy/WriteMelo/tree/134c9f9d17097f165a942c59c743c38755ab4ef3" data-i18n="sourceLink">Original code (134c9f9)</a>
+            <a href="assets/en-intellisense/LICENSE.txt" data-i18n="licenseLink">Original MIT license</a>
           </div>
         </div>
         <figure class="project-demo">
-          <img src="assets/en-intellisense/demo-chinese-logic.png" width="1418" height="902" data-i18n-alt="demoAlt"
-               alt="En-IntelliSense highlights five passages in an English essay. Its writing coach suggests changing “like learn English” to “like learning English”.">
+          <img src="assets/swash/demo-chinese-logic.png" width="1416" height="901" data-i18n-alt="demoAlt"
+               alt="Swash marks five passages in an English essay. The coach explains in Chinese why it suggests changing “like learn English” to “like learning English”.">
           <figcaption>
-            <span data-i18n="demoCredit">Original En-IntelliSense screenshot by ETOLucy</span>
-            <a class="text-link" href="assets/en-intellisense/demo-chinese-logic.png">
+            <span data-i18n="demoCredit">Essay review in Swash</span>
+            <a class="text-link" href="assets/swash/demo-chinese-logic.png">
               <span data-i18n="demoOpen">View full size</span>
               <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
@@ -1002,13 +1009,13 @@
             <h2 id="about-title" class="about-name"><span class="sr-only" data-i18n="aboutLabel">About </span>as <span class="dot">·</span> wave <span class="dot">·</span> by</h2>
           </div>
           <div class="about-text reveal" style="--d:1">
-            <p data-i18n="aboutP1">I’m Hixz12, a chemistry student learning to code. For my first project, I’m planning to adapt ETOLucy’s En-IntelliSense to help me practice writing essays in English.</p>
+            <p data-i18n="aboutP1">I’m Hixz12, a chemistry student learning to code. Swash is the first tool I’m building.</p>
             <p data-i18n="aboutP2">Aswaveby takes its name from <cite>As The Waves Wash Over Me</cite> by Soulostar. I think of each project as a wave.</p>
             <details class="story">
               <summary data-i18n="storyTitle">More of my story</summary>
               <p data-i18n="aboutP3">When I listen to that track, I picture waves in the sunlight, rolling in, washing over me and receding. They remind me of time passing. I want to keep a record here of what I learn and make along the way.</p>
               <p data-i18n="aboutP4">I’ve found plenty of useful tools on GitHub, including an email management system. Seeing how someone else’s idea could help me made me want to share my own.</p>
-              <p data-i18n="aboutP5">When AI suggests a different way to phrase something in an essay, I want to know what was wrong with my sentence. The next time I sit down to write, I’d like to pull up my old draft alongside the feedback and see if I can get it right on my own.</p>
+              <p data-i18n="aboutP5">I started building Swash because I wanted to understand why AI suggested changes to my English essays. The next time I sit down to write, I’d like to pull up my old draft alongside the feedback and see if I can get it right on my own.</p>
               <p data-i18n="aboutP6">I want to keep studying chemistry and explore how to use machine learning and deep learning to make predictions. Maybe my next project will be about chemistry.</p>
             </details>
           </div>
@@ -1016,16 +1023,16 @@
 
         <ul class="principles">
           <li class="reveal" style="--d:0">
-            <h3 data-i18n="pr1Title">Open source</h3>
-            <p data-i18n="pr1Body">I’d like to share the core code so others can study it and adapt it to their needs.</p>
+            <h3 data-i18n="pr1Title">Sharing the code</h3>
+            <p data-i18n="pr1Body">I hope to share the core of each tool so others can learn from it and adapt it.</p>
           </li>
           <li class="reveal" style="--d:1">
             <h3 data-i18n="pr2Title">One need at a time</h3>
-            <p data-i18n="pr2Body">I start with something I find myself doing often, like revising an English essay.</p>
+            <p data-i18n="pr2Body">I start with a task I do often and look for one part I can make easier.</p>
           </li>
           <li class="reveal" style="--d:2">
             <h3 data-i18n="pr3Title">Optional services</h3>
-            <p data-i18n="pr3Body">I’m considering paid extras for people who want them. I haven’t set any prices.</p>
+            <p data-i18n="pr3Body">I may offer optional paid services in the future.</p>
           </li>
         </ul>
       </div>
@@ -1036,20 +1043,20 @@
         <h2 id="faq-title" data-i18n="faqTitle">Common questions</h2>
         <div class="questions">
           <details>
-            <summary data-i18n="useQuestion">Can I try the tool yet?</summary>
-            <p data-i18n="useAnswer">I’m still planning the adaptation. It has no final name or public release yet. The screenshot shows ETOLucy’s original tool.</p>
+            <summary data-i18n="useQuestion">When can I try Swash, and what will it cost?</summary>
+            <p data-i18n="useAnswer">I haven’t set a release date or prices. For now, you can see the current interface in the <a href="#projects">project screenshot</a>. I may offer optional paid services in the future.</p>
           </details>
           <details>
-            <summary data-i18n="codeQuestion">Where can I find the source code?</summary>
-            <p data-i18n="codeAnswer">The <a href="#projects">project section</a> links to the historical MIT version of En-IntelliSense. The project is now called WriteMelo and its main branch uses GPL-3.0. My adaptation’s code isn’t public, and I haven’t chosen a license for it.</p>
+            <summary data-i18n="codeQuestion">Is the Swash source code public?</summary>
+            <p data-i18n="codeAnswer">Swash uses the <a href="assets/swash/LICENSE.txt">MIT license</a>, but its source code is still private. The code linked above is the earlier version of En-IntelliSense by ETOLucy that Swash builds on.</p>
           </details>
           <details>
-            <summary data-i18n="priceQuestion">Will it cost anything?</summary>
-            <p data-i18n="priceAnswer">I’d like to keep the core free and open source. I’m still deciding whether to offer any paid services.</p>
+            <summary data-i18n="dataQuestion">Where does my writing go in Swash?</summary>
+            <p data-i18n="dataAnswer">Swash saves drafts in the browser you use to write them. For AI review, you configure a model separately. Swash sends the relevant text to the provider you choose, who may charge for model use.</p>
           </details>
           <details>
             <summary data-i18n="contactQuestion">How can I get in touch?</summary>
-            <p data-i18n="contactAnswer">Email me at <a href="mailto:hello@aswaveby.com">hello@aswaveby.com</a>. I’d love to hear how you practice writing.</p>
+            <p data-i18n="contactAnswer">Email me at <a href="mailto:hello@aswaveby.com">hello@aswaveby.com</a> with questions about my projects or an everyday problem you’d like to solve.</p>
           </details>
         </div>
       </div>
@@ -1066,16 +1073,20 @@
           <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
           hello@aswaveby.com
         </a>
+        <a href="https://github.com/AsWaveBy">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+          <span data-i18n="studioProfile">Studio GitHub</span>
+        </a>
         <a href="https://github.com/Hixz12-ASW">
           <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-          <span data-i18n="profile">My GitHub profile</span>
+          <span data-i18n="profile">My GitHub</span>
         </a>
       </nav>
       <p class="copyright">© 2026 Aswaveby</p>
     </div>
     <details class="wrap privacy">
       <summary data-i18n="privacyTitle">Privacy on this page</summary>
-      <p data-i18n="privacyBody">This page saves your language and animation preferences in your browser. It uses no analytics or ads. The site is hosted on GitHub Pages, which may log visits, including IP addresses. GitHub, other sites and email providers handle your data under their own policies. This notice covers only the homepage.</p>
+      <p data-i18n="privacyBody">This page saves your language and animation preferences in your browser. It uses no analytics or ads. We host this site on our own server and use Cloudflare to deliver it. Our server and Cloudflare may log requests, including IP addresses. External sites and email providers handle your data under their own policies. This notice covers only the homepage.</p>
     </details>
   </footer>
 
@@ -1084,8 +1095,8 @@
       // Chinese text. The English is the HTML above, so every string is written once per language.
       // Keys match the text, accessible labels and image descriptions below.
       var ZH = {
-        title: 'Aswaveby · 独立软件工作室',
-        description: 'Aswaveby 是 Hixz12 的独立软件工作室。第一个项目还在筹备中，计划基于 ETOLucy 的 En-IntelliSense 二次开发，用来练习英语写作。',
+        title: 'Aswaveby · Hixz12 的独立软件工作室',
+        description: 'Aswaveby 是 Hixz12 的独立软件工作室。看看正在开发的英语写作工具 Swash 如何标出原文中的问题，用中文解释修改建议。',
         skip: '跳到正文',
         navLabel: '主导航',
         navProjects: '项目',
@@ -1093,52 +1104,53 @@
         navFaq: '常见问题',
 
         heroTitle: '做些小工具，<br>解决日常难题。',
-        heroLede: '我是 Hixz12，Aswaveby 是我的独立软件工作室。我想保留英语作文的草稿，弄懂每一处修改，所以打算基于 En-IntelliSense 做一款写作练习工具。',
+        heroLede: '我是 Hixz12，Aswaveby 是我的独立软件工作室。',
         heroBrowse: '看看项目',
         heroContact: '联系我',
 
-        projectStatus: '二开筹备中',
-        projectTitle: '英语写作练习',
-        projectByline: '计划基于 ETOLucy 的 En-IntelliSense 二次开发',
-        projectWhy: '我选中 En-IntelliSense，是因为它能直接在作文里标出需要修改的词句，给出建议，还会用中文解释原因。',
-        projectExample: '原版截图里的第一条建议就解释了，like 后面可以接动名词或不定式，这里用 learning 更自然。',
-        projectPlan: '我想把草稿留着，过一阵再翻出来，先自己试着重写一句，然后对照当时的反馈，看看这次有没有写对。',
-        sourceLink: '原版源码（134c9f9）',
-        licenseLink: '该版本的 MIT 许可',
-        demoAlt: 'En-IntelliSense 在英语作文中标出了五处表达。右侧的写作助手建议把 “like learn English” 改为 “like learning English”。',
-        demoCredit: 'ETOLucy 的 En-IntelliSense 原版截图',
+        projectStatus: '开发中',
+        projectByline: '给中文母语者的英语写作练习工具',
+        projectReview: '图里的作文写的是为什么要学英语。Swash 先读完整篇草稿，理解你想表达的观点，再标出原文中的问题，用中文解释每条修改建议。',
+        projectExample: '在这句话里，Swash 建议在 <em>like</em> 后面用 <em>learning</em>。你可以只采纳这一处修改，也可以保留原句。',
+        projectAvailability: 'Swash 尚未公开发布，暂不提供试用或下载。',
+        projectOrigin: 'Aswaveby 基于 ETOLucy 的 En-IntelliSense 历史版本开发 Swash。该版本采用 MIT 许可。',
+        sourceLink: '原作源码（134c9f9）',
+        licenseLink: '原作的 MIT 许可',
+        demoAlt: 'Swash 在英语作文中标出了五处表达。右侧的写作助手用中文解释为什么建议把 “like learn English” 改为 “like learning English”。',
+        demoCredit: 'Swash 作文审阅界面',
         demoOpen: '查看原图',
 
         aboutLabel: '关于 ',
-        aboutP1: '我是 Hixz12，一名正在学写代码的化学专业学生。我的第一个项目还在筹备中。我打算在 ETOLucy 的 En-IntelliSense 基础上做一款工具，帮我练习写英语作文。',
+        aboutP1: '我是 Hixz12，一名正在学写代码的化学专业学生。Swash 是我做的第一个工具。',
         aboutP2: 'Aswaveby 的名字来自 Soulostar 的曲子《As The Waves Wash Over Me》。对我来说，一个项目就是一道浪。',
         aboutP3: '听这首曲子时，我会想到阳光下的海浪，涌上来，拂过，又退回去，像时间一样。我想在这里记下自己一路学了什么、做了什么。',
         aboutP4: '我在 GitHub 上找到过不少正好用得上的工具，其中有一套邮件管理系统。看到别人把自己的想法做成工具，帮到了我，我也想把自己的想法分享出来。',
-        aboutP5: '写作文时，如果 AI 建议我换个说法，我想知道原句哪里不妥。等到下次动笔，我还想翻出当时的草稿，对照修改建议，看看这次能不能自己写好。',
+        aboutP5: '我开始做 Swash，是因为写英语作文时，我总想弄明白 AI 为什么建议我换个说法。等到下次动笔，我还想翻出当时的草稿，对照修改建议，看看这次能不能自己写好。',
         aboutP6: '以后我想继续学化学，试着用机器学习和深度学习做预测。也许下一个项目就和化学有关。',
         storyTitle: '读读我的故事',
-        pr1Title: '希望核心代码开源',
-        pr1Body: '我希望把工具的核心代码公开，方便有相同需求的人学习，也能按自己的需要修改。',
+        pr1Title: '分享代码',
+        pr1Body: '我希望公开每个工具的核心代码，方便大家学习，也能按自己的需要修改。',
         pr2Title: '一次解决一个问题',
-        pr2Body: '我从自己平时反复要做的事入手，比如修改一篇英语作文。',
-        pr3Title: '可选的付费服务',
-        pr3Body: '以后可能会为有需要的人提供额外的付费服务，具体内容和价格还没定。',
+        pr2Body: '我从平时反复要做的事入手，看看哪一步能变得更简单。',
+        pr3Title: '按需选择',
+        pr3Body: '以后，我可能会为有需要的人提供可选的付费服务。',
 
         faqTitle: '常见问题',
-        useQuestion: '现在能试用吗？',
-        useAnswer: '二开版还在筹备中，名字没定，也没有发布。图中展示的是 ETOLucy 的原版。',
-        codeQuestion: '在哪里看源码？',
-        codeAnswer: '<a href="#projects">项目介绍</a>里链接的是 En-IntelliSense 采用 MIT 许可的历史版本。原项目现已更名为 WriteMelo，当前主分支采用 GPL-3.0。我的二开版暂未公开代码，许可也还没定。',
-        priceQuestion: '以后会收费吗？',
-        priceAnswer: '我希望核心功能免费开源。是否另外提供可选的付费服务，还在考虑。',
+        useQuestion: '什么时候能用上 Swash？会收费吗？',
+        useAnswer: '发布时间和价格都还没定。现在可以先看看<a href="#projects">项目里的界面截图</a>。以后可能会提供可选的付费服务。',
+        codeQuestion: 'Swash 的源码公开了吗？',
+        codeAnswer: 'Swash 采用 <a href="assets/swash/LICENSE.txt">MIT 许可</a>，源码暂未公开。项目介绍里的源码链接指向 ETOLucy 的 En-IntelliSense，打开的是开发 Swash 所依据的历史版本。',
+        dataQuestion: '在 Swash 里写的内容会发到哪里？',
+        dataAnswer: 'Swash 把草稿保存在写作时使用的浏览器里。使用 AI 审阅需要另行配置模型，相关文字会发给你选择的模型服务商。服务商可能会收取使用费。',
         contactQuestion: '怎么联系你？',
-        contactAnswer: '可以写信到 <a href="mailto:hello@aswaveby.com">hello@aswaveby.com</a>，也欢迎跟我聊聊你平时怎么练习写作。',
+        contactAnswer: '可以写信到 <a href="mailto:hello@aswaveby.com">hello@aswaveby.com</a>，问我项目的事，或者聊聊你平时遇到的难题。',
 
         topLabel: 'Aswaveby，回到顶部',
         contactLabel: '联系方式',
-        profile: '我的 GitHub 个人主页',
+        studioProfile: '工作室 GitHub',
+        profile: '个人 GitHub',
         privacyTitle: '本页隐私说明',
-        privacyBody: '本页把你选择的语言和动画偏好保存在当前浏览器中，未接入访问统计或广告。网站托管在 GitHub Pages，GitHub 可能记录访问日志（包括 IP 地址）。GitHub、外部网站和邮件服务商都按各自的政策处理数据。这份说明仅适用于本主页。',
+        privacyBody: '本页把你选择的语言和动画偏好保存在当前浏览器中，未接入访问统计或广告。网站由我们自行托管，通过 Cloudflare 提供访问。我们的服务器和 Cloudflare 可能记录访问请求，包括 IP 地址。外部网站和邮件服务商按各自的政策处理数据。这份说明仅适用于本主页。',
         motionLabel: '暂停动画'
       };
 
