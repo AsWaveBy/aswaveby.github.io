@@ -14,14 +14,17 @@ const zh = lang === 'zh';
 
   <h2 id="swash">{zh ? 'Swash 草稿与批改' : 'Swash drafts and reviews'}</h2>
   <p>{zh
-    ? '公测版在当前浏览器里保存每篇作文的当前稿、写作场景和英语水平，以及最近一次成功批改时的原文、建议、中文讲解和处理进度。错题本只收录你主动收藏的建议，并记录来源、掌握情况和下次复习时间。'
+    ? '公测版在当前浏览器里保存每篇作文的当前稿、写作场景和英语水平，以及最近一次成功批改时的原文、建议、讲解和处理进度。错题本只收录你主动收藏的建议，并记录来源、掌握情况和下次复习时间。'
     : 'For each essay, the beta saves your draft, writing context and English level in this browser. It also keeps the original text and feedback from the last successful review and your progress on the suggestions. Your practice list contains only suggestions you save, along with their source, your progress and the next practice date.'}</p>
+  <p>{zh
+    ? 'Swash 在浏览器里记住你选择的界面语言和讲解语言。官网链接会指定这次打开的界面语言，保留你选好的讲解语言。切换语言不会重新提交作文或翻译已保存的反馈。'
+    : 'Your browser remembers the languages you choose for the Swash interface and explanations. Links from this site set the interface language for that visit and leave your saved explanation preference intact. Switching languages doesn’t resubmit essays or translate past feedback.'}</p>
   <p>{zh
     ? '输入、切换或恢复作文、处理建议和复习错题都不会上传正文。范文和配套建议也在本机运行，不会发给模型或写入你的作文列表和错题本。'
     : 'Typing, switching or reopening essays, working through suggestions and practicing saved edits don’t upload your writing. The sample and its feedback run locally. They stay out of your essay and practice lists and never go to the model.'}</p>
   <p>{zh
-    ? '只有你点「批改这篇」时，我们才会通过 Cloudflare AI Gateway 把当前作文的全文、写作场景和英语水平发给 Cloudflare Workers AI 处理一次。我们不会自动重试，也不会附上其他作文或错题本。请避免提交敏感信息。'
-    : <>We send your writing only when you select “<span lang="zh-Hans">批改这篇</span>”. The full text of the current essay, writing context and English level go to Cloudflare Workers AI once through Cloudflare AI Gateway. We don’t retry automatically or include other essays or your practice list. Please leave out sensitive information.</>}</p>
+    ? '只有你点「批改这篇」时，我们才会通过 Cloudflare AI Gateway 把当前作文的全文、写作场景、英语水平和讲解语言发给 Cloudflare Workers AI 处理一次。我们不会自动重试，也不会附上其他作文或错题本。请避免提交敏感信息。'
+    : 'We send your writing only when you select “Review this essay”. The full text of the current essay, writing context, English level and chosen explanation language go to Cloudflare Workers AI once through Cloudflare AI Gateway. We don’t retry automatically or include other essays or your practice list. Please leave out sensitive information.'}</p>
   <p>{zh
     ? '我们已关闭该网关的日志和缓存。我们不会把作文、批改结果或收藏的建议存入服务端数据库、应用日志或用量统计。'
     : 'We’ve disabled logging and caching on this gateway. We don’t store essays, feedback or saved suggestions in server databases, application logs or usage statistics.'}</p>
@@ -45,7 +48,7 @@ const zh = lang === 'zh';
     : 'Others using the same browser may see your work. Copy anything you want to keep and clear your learning data before leaving a shared device. If your browser can’t save your work, copy it before closing the page.'}</p>
   <p>{zh
     ? '确认清空草稿或删除一篇作文后，这篇作文的批改记录和关联的错题也会一起删除。要一次删除当前浏览器里的全部作文、反馈和错题，请打开「我的作文」，选择「清除全部学习数据」并确认。此操作不会重置批改额度。已下载的备份和导出文件需要你另行删除。'
-    : <>When you confirm clearing a draft or deleting an essay, Swash also removes its feedback and saved suggestions. To erase all essays, feedback and saved suggestions from this browser, open “<span lang="zh-Hans">我的作文</span>” (My essays), choose “<span lang="zh-Hans">清除全部学习数据</span>” (Clear all learning data) and confirm. This leaves your review allowance unchanged. You’ll need to delete downloaded backups and exported files separately.</>}</p>
+    : 'When you confirm clearing a draft or deleting an essay, Swash also removes its feedback and saved suggestions. To erase all essays, feedback and saved suggestions from this browser, open “My essays”, choose “Clear all learning data” and confirm. This leaves your review allowance unchanged. You’ll need to delete downloaded backups and exported files separately.'}</p>
 
   <h2>{zh ? '每日用量与 Cookie' : 'Daily usage and cookies'}</h2>
   <p>{zh
@@ -57,8 +60,8 @@ const zh = lang === 'zh';
     <p>To apply <a href={href(swash.page, lang) + '#limits'}>daily limits</a>, the beta uses a short-lived first-party cookie to identify this browser anonymously. We keep only short-term anonymous usage records and necessary totals on the server. We don’t fingerprint devices.</p>
   )}
   <p>{zh
-    ? '如果还要移除 Cookie，可以在浏览器设置中清除 swash.aswaveby.com 的网站数据。这也会删除该浏览器里的学习数据，服务端已有的用量记录会保留。'
-    : 'To remove the cookie as well, clear site data for swash.aswaveby.com in your browser settings. This also removes local learning data. Existing server-side usage records remain in place.'}</p>
+    ? '如果还要移除 Cookie 和语言偏好，可以在浏览器设置中清除 swash.aswaveby.com 的网站数据。这也会删除该浏览器里的学习数据，服务端已有的用量记录会保留。'
+    : 'To remove the cookie and language preferences as well, clear site data for swash.aswaveby.com in your browser settings. This also removes local learning data. Existing server-side usage records remain in place.'}</p>
 
   <h2>{zh ? '官网浏览偏好' : 'Preferences on the main site'}</h2>
   <p>{zh

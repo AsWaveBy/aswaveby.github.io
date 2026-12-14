@@ -10,11 +10,11 @@ const zh = lang === 'zh';
     : 'The Swash online beta is free. There are no subscriptions for sale yet.'}</p>
 
   {zh ? (
-    <p><a href={swash.beta}>在线批改自己的作文</a>不用注册，也不用自己配置模型或支付模型费用。每个浏览器每天最多成功批改 1 篇，受<a href={href(swash.page, lang) + '#limits'}>全站额度</a>限制。</p>
-    <p><a href={swash.example}>试改范文</a>、回看批改结果和复习错题都不占额度。当天的次数用完了，也可以继续练习。</p>
+    <p><a href={swash[lang].beta}>在线批改自己的作文</a>不用注册，也不用自己配置模型或支付模型费用。每个浏览器每天最多成功批改 1 篇，受<a href={href(swash.page, lang) + '#limits'}>全站额度</a>限制。</p>
+    <p><a href={swash[lang].example}>试改范文</a>、回看批改结果和复习错题都不占额度。当天的次数用完了，也可以继续练习。</p>
   ) : (
-    <p>You can <a href={swash.beta}>submit an essay online</a> without an account. I cover model setup and costs during the beta. Each browser gets up to one successful review a day, subject to <a href={href(swash.page, lang) + '#limits'}>sitewide limits</a>.</p>
-    <p>You can <a href={swash.example}>try the sample</a> or revisit saved feedback and suggestions without using your allowance, even after you’ve reached your daily limit.</p>
+    <p>You can <a href={swash[lang].beta}>submit an essay online</a> without an account. I cover model setup and costs during the beta. Each browser gets up to one successful review a day, subject to <a href={href(swash.page, lang) + '#limits'}>sitewide limits</a>.</p>
+    <p>You can <a href={swash[lang].example}>try the sample</a> or revisit saved feedback and suggestions without using your allowance, even after you’ve reached your daily limit.</p>
   )}
 
   <h2>{zh ? '在本机运行 Swash' : 'Running Swash locally'}</h2>

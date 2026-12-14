@@ -27,9 +27,11 @@ const resources = [
   'assets/fonts/figtree-latin-wght-normal.woff2',
   'assets/swash/LICENSE.txt',
   'assets/swash/review.png',
+  'assets/swash/review-en.png',
   'assets/swash/share-en.png',
   'assets/swash/share-zh.png',
   'assets/swash/suggestion.png',
+  'assets/swash/suggestion-en.png',
   'assets/site.css',
 ];
 const expected = new Set([...generated, ...resources]);

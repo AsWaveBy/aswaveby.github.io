@@ -23,9 +23,11 @@
 /assets/swash/*
 !/assets/swash/LICENSE.txt
 !/assets/swash/review.png
+!/assets/swash/review-en.png
 !/assets/swash/share-en.png
 !/assets/swash/share-zh.png
 !/assets/swash/suggestion.png
+!/assets/swash/suggestion-en.png
 !/astro.config.mjs
 !/contact/
 /contact/*

@@ -14,9 +14,9 @@ const zh = lang === 'zh';
 
   <h2>{zh ? '免费公测的使用范围' : 'Using the free beta'}</h2>
   {zh ? (
-    <p><a href={swash.beta}>Swash 公测版</a>供你免费练习英语写作。每个浏览器每天最多成功批改 1 篇，每篇最多 500 个英文单词且不超过 6,000 个 UTF-8 字节，最多提供 5 处建议。详见<a href={href(swash.page, lang) + '#limits'}>批改限制</a>。</p>
+    <p><a href={swash[lang].beta}>Swash 公测版</a>供你免费练习英语写作。每个浏览器每天最多成功批改 1 篇，每篇最多 500 个英文单词且不超过 6,000 个 UTF-8 字节，最多提供 5 处建议。详见<a href={href(swash.page, lang) + '#limits'}>批改限制</a>。</p>
   ) : (
-    <p>The <a href={swash.beta}>Swash beta</a> is free to use for English writing practice. Each browser can get one successful review per day with up to five suggestions. Each essay is limited to 500 English words and 6,000 UTF-8 bytes. See the <a href={href(swash.page, lang) + '#limits'}>review limits</a> for details.</p>
+    <p>The <a href={swash[lang].beta}>Swash beta</a> is free to use for English writing practice. Each browser can get one successful review per day with up to five suggestions. Each essay is limited to 500 English words and 6,000 UTF-8 bytes. See the <a href={href(swash.page, lang) + '#limits'}>review limits</a> for details.</p>
   )}
   <p>{zh
     ? '全站每天最多调用模型 50 次（含失败和重试），另设全站月用量上限。达到任一上限即暂停批改。日额度每天恢复，月额度每月 1 日恢复，恢复时间均为 UTC 00:00（北京时间 08:00）。'

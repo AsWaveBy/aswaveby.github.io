@@ -8,10 +8,10 @@ const home = id === 'home';
 const other = zh ? 'en' : 'zh';
 const [, title, description] = id ? pages[id][lang] : [];
 const url = id && origin + href(id, lang);
-const image = `${origin}/assets/swash/share-${lang}.png?v=20261214-coach`;
+const image = `${origin}/assets/swash/share-${lang}.png?v=${zh ? '20261214-coach' : '20261214-bilingual'}`;
 const imageAlt = zh
   ? 'Aswaveby 标志和 Swash 的英语作文修改建议，附中文解释。'
-  : 'The Aswaveby logo and a suggested edit to an English essay, explained in Chinese by Swash.';
+  : 'The Aswaveby logo and a Swash example explaining why “didn’t wrote” changes to “didn’t write”.';
 const crumbs = !id || home ? [] : ['home', ...(id === 'swash' ? ['projects'] : []), id];
 const schema = id && {
   '@context': 'https://schema.org',

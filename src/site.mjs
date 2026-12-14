@@ -8,32 +8,40 @@ export const plans = {
   zh: '我计划推出两档可选的月付订阅，由我托管 AI 批改。两档都包含模型用量费用，你不用自己配置模型。',
 };
 
+function swashLinks(lang) {
+  const url = 'https://swash.aswaveby.com/';
+  const suffix = lang === 'en' ? '-en' : '';
+  return {
+    beta: `${url}?lang=${lang}`, example: `${url}?example=1&lang=${lang}`,
+    image: `/assets/swash/review${suffix}.png?v=20261214-bilingual`,
+    preview: `/assets/swash/suggestion${suffix}.png?v=20261214-bilingual`,
+  };
+}
+
 export const swash = {
   name: 'Swash',
   page: 'swash',
-  beta: 'https://swash.aswaveby.com/',
-  example: 'https://swash.aswaveby.com/?example=1',
   source: 'https://github.com/AsWaveBy/Swash',
-  image: '/assets/swash/review.png?v=20261214-coach',
-  preview: '/assets/swash/suggestion.png?v=20261214-coach',
   license: '/assets/swash/LICENSE.txt',
   upstream: 'https://github.com/ETOLucy/WriteMelo/tree/134c9f9d17097f165a942c59c743c38755ab4ef3',
   en: {
+    ...swashLinks('en'),
     status: 'Free public beta',
     try: 'Try Swash free',
     sample: 'Try the sample',
     code: 'View source on GitHub',
-    description: 'An English writing coach for Chinese speakers',
-    note: 'When I sat down to write a new essay, I wanted to remember what I’d learned from the last one. Swash explains edits in Chinese and lets you save suggestions in this browser for later practice.',
+    description: 'An English writing coach with explanations in Chinese or English',
+    note: 'When I sat down to write a new essay, I wanted to remember what I’d learned from the last one. I built Swash so you can save a tricky sentence in your browser and try rewriting it later.',
     costQuestion: 'Is Swash free?',
   },
   zh: {
+    ...swashLinks('zh'),
     status: '免费公测',
     try: '免费试用 Swash',
     sample: '试改范文',
     code: '在 GitHub 查看源码',
-    description: '用中文讲解的英语写作教练',
-    note: '我希望下次写作文时，还记得上次那句话为什么要改。Swash 会用中文解释每条建议，你可以把想复习的几条收进当前浏览器的错题本。',
+    description: '英语写作教练，讲解可选中文或英文',
+    note: '我希望下次写作文时，还记得上次那句话为什么要改。在 Swash 里，你可以把容易写错的句子收进浏览器里的错题本，过几天自己再改一遍。',
     costQuestion: 'Swash 免费吗？',
   },
 };
@@ -46,14 +54,14 @@ function page(path, lastmod, en, zh) {
 // Update the date of a page pair only when its content changes.
 export const pages = {
   home: page('', '2026-12-14',
-    ['Home', 'Aswaveby · Home of Swash, English writing feedback in Chinese', 'Aswaveby is Hixz12’s one-person software studio. Try a sample essay in the free Swash beta to see edits explained in Chinese. No sign-up required.'],
-    ['首页', 'Aswaveby · 用中文讲解英语作文修改建议的 Swash', 'Aswaveby 是 Hixz12 一个人的软件工作室。Swash 免费公测中，无需注册就能试改英语范文，看看每条建议背后的中文讲解。']),
+    ['Home', 'Aswaveby · Home of Swash, an English writing coach', 'Aswaveby is Hixz12’s one-person software studio. Try a sample essay in the free Swash beta and read the reasons for each edit in Chinese or English. No sign-up required.'],
+    ['首页', 'Aswaveby · 英语写作教练 Swash', 'Aswaveby 是 Hixz12 一个人的软件工作室。Swash 免费公测中，无需注册就能试改英语范文，用中文或英文了解每条建议的理由。']),
   projects: page('projects/', '2026-12-14',
-    ['Projects', 'Projects · Aswaveby', 'Explore Swash, Aswaveby’s first open-source project. Practice writing in English, read explanations in Chinese and save suggestions to revisit.'],
-    ['项目', '项目一览 · Aswaveby', '了解 Aswaveby 的第一个开源项目 Swash。在线练习英语写作，看中文讲解，把想复习的建议收进错题本。']),
+    ['Projects', 'Projects · Aswaveby', 'Explore Swash, Aswaveby’s first open-source project. Practice writing in English, read explanations in Chinese or English and save suggestions to revisit.'],
+    ['项目', '项目一览 · Aswaveby', '了解 Aswaveby 的第一个开源项目 Swash。在线练习英语写作，选择中文或英文讲解，把想复习的建议收进错题本。']),
   swash: page('projects/swash/', '2026-12-14',
-    ['Swash', 'Swash · English writing coach for Chinese speakers · Aswaveby', 'Try a sample or paste your own English essay in the free Swash beta. Compare drafts, read feedback in Chinese and save suggestions to review in this browser.'],
-    ['Swash', 'Swash · 用中文讲解的英语写作教练 · Aswaveby', '免注册试改英语范文，或提交自己的短文。Swash 公测版支持在本机浏览器保存多篇作文、对照原稿和改稿、收藏建议并复习中文讲解。']),
+    ['Swash', 'Swash · English writing coach · Aswaveby', 'Try a sample or paste your own English essay in the free Swash beta. Choose Chinese or English separately for the interface and explanations. Compare drafts and save edits for practice.'],
+    ['Swash', 'Swash · 支持中英文讲解的英语写作教练 · Aswaveby', '免注册试改英语范文，或提交自己的短文。界面和讲解可分别选择中文或英文。你可以在当前浏览器里保存多篇作文、对照原稿和改稿、收藏建议并复习。']),
   pricing: page('pricing/', '2026-12-14',
     ['Pricing', 'Pricing · Aswaveby', 'The Swash beta and core software are free. Learn about possible provider fees when using your own model and plans for optional hosted subscriptions.'],
     ['价格', '价格 · Aswaveby', 'Swash 在线公测和核心功能免费。了解本地版自选模型可能产生的第三方费用，以及未来可选的托管订阅计划。']),

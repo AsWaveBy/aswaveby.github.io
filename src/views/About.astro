@@ -15,7 +15,7 @@ const zh = lang === 'zh';
   <h2>{zh ? '我的故事' : 'My story'}</h2>
   {zh ? (
     <>
-      <p>我是 Hixz12，一名正在学写代码的化学专业学生。<a href={href(swash.page, lang)}>{swash.name}</a> 是我做的第一个工具。我把<a href={swash.source}>源码</a>放在了 GitHub 上，你也可以<a href={swash.beta}>免费在线试用</a>。</p>
+      <p>我是 Hixz12，一名正在学写代码的化学专业学生。<a href={href(swash.page, lang)}>{swash.name}</a> 是我做的第一个工具。我把<a href={swash.source}>源码</a>放在了 GitHub 上，你也可以<a href={swash[lang].beta}>免费在线试用</a>。</p>
       <p>Aswaveby 的名字来自 Soulostar 的曲子《<cite lang="en">As The Waves Wash Over Me</cite>》。对我来说，一个项目就是一道浪。</p>
       <p>听这首曲子时，我会想到阳光下的海浪，涌上来，拂过，又退回去，像时间一样。我想在这里记下自己一路学了什么、做了什么。</p>
       <p>我在 GitHub 上找到过不少正好用得上的工具，其中有一套邮件管理系统。看到别人把自己的想法做成工具，帮到了我，我也想把自己的想法分享出来。</p>
@@ -24,7 +24,7 @@ const zh = lang === 'zh';
     </>
   ) : (
     <>
-      <p>I’m Hixz12, a chemistry student learning to code. <a href={href(swash.page, lang)}>{swash.name}</a> is the first tool I’ve built. I’ve shared the <a href={swash.source}>source code</a> on GitHub, and you can <a href={swash.beta}>try it online for free</a>.</p>
+      <p>I’m Hixz12, a chemistry student learning to code. <a href={href(swash.page, lang)}>{swash.name}</a> is the first tool I’ve built. I’ve shared the <a href={swash.source}>source code</a> on GitHub, and you can <a href={swash[lang].beta}>try it online for free</a>.</p>
       <p>Aswaveby takes its name from <cite>As The Waves Wash Over Me</cite> by Soulostar. I think of each project as a wave.</p>
       <p>When I listen to that track, I picture waves in the sunlight, rolling in, washing over me and receding. They remind me of time passing. I want to keep a record here of what I learn and make along the way.</p>
       <p>I’ve found plenty of useful tools on GitHub, including an email management system. Seeing how someone else’s idea could help me made me want to share my own.</p>
