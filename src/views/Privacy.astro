@@ -14,14 +14,14 @@ const zh = lang === 'zh';
 
   <h2 id="swash">{zh ? 'Swash 草稿与批改' : 'Swash drafts and reviews'}</h2>
   <p>{zh
-    ? '公测版在当前浏览器里保存多篇作文。每篇保留当前稿、最近一次成功批改时的原文、建议和中文讲解，以及你处理建议的进度。错题本只收录你主动收藏的建议，同时记录来源和掌握情况。'
-    : 'The beta saves multiple essays in this browser. For each essay it keeps the current draft, the original text and feedback from the last successful review, and your progress on the suggestions. Only suggestions you choose to save go into your practice list, along with the source essay and whether you’ve marked them as mastered.'}</p>
+    ? '公测版在当前浏览器里保存每篇作文的当前稿、写作场景和英语水平，以及最近一次成功批改时的原文、建议、中文讲解和处理进度。错题本只收录你主动收藏的建议，并记录来源、掌握情况和下次复习时间。'
+    : 'For each essay, the beta saves your draft, writing context and English level in this browser. It also keeps the original text and feedback from the last successful review and your progress on the suggestions. Your practice list contains only suggestions you save, along with their source, your progress and the next practice date.'}</p>
   <p>{zh
     ? '输入、切换或恢复作文、处理建议和复习错题都不会上传正文。范文和配套建议也在本机运行，不会发给模型或写入你的作文列表和错题本。'
     : 'Typing, switching or reopening essays, working through suggestions and practicing saved edits don’t upload your writing. The sample and its feedback run locally. They stay out of your essay and practice lists and never go to the model.'}</p>
   <p>{zh
-    ? '只有你点「批改这篇」时，我们才会通过 Cloudflare AI Gateway 把当前作文的全文发给 Cloudflare Workers AI 处理一次。我们不会自动重试，也不会附上其他作文或错题本。请避免提交敏感信息。'
-    : <>We send your writing only when you select “<span lang="zh-Hans">批改这篇</span>”. The full text of the current essay goes to Cloudflare Workers AI once through Cloudflare AI Gateway. We don’t retry automatically or include other essays or your practice list. Please leave out sensitive information.</>}</p>
+    ? '只有你点「批改这篇」时，我们才会通过 Cloudflare AI Gateway 把当前作文的全文、写作场景和英语水平发给 Cloudflare Workers AI 处理一次。我们不会自动重试，也不会附上其他作文或错题本。请避免提交敏感信息。'
+    : <>We send your writing only when you select “<span lang="zh-Hans">批改这篇</span>”. The full text of the current essay, writing context and English level go to Cloudflare Workers AI once through Cloudflare AI Gateway. We don’t retry automatically or include other essays or your practice list. Please leave out sensitive information.</>}</p>
   <p>{zh
     ? '我们已关闭该网关的日志和缓存。我们不会把作文、批改结果或收藏的建议存入服务端数据库、应用日志或用量统计。'
     : 'We’ve disabled logging and caching on this gateway. We don’t store essays, feedback or saved suggestions in server databases, application logs or usage statistics.'}</p>
@@ -31,13 +31,21 @@ const zh = lang === 'zh';
     <p>If you run <a href={swash.source}>Swash locally</a>, the text needed for AI feedback goes to the model you configure. If you use a third-party provider, its data policies apply.</p>
   )}
 
+  <h2>{zh ? '离线访问、备份与导出' : 'Offline access, backups and exports'}</h2>
+  <p>{zh
+    ? '支持离线访问的浏览器会缓存网页、字体和图标等应用文件。离线缓存不含你的作文或批改结果，这些学习记录另存在浏览器里。'
+    : 'Supported browsers cache app files such as pages, fonts and icons for offline use. Your browser stores your essays and feedback separately from this offline cache.'}</p>
+  <p>{zh
+    ? '备份、导入和导出都在浏览器里完成，不会把文件上传给我们。JSON 备份以明文保存全部作文、批改记录和错题进度。请妥善保管备份和导出的文档。'
+    : 'Your browser handles backups, imports and exports without uploading files to us. The JSON backup contains all your essays, saved feedback and practice progress in plain text. Keep backups and exported documents in a safe place.'}</p>
+
   <h2>{zh ? '怎样清除学习数据？' : 'How do I clear my learning data?'}</h2>
   <p>{zh
     ? '共用同一个浏览器的人可能看到这些记录。离开共用设备前，请先复制要保留的文字，再清除学习数据。如果浏览器无法保存数据，关闭页面前也请先复制。'
     : 'Others using the same browser may see your work. Copy anything you want to keep and clear your learning data before leaving a shared device. If your browser can’t save your work, copy it before closing the page.'}</p>
   <p>{zh
-    ? '确认清空草稿或删除一篇作文后，这篇作文的批改记录和关联的错题也会一起删除。要一次删除当前浏览器里的全部作文、反馈和错题，请打开「我的作文」，选择「清除全部学习数据」并确认。此操作不会重置批改额度。'
-    : <>When you confirm clearing a draft or deleting an essay, Swash also removes its feedback and saved suggestions. To erase all essays, feedback and saved suggestions from this browser, open “<span lang="zh-Hans">我的作文</span>” (My essays), choose “<span lang="zh-Hans">清除全部学习数据</span>” (Clear all learning data) and confirm. This leaves your review allowance unchanged.</>}</p>
+    ? '确认清空草稿或删除一篇作文后，这篇作文的批改记录和关联的错题也会一起删除。要一次删除当前浏览器里的全部作文、反馈和错题，请打开「我的作文」，选择「清除全部学习数据」并确认。此操作不会重置批改额度。已下载的备份和导出文件需要你另行删除。'
+    : <>When you confirm clearing a draft or deleting an essay, Swash also removes its feedback and saved suggestions. To erase all essays, feedback and saved suggestions from this browser, open “<span lang="zh-Hans">我的作文</span>” (My essays), choose “<span lang="zh-Hans">清除全部学习数据</span>” (Clear all learning data) and confirm. This leaves your review allowance unchanged. You’ll need to delete downloaded backups and exported files separately.</>}</p>
 
   <h2>{zh ? '每日用量与 Cookie' : 'Daily usage and cookies'}</h2>
   {zh ? (
