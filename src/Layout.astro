@@ -17,7 +17,7 @@ const schema = id && {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Organization', '@id': origin + '/#studio', name: 'Aswaveby',
+      '@type': 'Organization', '@id': origin + '/#studio', name: 'Aswaveby', legalName: 'Aswaveby LLC',
       url: origin + '/', logo: origin + '/assets/Aswaveby-icon-color-1024px.png', email, sameAs: [studio],
       founder: { '@type': 'Person', name: 'Hixz12', url: founder },
     },
@@ -139,7 +139,7 @@ const schema = id && {
           <a href={founder}>{zh ? 'Hixz12 的 GitHub' : 'Hixz12 on GitHub'}</a>
           {['privacy', 'terms'].map(key => <a href={href(key, lang)}>{pages[key][lang][0]}</a>)}
         </nav>
-        <p class="copyright">© 2026 Aswaveby</p>
+        <p class="copyright">© 2026 Aswaveby LLC</p>
       </div>
     </footer>
     <script is:inline>
