@@ -48,6 +48,9 @@ const zh = lang === 'zh';
     : <>When you confirm clearing a draft or deleting an essay, Swash also removes its feedback and saved suggestions. To erase all essays, feedback and saved suggestions from this browser, open “<span lang="zh-Hans">我的作文</span>” (My essays), choose “<span lang="zh-Hans">清除全部学习数据</span>” (Clear all learning data) and confirm. This leaves your review allowance unchanged. You’ll need to delete downloaded backups and exported files separately.</>}</p>
 
   <h2>{zh ? '每日用量与 Cookie' : 'Daily usage and cookies'}</h2>
+  <p>{zh
+    ? '在 swash.aswaveby.com 上，Cloudflare 可能会加载性能监测脚本，收集所访问的页面路径、加载时间和浏览器性能指标。Swash 不会把作文、批改结果或错题作为性能数据发送。'
+    : 'On swash.aswaveby.com, Cloudflare may load a performance monitoring script that collects the page path, loading times and browser performance metrics. Swash does not send essays, feedback or saved suggestions as performance data.'}</p>
   {zh ? (
     <p>为执行<a href={href(swash.page, lang) + '#limits'}>每日限额</a>，公测版用短期第一方 Cookie 匿名识别当前浏览器。服务端只保存短期匿名用量记录和必要的汇总计数。我们不使用设备指纹。</p>
   ) : (
