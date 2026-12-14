@@ -17,6 +17,8 @@ const resources = [
   'favicon.ico',
   'favicon-96x96.png',
   'favicon-192x192.png',
+  'favicon-512x512.png',
+  'apple-touch-icon.png',
   'assets/Aswaveby-icon-color-1024px.png',
   'assets/Aswaveby-icon-color.svg',
   'assets/Aswaveby-logo-color.svg',
