@@ -17,7 +17,8 @@ const schema = id && {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Organization', '@id': origin + '/#studio', name: 'Aswaveby', legalName: 'Aswaveby LLC',
+      '@type': 'Organization', '@id': origin + '/#studio',
+      name: 'Aswaveby LLC', legalName: 'Aswaveby LLC', alternateName: 'AsWaveBy',
       url: origin + '/', logo: origin + '/assets/Aswaveby-icon-color-1024px.png', email, sameAs: [studio],
       founder: { '@type': 'Person', name: 'Hixz12', url: founder },
     },
@@ -26,6 +27,12 @@ const schema = id && {
       url: origin + '/', inLanguage: Object.values(languages),
       publisher: { '@id': origin + '/#studio' },
     },
+    ...(id === 'swash' ? [{
+      '@type': 'SoftwareApplication', '@id': origin + href('swash', 'en') + '#software',
+      name: 'Swash by Aswaveby', applicationCategory: 'EducationalApplication',
+      publisher: { '@id': origin + '/#studio' },
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+    }] : []),
     ...(!home ? [{
       '@type': 'BreadcrumbList',
       itemListElement: crumbs.map((key, index) => ({
@@ -49,8 +56,8 @@ const schema = id && {
       <>
         <meta name="description" content={description} />
         <link rel="canonical" href={url} />
-        {Object.entries(languages).map(([key, code]) => (
-          <link rel="alternate" hreflang={code} href={origin + href(id, key)} />
+        {Object.keys(languages).map(key => (
+          <link rel="alternate" hreflang={key} href={origin + href(id, key)} />
         ))}
         <link rel="alternate" hreflang="x-default" href={origin + href(id, 'en')} />
         <meta property="og:type" content="website" />
@@ -107,7 +114,8 @@ const schema = id && {
         </picture>
       </a>
       <nav class="nav-links" aria-label={zh ? '主导航' : 'Main'}>
-        <a class="lang-toggle" lang={languages[other]} hreflang={languages[other]}
+        <a class="lang-toggle" lang={languages[other]} hreflang={other}
+          aria-label="切换语言 / Switch language"
           data-language={other} href={href(id ?? 'home', other)}>{zh ? 'English' : '中文'}</a>
         <button type="button" class="menu" aria-controls="navigation" aria-label={zh ? '菜单' : 'Menu'} hidden>
           <svg class="icon" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -168,7 +176,6 @@ const schema = id && {
       try {
         if (localStorage.getItem('aswaveby-lang') === language.dataset.language) {
           language.classList.add('preferred');
-          language.title = language.dataset.language === 'zh' ? '上次选择的语言' : 'Previously selected language';
         }
       } catch {}
       language.addEventListener('click', () => {
