@@ -14,6 +14,9 @@ const generated = [
 ];
 const resources = [
   'robots.txt',
+  'favicon.ico',
+  'favicon-96x96.png',
+  'favicon-192x192.png',
   'assets/Aswaveby-icon-color-1024px.png',
   'assets/Aswaveby-icon-color.svg',
   'assets/Aswaveby-logo-color.svg',

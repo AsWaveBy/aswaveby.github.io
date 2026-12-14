@@ -11,16 +11,41 @@ const copy = swash[lang];
   <span class="status">{copy.status}</span>
   <p class="lede">{copy.description}</p>
   <p>{zh
-    ? 'Swash 会通读你的英语作文，在原文中标出建议修改的地方，并用中文讲解原因。'
-    : 'Swash reads your whole essay and marks the spots in your draft that could be better. Each suggested edit comes with an explanation in Chinese.'}</p>
+    ? '贴一篇不超过 500 词的英语作文，点「批改这篇」。Swash 会通读全文，在原文里给出最多 5 处建议，用中文讲解哪些是错误，哪些只是另一种写法。你可以逐条采纳、跳过，或自己改。'
+    : <>Paste an English essay of up to 500 words and select “<span lang="zh-Hans">批改这篇</span>” to request a review. Swash reads the whole essay and marks up to five suggestions in your draft. The explanations in Chinese distinguish errors from optional changes. Accept, skip or rewrite each one yourself.</>}</p>
   <p>{zh
-    ? '它还在内部开发，暂时没有下载或试用版。'
-    : 'It’s still in private development, so there’s nothing to download or try yet.'}</p>
+    ? '不用注册、安装或填密钥。也可以先试试那篇写化学实验的范文，不会覆盖你的草稿，也不占批改额度。'
+    : 'There’s nothing to install. You don’t need an account or an API key. Try the sample essay about a chemistry experiment without replacing your draft or using your daily review.'}</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href={swash.beta}>
+      {copy.try}
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+    <a class="btn btn-secondary" href={swash.source}>{copy.code}</a>
+  </div>
 
   <Demo lang={lang} />
 
-  <h2>{zh ? '草稿保存在哪里？' : 'Where does my writing go?'}</h2>
-  <p>{copy.data}</p>
+  <h2 id="limits">{zh ? '批改有哪些限制？' : 'What are the review limits?'}</h2>
+  <p>{zh
+    ? '每篇最多 500 个英文单词，正文按 UTF-8 编码后不能超过 6,000 字节。即使词数没超，正文过大也需要缩短。'
+    : 'Each essay must fit both limits of 500 English words and 6,000 UTF-8 bytes. You may need to shorten a draft that exceeds the byte limit even if it’s under 500 words.'}</p>
+  <p>{zh
+    ? '每个浏览器每天最多成功批改 1 篇。失败不扣你的次数，额度允许时可以手动重试。'
+    : 'Each browser can get one successful review per day. Failed attempts don’t count against your personal limit. You can try again if the site still has capacity.'}</p>
+  <p>{zh
+    ? '全站每天最多调用模型 50 次，失败和重试都算。全站还有每月用量上限。日额度和月额度中，任何一项用完，批改就会暂停。'
+    : 'All users share a daily limit of 50 model requests, including failures and retries. There’s also a sitewide monthly usage limit. Reviews pause as soon as either limit is reached.'}</p>
+  <p>{zh
+    ? '日额度每天 UTC 00:00（北京时间 08:00）恢复。月额度用完后，要等到下月 1 日 UTC 00:00（北京时间 08:00）才会恢复。等候时仍能编辑、复制和试用范文。'
+    : 'Daily limits reset at 00:00 UTC (08:00 Beijing time). If the monthly allowance runs out, it resets on the first day of the next month at 00:00 UTC (08:00 Beijing time). You can still edit, copy your work and use the sample while you wait.'}</p>
+
+  <h2>{zh ? '谁能看到我的作文？' : 'Where does my writing go?'}</h2>
+  {zh ? (
+    <p>草稿保存在本机浏览器里。只有你点「批改这篇」，公测版才把全文发给 Cloudflare Workers AI 处理。<a href={href('privacy', lang) + '#swash'}>隐私说明</a>里写了如何清除草稿，以及如何计算每天的用量。</p>
+  ) : (
+    <p>Your browser saves your draft on this device. The beta sends your whole essay to Cloudflare Workers AI only when you select “<span lang="zh-Hans">批改这篇</span>”. Read the <a href={href('privacy', lang) + '#swash'}>privacy notice</a> for details on clearing drafts and how daily usage is counted.</p>
+  )}
 
   <h2>{zh ? 'Swash 从哪里来？' : 'Where did Swash come from?'}</h2>
   {zh ? (
@@ -29,20 +54,24 @@ const copy = swash[lang];
     <p>Swash is a fork of an early MIT-licensed version (134c9f9) of ETOLucy’s <a href={swash.upstream}>En-IntelliSense (now WriteMelo)</a>. Most of the review itself, Chinese explanations included, already worked in that version.</p>
   )}
   <p>{zh
-    ? '我重新设计了 Swash 的界面。切换写作格式时，已写的正文会保留。如果新建草稿会覆盖正文，Swash 会先请你确认。'
-    : 'I redesigned the interface. Switching writing formats now keeps your text, and if a new draft would overwrite your work, Swash asks first.'}</p>
+    ? '我重新设计了 Swash 的界面。在本地版里，切换写作格式时，已写的正文会保留。如果新建草稿会覆盖正文，Swash 会先请你确认。'
+    : 'I redesigned the interface. In the local version, switching writing formats keeps your text, and if a new draft would overwrite your work, Swash asks first.'}</p>
   <p>{zh
     ? '「Writing flow」现在会根据审阅结果，显示还有多少处问题待修改。'
     : '“Writing flow” now shows how many issues from the review still need attention.'}</p>
 
   <h2>{zh ? '源码与许可' : 'Source code and license'}</h2>
-  <p>{copy.release}</p>
+  {zh ? (
+    <p>我按 MIT 许可公开了 <a href={swash.source}>Swash 源码</a>。仓库里也有在本机运行、自行配置模型的说明。</p>
+  ) : (
+    <p>I’ve released the <a href={swash.source}>Swash source code</a> under the MIT License. The repository includes instructions for running Swash locally with your own model.</p>
+  )}
   <p><a href={swash.license}>{zh ? 'Swash 的 MIT 许可及 Hixz12 和 ETOLucy 的版权声明' : 'Swash MIT License and copyright notices for Hixz12 and ETOLucy'}</a></p>
 
-  <h2>{zh ? '要花钱吗？' : 'What will it cost?'}</h2>
+  <h2>{zh ? '要花钱吗？' : 'What does it cost?'}</h2>
   {zh ? (
-    <p>核心功能会免费。不想自己配置模型的话，以后可以订阅付费版，用我托管的 AI 批改。具体看<a href={href('pricing', lang)}>价格页</a>。</p>
+    <p>公测和核心功能免费。本地版使用你选择的模型，服务商可能收费。关于我计划提供的可选订阅，见<a href={href('pricing', lang)}>价格页</a>。</p>
   ) : (
-    <p>The core will be free. If you’d rather not set up a model yourself, paid plans will give you hosted AI feedback. The <a href={href('pricing', lang)}>pricing page</a> has the details.</p>
+    <p>The beta and core software are free. Your model provider may charge you for use with the local version. See <a href={href('pricing', lang)}>pricing</a> for the optional subscriptions I’m considering.</p>
   )}
 </article>

@@ -29,6 +29,9 @@
 !/contact/
 /contact/*
 !/contact/index.html
+!/favicon.ico
+!/favicon-96x96.png
+!/favicon-192x192.png
 !/index.html
 !/package-lock.json
 !/package.json
