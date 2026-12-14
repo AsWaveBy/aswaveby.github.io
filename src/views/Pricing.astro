@@ -10,16 +10,18 @@ const zh = lang === 'zh';
     : 'The Swash online beta is free. There are no subscriptions for sale yet.'}</p>
 
   {zh ? (
-    <p>你可以<a href={swash.beta}>直接试用 Swash</a>，不用自己准备模型。每个浏览器每天最多成功批改 1 篇，受<a href={href(swash.page, lang) + '#limits'}>全站免费额度</a>限制。</p>
+    <p><a href={swash.beta}>在线批改自己的作文</a>不用注册，也不用自己配置模型或支付模型费用。每个浏览器每天最多成功批改 1 篇，受<a href={href(swash.page, lang) + '#limits'}>全站额度</a>限制。</p>
+    <p><a href={swash.example}>试改范文</a>、回看批改结果和复习错题都不占额度。当天的次数用完了，也可以继续练习。</p>
   ) : (
-    <p><a href={swash.beta}>Try Swash online</a> without setting up a model. Each browser can get one successful review a day while the <a href={href(swash.page, lang) + '#limits'}>shared free allowance</a> lasts.</p>
+    <p>You can <a href={swash.beta}>submit an essay online</a> without an account. I cover model setup and costs during the beta. Each browser gets up to one successful review a day, subject to <a href={href(swash.page, lang) + '#limits'}>sitewide limits</a>.</p>
+    <p>You can <a href={swash.example}>try the sample</a> or revisit saved feedback and suggestions without using your allowance, even after you’ve reached your daily limit.</p>
   )}
 
   <h2>{zh ? '在本机运行 Swash' : 'Running Swash locally'}</h2>
   {zh ? (
-    <p>我会保留免费的核心功能。你可以按 <a href={swash.source}>GitHub 上的说明</a>在本机运行 Swash。用自己的模型批改时，服务商可能按用量向你收费。</p>
+    <p>核心功能免费。你可以按 <a href={swash.source}>GitHub 上的说明</a>在本机运行 Swash。使用自己配置的模型时，服务商可能按用量直接向你收费。</p>
   ) : (
-    <p>I’ll keep the core software free. Follow the <a href={swash.source}>instructions on GitHub</a> to run Swash locally. If you connect your own model, your provider may charge you for usage.</p>
+    <p>The core software is free. Follow the <a href={swash.source}>instructions on GitHub</a> to run Swash locally. If you connect your own model, the provider you choose may bill you directly for usage.</p>
   )}
 
   <h2>{zh ? '未来可选的托管服务' : 'Plans for hosted feedback'}</h2>

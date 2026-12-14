@@ -14,13 +14,16 @@ const zh = lang === 'zh';
 
   <h2>{zh ? '免费公测的使用范围' : 'Using the free beta'}</h2>
   {zh ? (
-    <p><a href={swash.beta}>Swash 公测版</a>供你免费练习英语写作。每个浏览器每天最多成功批改 1 篇，每篇最多 500 个英文单词，最多提供 5 处建议。详见<a href={href(swash.page, lang) + '#limits'}>批改限制</a>。</p>
+    <p><a href={swash.beta}>Swash 公测版</a>供你免费练习英语写作。每个浏览器每天最多成功批改 1 篇，每篇最多 500 个英文单词且不超过 6,000 个 UTF-8 字节，最多提供 5 处建议。详见<a href={href(swash.page, lang) + '#limits'}>批改限制</a>。</p>
   ) : (
-    <p>The <a href={swash.beta}>Swash beta</a> is free to use for English writing practice. Each browser can get one successful review per day, with up to five suggestions on an essay of up to 500 English words. See the <a href={href(swash.page, lang) + '#limits'}>review limits</a> for details.</p>
+    <p>The <a href={swash.beta}>Swash beta</a> is free to use for English writing practice. Each browser can get one successful review per day with up to five suggestions. Each essay is limited to 500 English words and 6,000 UTF-8 bytes. See the <a href={href(swash.page, lang) + '#limits'}>review limits</a> for details.</p>
   )}
   <p>{zh
     ? '全站每天最多调用模型 50 次（含失败和重试），另设全站月用量上限。达到任一上限即暂停批改。日额度每天恢复，月额度每月 1 日恢复，恢复时间均为 UTC 00:00（北京时间 08:00）。'
     : 'Across the site, reviews pause when we reach either 50 model requests in a day (including failures and retries) or the monthly usage limit. Daily limits reset every day and the monthly limit resets on the first day of each month, both at 00:00 UTC (08:00 Beijing time).'}</p>
+  <p>{zh
+    ? '试改范文、对照原稿和复习错题不占批改额度。学习记录保存在当前浏览器里，不会跨设备同步。清除网站数据前，请自行备份想保留的内容。'
+    : 'Trying the sample, comparing drafts and studying saved suggestions don’t use your review allowance. Swash saves your work in this browser and doesn’t sync it across devices. Back up anything you want to keep before clearing site data.'}</p>
   {zh ? (
     <p>AI 可能漏掉错误，也可能误解原意。请对照原文自行判断是否采纳每条建议。提交前，请查看<a href={href('privacy', lang) + '#swash'}>草稿保存与批改说明</a>。</p>
   ) : (
@@ -36,8 +39,8 @@ const zh = lang === 'zh';
 
   <h2>{zh ? '网站内容与截图' : 'Site content and screenshots'}</h2>
   <p>{zh
-    ? '网站文字、标识、图片和项目截图的权利归各自的权利人所有。Swash 截图取自早期版本，可能与公测界面不同。转载或改编网站内容时，请遵守相应的许可条件，必要时向权利人取得授权。'
-    : 'The text, logos, images and project screenshots on this site belong to their respective rights holders. The screenshots show an early version of Swash and may differ from the beta. If you republish or adapt content, follow the applicable license and obtain permission from the rights holder when required.'}</p>
+    ? '网站文字、标识、图片和项目截图的权利归各自的权利人所有。首页和项目页的截图展示了公测版对虚构范文的修改建议。转载或改编网站内容时，请遵守相应的许可条件，必要时向权利人取得授权。'
+    : 'The text, logos, images and project screenshots on this site belong to their respective rights holders. Screenshots on the home and Swash pages show feedback on a fictional essay in the beta. If you republish or adapt content, follow the applicable license and obtain permission from the rights holder when required.'}</p>
 
   <h2>{zh ? '开源许可' : 'Open-source licenses'}</h2>
   {zh ? (

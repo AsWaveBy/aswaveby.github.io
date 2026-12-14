@@ -9,7 +9,7 @@ const zh = Astro.props.lang === 'zh';
         ? "Swash 建议把“I didn't wrote down the time.”改成“I didn't write down the time.”，并用中文解释原因。"
         : "Swash suggests changing “I didn't wrote down the time.” to “I didn't write down the time.” and explains why in Chinese."} />
     <figcaption>
-      <span>{zh ? 'Swash 早期版本的实测截图' : 'A review I ran in an early version of Swash'}</span>
+      <span>{zh ? 'Swash 公测版中的范文批改' : 'Sample feedback in the Swash beta'}</span>
       <a class="text-link" href={swash.image}>
         {zh ? '查看原图' : 'View full size'}
         <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
@@ -18,8 +18,8 @@ const zh = Astro.props.lang === 'zh';
   </figure>
   <div class="demo-example">
     <p>{zh
-      ? '这篇示例作文里，作者第一次做化学实验，忘了记下变色所用的时间。'
-      : 'In this sample essay, a student forgets to time a color change during their first chemistry experiment.'}</p>
+      ? '这篇虚构的范文里，作者第一次做化学实验，光顾着看溶液变蓝，忘了计时。'
+      : 'In this fictional essay, a student is so excited to see the liquid turn blue that they forget to time the reaction.'}</p>
     <p class="correction" lang="en">
       <del><span class="sr-only">Original wording, </span>didn't wrote</del>
       <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>

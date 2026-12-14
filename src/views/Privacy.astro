@@ -14,26 +14,40 @@ const zh = lang === 'zh';
 
   <h2 id="swash">{zh ? 'Swash 草稿与批改' : 'Swash drafts and reviews'}</h2>
   <p>{zh
-    ? '公测版把草稿保存在本机浏览器里。输入、恢复草稿或采纳建议时，正文不会上传。范文在本机运行，不会发送给模型。'
-    : 'The beta saves drafts in your browser on this device. Typing, restoring a draft or accepting a suggestion doesn’t upload your writing. The sample runs locally and never goes to the model.'}</p>
+    ? '公测版在当前浏览器里保存多篇作文。每篇保留当前稿、最近一次成功批改时的原文、建议和中文讲解，以及你处理建议的进度。错题本只收录你主动收藏的建议，同时记录来源和掌握情况。'
+    : 'The beta saves multiple essays in this browser. For each essay it keeps the current draft, the original text and feedback from the last successful review, and your progress on the suggestions. Only suggestions you choose to save go into your practice list, along with the source essay and whether you’ve marked them as mastered.'}</p>
   <p>{zh
-    ? '只有你点「批改这篇」时，我们才会通过 Cloudflare Workers AI 处理你的整篇作文。请避免提交敏感信息。我们不建作文库，也不把正文或批改结果写入应用日志或用量统计。'
-    : <>We send your full essay to Cloudflare Workers AI only when you select “<span lang="zh-Hans">批改这篇</span>” to request a review. Please leave out sensitive information. We don’t keep a collection of essays or include your text or results in application logs or usage statistics.</>}</p>
+    ? '输入、切换或恢复作文、处理建议和复习错题都不会上传正文。范文和配套建议也在本机运行，不会发给模型或写入你的作文列表和错题本。'
+    : 'Typing, switching or reopening essays, working through suggestions and practicing saved edits don’t upload your writing. The sample and its feedback run locally. They stay out of your essay and practice lists and never go to the model.'}</p>
+  <p>{zh
+    ? '只有你点「批改这篇」时，我们才会通过 Cloudflare AI Gateway 把当前作文的全文发给 Cloudflare Workers AI 处理一次。我们不会自动重试，也不会附上其他作文或错题本。请避免提交敏感信息。'
+    : <>We send your writing only when you select “<span lang="zh-Hans">批改这篇</span>”. The full text of the current essay goes to Cloudflare Workers AI once through Cloudflare AI Gateway. We don’t retry automatically or include other essays or your practice list. Please leave out sensitive information.</>}</p>
+  <p>{zh
+    ? '我们已关闭该网关的日志和缓存。我们不会把作文、批改结果或收藏的建议存入服务端数据库、应用日志或用量统计。'
+    : 'We’ve disabled logging and caching on this gateway. We don’t store essays, feedback or saved suggestions in server databases, application logs or usage statistics.'}</p>
   {zh ? (
     <p>如果你在本机运行 <a href={swash.source}>Swash 源码</a>，AI 批改所需的文字会发给你自己配置的模型。使用第三方服务时，适用该服务商的数据处理政策。</p>
   ) : (
     <p>If you run <a href={swash.source}>Swash locally</a>, the text needed for AI feedback goes to the model you configure. If you use a third-party provider, its data policies apply.</p>
   )}
 
-  <h2>{zh ? '每日用量与清除本机数据' : 'Daily usage and clearing local data'}</h2>
+  <h2>{zh ? '怎样清除学习数据？' : 'How do I clear my learning data?'}</h2>
+  <p>{zh
+    ? '共用同一个浏览器的人可能看到这些记录。离开共用设备前，请先复制要保留的文字，再清除学习数据。如果浏览器无法保存数据，关闭页面前也请先复制。'
+    : 'Others using the same browser may see your work. Copy anything you want to keep and clear your learning data before leaving a shared device. If your browser can’t save your work, copy it before closing the page.'}</p>
+  <p>{zh
+    ? '确认清空草稿或删除一篇作文后，这篇作文的批改记录和关联的错题也会一起删除。要一次删除当前浏览器里的全部作文、反馈和错题，请打开「我的作文」，选择「清除全部学习数据」并确认。此操作不会重置批改额度。'
+    : <>When you confirm clearing a draft or deleting an essay, Swash also removes its feedback and saved suggestions. To erase all essays, feedback and saved suggestions from this browser, open “<span lang="zh-Hans">我的作文</span>” (My essays), choose “<span lang="zh-Hans">清除全部学习数据</span>” (Clear all learning data) and confirm. This leaves your review allowance unchanged.</>}</p>
+
+  <h2>{zh ? '每日用量与 Cookie' : 'Daily usage and cookies'}</h2>
   {zh ? (
     <p>为执行<a href={href(swash.page, lang) + '#limits'}>每日限额</a>，公测版用短期第一方 Cookie 匿名识别当前浏览器。服务端只保存短期匿名用量记录和必要的汇总计数。我们不使用设备指纹。</p>
   ) : (
     <p>To apply <a href={href(swash.page, lang) + '#limits'}>daily limits</a>, the beta uses a short-lived first-party cookie to identify this browser anonymously. We keep only short-term anonymous usage records and necessary totals on the server. We don’t fingerprint devices.</p>
   )}
   <p>{zh
-    ? '要删除本机草稿和 Cookie，请在浏览器设置中清除 swash.aswaveby.com 的网站数据。请先复制想保留的文字。清除本机数据不会删除服务端已有的用量记录。'
-    : 'To remove the local draft and cookie, clear site data for swash.aswaveby.com in your browser settings. Copy any writing you want to keep first. Clearing local data doesn’t remove existing server-side usage records.'}</p>
+    ? '如果还要移除 Cookie，可以在浏览器设置中清除 swash.aswaveby.com 的网站数据。这也会删除该浏览器里的学习数据，服务端已有的用量记录会保留。'
+    : 'To remove the cookie as well, clear site data for swash.aswaveby.com in your browser settings. This also removes local learning data. Existing server-side usage records remain in place.'}</p>
 
   <h2>{zh ? '官网浏览偏好' : 'Preferences on the main site'}</h2>
   <p>{zh

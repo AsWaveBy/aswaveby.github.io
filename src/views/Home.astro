@@ -12,11 +12,11 @@ const project = swash[lang];
     <div class="hero-copy">
       <h1 id="hero-title">{zh ? <>AI 为什么<span>要改我这句话？</span></> : 'Why did AI change my sentence?'}</h1>
       <p class="hero-lede">{zh
-        ? '写英语作文时，我总想问这个。我是 Hixz12，Aswaveby 是我一个人的软件工作室。我做的 Swash 会在原文里标出修改建议，用中文讲清原因。公测期间，贴一篇短文就能免费试。'
-        : 'I kept asking that while writing essays in English. I’m Hixz12, and Aswaveby is my one-person software studio. I built Swash to mark suggested edits in your draft and explain them in Chinese. Try the free beta with a short essay.'}</p>
+        ? '写英语作文时，我总想问这个。我是 Hixz12，Aswaveby 是我一个人的软件工作室。我做的 Swash 会在原文里标出建议，用中文讲清原因。公测免费，试改范文不用注册，也不占批改额度。'
+        : 'I kept asking that while writing in English. I’m Hixz12, and Aswaveby is my one-person software studio. I built Swash to explain edits in Chinese. Try the free beta’s sample essay without signing up or using your daily review.'}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href={swash.beta}>
-          {project.try}
+        <a class="btn btn-primary" href={swash.example}>
+          {project.sample}
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
         <a class="btn btn-secondary" href={href('contact', lang)}>{zh ? '联系我' : 'Get in touch'}</a>
@@ -54,9 +54,9 @@ const project = swash[lang];
       <span class="status">{project.status}</span>
       <h2 id="projects-title">{swash.name}</h2>
       <p class="byline">{project.description}</p>
-      <p>{zh
-        ? '这是我实测时，Swash 给出的一条修改建议。'
-        : 'Here’s a real suggestion from one of my test runs.'}</p>
+      {zh
+        ? <p>你也可以<a href={swash.beta}>贴一篇自己的短文</a>。下次用同一个浏览器打开 Swash，就能对照原稿和改稿，复习自己收藏的建议。</p>
+        : <p>You can also <a href={swash.beta}>paste your own essay</a>. Come back in the same browser to compare your draft with the original and revisit suggestions you saved.</p>}
       <p class="source-links">
         <a class="text-link" href={href(swash.page, lang)}>
           {zh ? '了解 Swash' : 'More about Swash'}
@@ -129,8 +129,8 @@ const project = swash[lang];
       <details>
         <summary>{zh ? '用 Swash 批改作文时，谁会收到我的文字？' : 'Where does my writing go for AI feedback in Swash?'}</summary>
         {zh
-          ? <p>公测版把草稿存在本机浏览器里。只有你主动提交批改，全文才会发给 Cloudflare Workers AI。<a href={href('privacy', lang) + '#swash'}>查看数据处理和清除方法</a>。</p>
-          : <p>The beta saves your draft in this browser. It sends the full essay to Cloudflare Workers AI only when you request a review. <a href={href('privacy', lang) + '#swash'}>See how your data is handled and how to clear it</a>.</p>}
+          ? <p>草稿、反馈和错题本都存在本机浏览器里。只有你提交批改时，公测版才会把当前这篇作文的全文发给 Cloudflare Workers AI。<a href={href('privacy', lang) + '#swash'}>查看数据处理和清除方法</a>。</p>
+          : <p>The beta keeps drafts, feedback and saved suggestions in this browser. Only the essay you submit goes to Cloudflare Workers AI for review. <a href={href('privacy', lang) + '#swash'}>See how your data is handled and how to clear it</a>.</p>}
       </details>
       <details>
         <summary>{zh ? '怎么联系我？' : 'How can I reach you?'}</summary>

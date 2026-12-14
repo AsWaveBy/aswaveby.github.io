@@ -11,20 +11,28 @@ const copy = swash[lang];
   <span class="status">{copy.status}</span>
   <p class="lede">{copy.description}</p>
   <p>{zh
-    ? '贴一篇不超过 500 词的英语作文，点「批改这篇」。Swash 会通读全文，在原文里给出最多 5 处建议，用中文讲解哪些是错误，哪些只是另一种写法。你可以逐条采纳、跳过，或自己改。'
-    : <>Paste an English essay of up to 500 words and select “<span lang="zh-Hans">批改这篇</span>” to request a review. Swash reads the whole essay and marks up to five suggestions in your draft. The explanations in Chinese distinguish errors from optional changes. Accept, skip or rewrite each one yourself.</>}</p>
-  <p>{zh
-    ? '不用注册、安装或填密钥。也可以先试试那篇写化学实验的范文，不会覆盖你的草稿，也不占批改额度。'
-    : 'There’s nothing to install. You don’t need an account or an API key. Try the sample essay about a chemistry experiment without replacing your draft or using your daily review.'}</p>
+    ? '不用注册、安装或填密钥。先试改一篇写化学实验的范文。两条建议里，一条指出语法错误，另一条只是换个说法。试改范文不占批改额度，也不会覆盖你的草稿。'
+    : 'No account, installation or API key needed. Try the sample essay about a chemistry experiment. One edit fixes a grammar mistake and the other suggests a different phrasing. Neither uses your daily review or replaces your draft.'}</p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href={swash.beta}>
-      {copy.try}
+    <a class="btn btn-primary" href={swash.example}>
+      {copy.sample}
       <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
     </a>
-    <a class="btn btn-secondary" href={swash.source}>{copy.code}</a>
+    <a class="btn btn-secondary" href={swash.beta}>{zh ? '改自己的作文' : 'Use my own essay'}</a>
   </div>
 
   <Demo lang={lang} />
+
+  <h2>{zh ? '改完一篇，怎么回头复习？' : 'How do I revisit an essay?'}</h2>
+  <p>{zh
+    ? '贴一篇不超过 500 词的英语短文，点「批改这篇」。Swash 会通读全文，标出最多 5 处建议。你可以逐条采纳、跳过或自己改，也可以撤销刚才的采纳或跳过。'
+    : <>Paste an English essay of up to 500 words and select “<span lang="zh-Hans">批改这篇</span>” to request feedback. Swash reads the whole essay and marks up to five passages. You can accept a suggestion, skip it or write your own revision. If you just accepted or skipped an edit, you can undo that choice.</>}</p>
+  <p>{zh
+    ? '「我的作文」可以保存多篇短文。下次在同一个浏览器里打开其中一篇，点「对照原稿」，就能把当前稿和最近一次成功批改时的原文放在一起看，重读当时的中文讲解。'
+    : <>Keep several drafts in “<span lang="zh-Hans">我的作文</span>” (My essays). Return in the same browser, open an essay and select “<span lang="zh-Hans">对照原稿</span>” to compare your current draft with the version from its last successful review. You can reread the explanations in Chinese.</>}</p>
+  <p>{zh
+    ? '哪句话容易再写错，就把那条建议收藏到「错题本」。你可以回看原句、改法和理由，找到它出自哪篇作文。记住了就标为已掌握，或移出错题本。'
+    : <>Save suggestions to your practice list (“<span lang="zh-Hans">错题本</span>”). Each entry shows what you wrote, the suggested edit, why it helps and which essay it came from. Once you’ve learned it, mark it as mastered or remove it.</>}</p>
 
   <h2 id="limits">{zh ? '批改有哪些限制？' : 'What are the review limits?'}</h2>
   <p>{zh
@@ -37,14 +45,14 @@ const copy = swash[lang];
     ? '全站每天最多调用模型 50 次，失败和重试都算。全站还有每月用量上限。日额度和月额度中，任何一项用完，批改就会暂停。'
     : 'All users share a daily limit of 50 model requests, including failures and retries. There’s also a sitewide monthly usage limit. Reviews pause as soon as either limit is reached.'}</p>
   <p>{zh
-    ? '日额度每天 UTC 00:00（北京时间 08:00）恢复。月额度用完后，要等到下月 1 日 UTC 00:00（北京时间 08:00）才会恢复。等候时仍能编辑、复制和试用范文。'
-    : 'Daily limits reset at 00:00 UTC (08:00 Beijing time). If the monthly allowance runs out, it resets on the first day of the next month at 00:00 UTC (08:00 Beijing time). You can still edit, copy your work and use the sample while you wait.'}</p>
+    ? '日额度每天 UTC 00:00（北京时间 08:00）恢复。月额度用完后，要等到下月 1 日 UTC 00:00（北京时间 08:00）才会恢复。等候时仍能编辑、复制、复习错题和试改范文。'
+    : 'Daily limits reset at 00:00 UTC (08:00 Beijing time). If the monthly allowance runs out, it resets on the first day of the next month at 00:00 UTC (08:00 Beijing time). You can still edit or copy your work, revisit saved suggestions and try the sample.'}</p>
 
   <h2>{zh ? '谁能看到我的作文？' : 'Where does my writing go?'}</h2>
   {zh ? (
-    <p>草稿保存在本机浏览器里。只有你点「批改这篇」，公测版才把全文发给 Cloudflare Workers AI 处理。<a href={href('privacy', lang) + '#swash'}>隐私说明</a>里写了如何清除草稿，以及如何计算每天的用量。</p>
+    <p>只有你点「批改这篇」，公测版才会把当前作文的全文发给 Cloudflare Workers AI 处理。共用浏览器的人也可能看到你存在本机的内容。离开前请先复制想保留的文字，再按<a href={href('privacy', lang) + '#swash'}>隐私说明</a>清除学习数据。</p>
   ) : (
-    <p>Your browser saves your draft on this device. The beta sends your whole essay to Cloudflare Workers AI only when you select “<span lang="zh-Hans">批改这篇</span>”. Read the <a href={href('privacy', lang) + '#swash'}>privacy notice</a> for details on clearing drafts and how daily usage is counted.</p>
+    <p>The beta sends the current essay in full to Cloudflare Workers AI only when you select “<span lang="zh-Hans">批改这篇</span>”. Anyone sharing your browser may see your saved work. Before you leave a shared device, copy what you want to keep and <a href={href('privacy', lang) + '#swash'}>clear your learning data</a>.</p>
   )}
 
   <h2>{zh ? 'Swash 从哪里来？' : 'Where did Swash come from?'}</h2>
@@ -57,8 +65,8 @@ const copy = swash[lang];
     ? '我重新设计了 Swash 的界面。在本地版里，切换写作格式时，已写的正文会保留。如果新建草稿会覆盖正文，Swash 会先请你确认。'
     : 'I redesigned the interface. In the local version, switching writing formats keeps your text, and if a new draft would overwrite your work, Swash asks first.'}</p>
   <p>{zh
-    ? '「Writing flow」现在会根据审阅结果，显示还有多少处问题待修改。'
-    : '“Writing flow” now shows how many issues from the review still need attention.'}</p>
+    ? '本地版的「Writing flow」还会根据审阅结果显示有多少处问题待修改。'
+    : 'In the local version, “Writing flow” also shows how many issues from the review still need attention.'}</p>
 
   <h2>{zh ? '源码与许可' : 'Source code and license'}</h2>
   {zh ? (

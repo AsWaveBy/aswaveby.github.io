@@ -13,6 +13,7 @@ const zh = lang === 'zh';
       <p>{project[lang].note}</p>
       <p class="source-links">
         <a class="text-link" href={project.beta}>{project[lang].try}</a>
+        <a class="text-link" href={project.example}>{project[lang].sample}</a>
         <a class="text-link" href={href(project.page, lang)}>
           {zh ? `了解 ${project.name}` : `About ${project.name}`}
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
