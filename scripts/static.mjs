@@ -23,6 +23,8 @@ const resources = [
   'assets/Aswaveby-icon-color.svg',
   'assets/Aswaveby-logo-color.svg',
   'assets/Aswaveby-logo-white.svg',
+  'assets/home-share-en.png',
+  'assets/home-share-zh.png',
   'assets/fonts/Figtree-OFL.txt',
   'assets/fonts/figtree-latin-wght-normal.woff2',
   'assets/swash/LICENSE.txt',

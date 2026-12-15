@@ -18,6 +18,8 @@
 /assets/fonts/*
 !/assets/fonts/Figtree-OFL.txt
 !/assets/fonts/figtree-latin-wght-normal.woff2
+!/assets/home-share-en.png
+!/assets/home-share-zh.png
 !/assets/site.css
 !/assets/swash/
 /assets/swash/*

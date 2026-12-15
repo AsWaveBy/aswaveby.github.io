@@ -13,24 +13,27 @@ const snip = tidesnip[lang];
   <div class="hero-grid">
     <div class="hero-copy">
       <h1 id="hero-title">{zh
-        ? <>Swash 帮说中文的你<span>把英文写得更好</span></>
-        : <>Swash helps <span>Chinese-speaking</span> learners improve their English writing.</>}</h1>
-      <p class="hero-lede">
-        {zh
-          ? <>贴上英语短文，逐条查看修改建议。<br />讲解可以选中文或英文。</>
-          : 'See suggested edits in your draft, with explanations in Chinese or English.'}
-        <span>{zh ? '在线公测免费，无需注册。' : 'Free public beta. No sign-up required.'}</span>
-      </p>
+        ? <>Swash 帮你写英文，<span>Tidesnip 帮你读教材</span></>
+        : <>Swash helps you write. <span>Tidesnip helps you read.</span></>}</h1>
+      <p class="hero-lede">{zh
+        ? <>Aswaveby 做小而免费的学习工具。Swash 用中文讲解批改<span class="nowrap">英文作文</span>；Tidesnip 在本地摘录教材 PDF，自动带<span class="nowrap">出处和页码</span>。</>
+        : 'Aswaveby builds small, free learning tools. Swash gives feedback on your English writing, with explanations in Chinese or English. Tidesnip snips textbook PDFs on your computer, with sources and page numbers.'}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href={project.beta}>
           {project.try}
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
-        <a class="btn btn-secondary" href={href('pricing', lang)}>{zh ? '查看价格' : 'View pricing'}</a>
+        <a class="btn btn-primary" href={snip.beta} hreflang={zh ? undefined : 'zh-Hans'}>
+          {zh ? '打开 Tidesnip' : 'Open Tidesnip'}
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
       </div>
-      <p class="hero-sample">
-        <a href={project.example}>{project.sample}</a>{zh ? '，不占批改额度。' : ' without using your daily review.'}
-      </p>
+      <p class="hero-note">{zh
+        ? <>两款都免费，不用注册。Tidesnip 需要电脑版 <span class="nowrap">Edge 或 Chrome</span>。</>
+        : <>Both are free, no sign-up needed. Tidesnip has a Simplified Chinese interface and needs desktop <span class="nowrap">Edge or Chrome</span>.</>}</p>
+      <p class="hero-sample">{zh
+        ? <>先<a href={project.example}>试改 Swash 范文</a>，不占批改额度。</>
+        : <><a href={project.example}>Try the Swash sample</a> without using your daily review.</>}</p>
     </div>
 
     <div class="strata" aria-hidden="true">
@@ -132,8 +135,8 @@ const snip = tidesnip[lang];
         </a>
       </p>
       {zh
-        ? <p>用过 Swash？欢迎<a href={href('contact', lang)}>告诉我</a>哪些讲解帮到了你，哪些还没说清楚。</p>
-        : <p>Have you tried Swash? <a href={href('contact', lang)}>Tell me</a> which explanations helped and which left you puzzled.</p>}
+        ? <p>用过 Swash 或 Tidesnip？欢迎<a href={href('contact', lang)}>告诉我</a>哪里好用，哪里还不顺手。</p>
+        : <p>Tried Swash or Tidesnip? <a href={href('contact', lang)}>Tell me</a> what worked and what got in your way.</p>}
     </div>
   </div>
 </section>

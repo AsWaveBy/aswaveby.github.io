@@ -299,17 +299,16 @@ a {
 .hero-copy { grid-column: content-start / content-end; }
 
 .hero h1 {
-  font-size: clamp(2rem, 9.5vw, 3.25rem);
+  font-size: clamp(2rem, 8.2vw, 3.25rem);
   line-height: 1.08;
   font-weight: 700;
   letter-spacing: -0.025em;
   text-wrap: balance;
-  max-width: 10.4em;
   hyphens: none;
   overflow-wrap: anywhere;
 }
 
-:lang(en) .hero h1 span { display: inline-block; }
+.hero h1 span { display: block; }
 
 .hero-lede {
   margin-top: var(--sp-4);
@@ -317,10 +316,19 @@ a {
   color: var(--ink-2);
   font-size: 18px;
   line-height: 28px;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
-.hero-lede span { display: block; color: var(--ink); font-weight: 500; }
-.hero-sample { margin-top: var(--sp-3); font-size: 15px; color: var(--ink-2); }
+.hero-note,
+.hero-sample {
+  max-width: 34em;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.hero-note { margin-top: var(--sp-3); text-wrap: balance; }
+.hero-sample { margin-top: var(--sp-2); }
+.hero .nowrap { white-space: nowrap; }
 .hero-sample a { font-weight: 600; }
 .hero-sample a:hover { color: var(--link-hover); }
 
@@ -329,6 +337,18 @@ a {
   flex-wrap: wrap;
   gap: var(--sp-3);
   margin-top: var(--sp-5);
+}
+
+.hero .hero-actions { margin-top: var(--sp-4); }
+
+/* Two tools, two equal buttons: from 480px both take the wider button's width. */
+@media (min-width: 480px) {
+  .hero .hero-actions { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+}
+
+/* Keep each English headline line whole on the narrowest phones. */
+@media (max-width: 959px) {
+  :lang(en) .hero h1 { font-size: clamp(1.875rem, 8.4vw, 3.25rem); }
 }
 
 @media (max-width: 479px) {
@@ -348,6 +368,7 @@ a {
   }
   .hero-copy { grid-column: content-start / mid; padding-right: var(--sp-5); }
   .hero h1 { font-size: clamp(2.5rem, 4.2vw, 3.25rem); }
+  :lang(en) .hero h1 { font-size: clamp(2.5rem, 3.6vw, 2.875rem); }
 }
 
 /* Strata: layers of water, crest to floor, bleeding off the right edge */
@@ -803,10 +824,12 @@ h2 {
 
 :lang(zh) h1, :lang(zh) h2, :lang(zh) h3 { letter-spacing: 0; }
 html:lang(zh) body { line-height: 28px; }
-:lang(zh) .hero h1 { max-width: none; line-height: 1.2; }
-:lang(zh) .hero h1 span { display: block; }
+:lang(zh) .hero h1 { line-height: 1.2; }
+:lang(zh) .hero-lede { max-width: 29em; }
 :lang(zh) .hero-lede,
 :lang(zh) .about-text { line-height: 30px; }
+:lang(zh) .hero-note,
+:lang(zh) .hero-sample { line-height: 22px; }
 
 /* Navigation and language preference */
 .nav-items { display: flex; gap: var(--sp-2); }
