@@ -73,8 +73,8 @@ const zh = lang === 'zh';
     ? '公测版托管在 Cloudflare 上。为提供网页和保护网站，Cloudflare 可能处理你请求的网址、IP 地址等访问信息。'
     : 'The beta is hosted on Cloudflare. To deliver pages and protect the site, Cloudflare may process the URLs you request, your IP address and similar details about your visit.'}</p>
   <p>{zh
-    ? '摘录图片、来源文件名、文档指纹、页码和框选位置保存在当前浏览器的本地数据库里。为了让你点卡片就能回到原页，浏览器可能记住每份 PDF 在电脑上的位置，Tidesnip 只有在你允许后才会重新读取原件。离线使用时，浏览器还会缓存网页、字体和图标等应用文件，这部分不含你的资料。'
-    : 'Snip images, source file names, document fingerprints, page numbers and box positions are saved in a local database in this browser. So that a card can take you back to its page, your browser may remember where each PDF is on your computer, and Tidesnip reads the original again only after you allow it. For offline use, your browser also caches app files such as pages, fonts and icons, separately from your snips.'}</p>
+    ? '摘录图片、来源文件名、文档指纹、页码和框选位置保存在当前浏览器的本地数据库里。为了让你点卡片就能回到原页，浏览器可能记住每份 PDF 在电脑上的位置，Tidesnip 只有在你允许后才会重新读取原件。离线使用时，浏览器还会缓存网页、字体和图标等应用文件，这部分不含你的资料。Tidesnip 也会在当前浏览器里记住你选择的界面语言，清除 tidesnip.aswaveby.com 的网站数据即可重置。'
+    : 'Snip images, source file names, document fingerprints, page numbers and box positions are saved in a local database in this browser. So that a card can take you back to its page, your browser may remember where each PDF is on your computer, and Tidesnip reads the original again only after you allow it. For offline use, your browser also caches app files such as pages, fonts and icons, separately from your snips. Tidesnip also remembers your interface language in this browser. Clearing site data for tidesnip.aswaveby.com resets it.'}</p>
   {zh ? (
     <p>如果你在本机运行 <a href={tidesnip.source}>Tidesnip 源码</a>，它在 localhost 上同样只读本地文件，摘录存在另一套独立的库里。</p>
   ) : (
@@ -86,12 +86,12 @@ const zh = lang === 'zh';
     ? '备份和导出都在浏览器里完成。.tidesnip 备份没有加密，里面有来源文件名、文档指纹、摘录图片和框选位置，不含 PDF 原件或读取权限。导出的 ZIP 含原文件名。请妥善保管这些文件，分享前先检查内容。'
     : 'Backups and exports happen in your browser. A .tidesnip backup isn’t encrypted. It contains source file names, document fingerprints, snip images and box positions, but not your PDFs or permission to read them. Exported ZIP files include your file names. Keep these files somewhere safe and check them before sharing.'}</p>
   <p>{zh
-    ? '共用电脑时，别人也可能看到你的摘录。要删除部分摘录，勾选后按 Delete，下次打开时 Tidesnip 会把它们从浏览器里清掉。要全部删除，请在浏览器设置中清除 tidesnip.aswaveby.com 的网站数据，摘录库、记住的原件位置和离线文件会一起删除。已下载的备份和导出文件需要你另行删除。'
-    : 'Others who share your computer may see your snips. To remove some, check them and press Delete, and Tidesnip clears them from the browser the next time it opens. To remove everything, clear site data for tidesnip.aswaveby.com in your browser settings. That deletes your library, remembered file locations and offline files. Delete downloaded backups and exports separately.'}</p>
+    ? '共用电脑时，别人也可能看到你的摘录。要删除部分摘录，勾选后按 Delete，下次打开时 Tidesnip 会把它们从浏览器里清掉。要全部删除，请在浏览器设置中清除 tidesnip.aswaveby.com 的网站数据，摘录库、记住的原件位置、界面语言和离线文件会一起删除。已下载的备份和导出文件需要你另行删除。'
+    : 'Others who share your computer may see your snips. To remove some, check them and press Delete, and Tidesnip clears them from the browser the next time it opens. To remove everything, clear site data for tidesnip.aswaveby.com in your browser settings. That deletes your library, remembered file locations, interface language and offline files. Delete downloaded backups and exports separately.'}</p>
   {zh ? (
     <p>Tidesnip 里的「反馈」只会打开你的邮件程序，发不发由你决定。请不要附上 PDF、摘录、备份、文件名或个人信息。</p>
   ) : (
-    <p>The <span lang="zh-Hans">反馈</span> (Feedback) button in Tidesnip only opens your email app, and you decide whether to send anything. Please leave out PDFs, snips, backups, file names and personal information.</p>
+    <p>The “Feedback” button in Tidesnip only opens your email app, and you decide whether to send anything. Please leave out PDFs, snips, backups, file names and personal information.</p>
   )}
 
   <h2>{zh ? '官网浏览偏好' : 'Preferences on the main site'}</h2>

@@ -64,20 +64,27 @@ export const swash = {
     costQuestion: 'Swash 免费吗？',
   },
 };
-const tidesnipBeta = 'https://tidesnip.aswaveby.com/';
+// The beta reads ?lang= once, remembers it and returns the address to /.
+function tidesnipLinks(lang) {
+  const en = lang === 'en';
+  const version = en ? '20261215-bilingual' : '20261215';
+  return {
+    beta: `https://tidesnip.aswaveby.com/?lang=${lang}`,
+    workspace: { src: `/assets/tidesnip/workspace${en ? '-en' : ''}.png?v=${version}`, width: 1280, height: 768 },
+    result: { src: `/assets/tidesnip/result${en ? '-en' : ''}.png?v=${version}`, width: en ? 1397 : 2088, height: en ? 892 : 1109 },
+  };
+}
 
 export const tidesnip = {
   name: 'Tidesnip',
   page: 'tidesnip',
-  appLanguages: ['zh-Hans'],
-  requirements: 'Desktop Microsoft Edge or Google Chrome',
+  appLanguages: ['en', 'zh-Hans'],
+  requirements: 'Desktop Microsoft Edge or Google Chrome (tested on Windows; macOS not yet tested)',
   source: 'https://github.com/AsWaveBy/Tidesnip',
   license: 'https://github.com/AsWaveBy/Tidesnip/blob/main/LICENSE',
   notices: 'https://github.com/AsWaveBy/Tidesnip/blob/main/THIRD_PARTY_NOTICES.md',
-  workspace: '/assets/tidesnip/workspace.png?v=20261215',
-  result: '/assets/tidesnip/result.png?v=20261215',
   en: {
-    beta: tidesnipBeta,
+    ...tidesnipLinks('en'),
     status: 'Free public beta',
     try: 'Try Tidesnip free',
     code: 'View source on GitHub',
@@ -85,7 +92,7 @@ export const tidesnip = {
     note: 'Some problems need a formula from the lecture slides and a table from a textbook. I built Tidesnip so you can snip each piece as you read and paste them all into your notes at once, each labeled with its PDF and page.',
   },
   zh: {
-    beta: tidesnipBeta,
+    ...tidesnipLinks('zh'),
     status: '免费公测',
     try: '免费试用 Tidesnip',
     code: '在 GitHub 查看源码',
@@ -112,8 +119,8 @@ export const pages = {
     ['Swash', 'Swash · English writing feedback in Chinese or English · Aswaveby', 'See how Swash marks passages in an English draft and explains each edit. Try the free beta without an account, check review limits and browse web app updates.'],
     ['Swash', 'Swash 英语作文批改与中英文讲解 · Aswaveby', '在英语作文原文里逐条查看修改建议和中英文讲解。免费公测无需注册，可试改范文、复习错题，查看批改限额和网页版更新记录。']),
   tidesnip: page('projects/tidesnip/', '2026-12-15',
-    ['Tidesnip', 'Tidesnip · Snip PDFs with sources and page numbers · Aswaveby', 'Snip passages from several PDFs and paste them into your notes as one image, each labeled with its source and page. Free beta for desktop Edge and Chrome with a Chinese interface. Your files stay on your device.'],
-    ['Tidesnip', 'Tidesnip 带页码的 PDF 摘录工具 · Aswaveby', '从几份 PDF 里框选需要的内容，拼成一张带出处和页码的长图，一次贴进笔记。免费公测支持桌面版 Edge 和 Chrome，不用注册，PDF 和摘录都留在你的电脑上。']),
+    ['Tidesnip', 'Tidesnip · Snip PDFs with sources and page numbers · Aswaveby', 'Snip passages from several PDFs and paste them into your notes as one image, each labeled with its source and page. Free beta in English or Chinese, tested in desktop Edge and Chrome on Windows. Your files stay on your device.'],
+    ['Tidesnip', 'Tidesnip 带页码的 PDF 摘录工具 · Aswaveby', '从几份 PDF 里框选需要的内容，拼成一张带出处和页码的长图，一次贴进笔记。免费公测有中英文界面，已在 Windows 电脑版 Edge / Chrome 测试，不用注册，PDF 和摘录都留在你的电脑上。']),
   pricing: page('pricing/', '2026-12-15',
     ['Pricing', 'Pricing · Free Swash beta, planned plans and free Tidesnip · Aswaveby', 'The Swash beta and open-source core are free, and so is Tidesnip. A model provider may charge for local Swash use. Two optional hosted Swash subscriptions are planned and are not on sale.'],
     ['价格', 'Swash 与 Tidesnip 价格 · Aswaveby', 'Swash 在线公测和开源核心免费，Tidesnip 也免费。在本机用自选模型运行 Swash 可能产生服务商费用。两档含模型用量的 Swash 托管月订阅仍在计划中，尚未开售。']),

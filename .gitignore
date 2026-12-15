@@ -18,6 +18,10 @@
 /assets/fonts/*
 !/assets/fonts/Figtree-OFL.txt
 !/assets/fonts/figtree-latin-wght-normal.woff2
+!/assets/home-hero-swash-en.webp
+!/assets/home-hero-swash-zh.webp
+!/assets/home-hero-tidesnip-en.webp
+!/assets/home-hero-tidesnip-zh.webp
 !/assets/home-share-en.png
 !/assets/home-share-zh.png
 !/assets/site.css
@@ -33,9 +37,11 @@
 !/assets/tidesnip/
 /assets/tidesnip/*
 !/assets/tidesnip/result.png
+!/assets/tidesnip/result-en.png
 !/assets/tidesnip/share-en.png
 !/assets/tidesnip/share-zh.png
 !/assets/tidesnip/workspace.png
+!/assets/tidesnip/workspace-en.png
 !/astro.config.mjs
 !/contact/
 /contact/*

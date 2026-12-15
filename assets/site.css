@@ -393,6 +393,54 @@ a {
   .strata { grid-column: mid / full-end; --u: 1; }
 }
 
+/* Real screenshots of both tools, layered in front of the strata from 640px; phones hide them
+   with the strata. Flat and rectangular like the project screenshots: a ring of page colour cuts
+   each shot out of the water and out of the shot behind it. */
+.hero-shots {
+  display: none;
+  grid-column: content-start / content-end;
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 100 / 62;
+}
+
+.hero-shot {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  box-shadow: 0 0 0 6px var(--page);
+  transition: border-color 160ms ease-out;
+}
+/* The pointed or focused shot comes to the front, so its focus ring is never covered. */
+.hero-shot:hover,
+.hero-shot:focus-visible { z-index: 1; border-color: var(--brand); }
+.hero-shot img { display: block; width: 100%; height: auto; }
+.hero-shot-swash { top: 0; left: 0; width: 76%; }
+.hero-shot-tidesnip { right: 0; bottom: 0; width: 66%; }
+
+@media (prefers-color-scheme: dark) {
+  /* Light app screens; a touch dimmer so they don't outshine the headline on the dark page. */
+  .hero-shot img { filter: brightness(0.88); }
+}
+
+@media (min-width: 640px) {
+  .strata { grid-row: 2; }
+  .hero-shots { display: block; grid-row: 2; justify-self: end; width: min(92%, 520px); margin-right: var(--sp-4); }
+}
+
+/* Start these bands clear of the screenshot ring, so their ends never peek out as slivers. */
+@media (min-width: 640px) and (max-width: 959px) {
+  .strata .band-deep { --x: 24%; }
+}
+
+@media (min-width: 960px) {
+  .strata, .hero-shots { grid-row: 1; }
+  .hero-shots { grid-column: mid / content-end; width: 92%; margin-right: 0; }
+  .strata .band-azure { --x: 10%; }
+}
+
 .band {
   height: calc(var(--h) * var(--u));
   margin-left: var(--x);

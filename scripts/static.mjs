@@ -23,6 +23,10 @@ const resources = [
   'assets/Aswaveby-icon-color.svg',
   'assets/Aswaveby-logo-color.svg',
   'assets/Aswaveby-logo-white.svg',
+  'assets/home-hero-swash-en.webp',
+  'assets/home-hero-swash-zh.webp',
+  'assets/home-hero-tidesnip-en.webp',
+  'assets/home-hero-tidesnip-zh.webp',
   'assets/home-share-en.png',
   'assets/home-share-zh.png',
   'assets/fonts/Figtree-OFL.txt',
@@ -35,9 +39,11 @@ const resources = [
   'assets/swash/suggestion.png',
   'assets/swash/suggestion-en.png',
   'assets/tidesnip/result.png',
+  'assets/tidesnip/result-en.png',
   'assets/tidesnip/share-en.png',
   'assets/tidesnip/share-zh.png',
   'assets/tidesnip/workspace.png',
+  'assets/tidesnip/workspace-en.png',
   'assets/site.css',
 ];
 const expected = new Set([...generated, ...resources]);

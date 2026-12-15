@@ -1,16 +1,18 @@
 ---
 import { tidesnip } from '../site.mjs';
-const zh = Astro.props.lang === 'zh';
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const result = tidesnip[lang].result;
 ---
 <div class="demo">
   <figure class="project-demo">
-    <img src={tidesnip.result} width="2088" height="1109"
+    <img src={result.src} width={result.width} height={result.height}
       alt={zh
         ? '一张长图：上方标着「A · PDF 第 2 页」，是潮差公式 Range = high water − low water；下方标着「B · PDF 第 1 页」，是观测记录，06:00 高潮 4.8 m，12:00 低潮 1.2 m。'
-        : 'One copied image. The top part, labeled in Chinese as page 2 of PDF A, shows the formula “Range = high water − low water”. The bottom part, labeled as page 1 of PDF B, shows high tide at 4.8 m at 06:00 and low tide at 1.2 m at 12:00.'} />
+        : 'One copied image. The top part, labeled “A · PDF p. 2”, shows the formula “Tidal range = high tide − low tide”. The bottom part, labeled “B · PDF p. 1”, shows high tide at 4.8 m at 06:00 and low tide at 1.2 m at 12:00.'} />
     <figcaption>
-      <span>{zh ? 'Tidesnip 复制出的长图（示例讲义）' : 'An image copied from Tidesnip (sample handouts, Chinese labels)'}</span>
-      <a class="text-link" href={tidesnip.result}>
+      <span>{zh ? 'Tidesnip 复制出的长图（示例讲义）' : 'An image copied from Tidesnip (sample handouts)'}</span>
+      <a class="text-link" href={result.src}>
         {zh ? '查看原图' : 'View full size'}
         <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>

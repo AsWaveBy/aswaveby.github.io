@@ -13,8 +13,8 @@ const copy = tidesnip[lang];
     ? 'Tidesnip 是我给常对着教材和课件做题的学生做的 PDF 摘录工具。从几份 PDF 里框出要用的内容，拼成一张长图，一次贴进笔记，每段都标着出处和页码。'
     : 'I built Tidesnip for students who work through problems with a textbook and lecture slides open. Snip what you need from several PDFs and paste it into your notes as one image, with each part labeled by source and page.'}</p>
   <p>{zh
-    ? '公测版打开网页就能用，不用安装，也不用注册。我在 Windows 上测过桌面版 Edge 和 Chrome，macOS 还没实测。界面目前只有简体中文。'
-    : 'The free beta runs in your browser, with nothing to install and no account to create. I’ve tested it in desktop Edge and Chrome on Windows, but not yet on macOS. The interface is in Simplified Chinese only.'}</p>
+    ? '公测版打开网页就能用，不用安装，也不用注册。我在 Windows 电脑版 Edge 和 Chrome 上测试过，macOS 尚未测试。界面支持中英文，在左栏底部可以切换。'
+    : 'The free beta runs in your browser, with nothing to install and no account to create. I’ve tested it in desktop Edge and Chrome on Windows; macOS is not yet tested. The interface is available in English and Simplified Chinese, and you can switch at the bottom of the left column.'}</p>
   <div class="hero-actions">
     <a class="btn btn-primary" href={copy.beta}>
       {copy.try}
@@ -25,13 +25,13 @@ const copy = tidesnip[lang];
 
   <div class="demo demo-wide">
     <figure class="project-demo">
-      <img src={tidesnip.workspace} width="1280" height="768"
+      <img src={copy.workspace.src} width={copy.workspace.width} height={copy.workspace.height}
         alt={zh
           ? 'Tidesnip 界面。左侧摘录栏勾选了两张卡片，分别来自 Tide Guide.pdf 第 2 页和 North Cove.pdf 第 1 页；右侧阅读区打开了 North Cove 的潮位观测示例讲义。'
-          : 'The Tidesnip interface in Chinese. Two snips are checked in the left column, from page 2 of Tide Guide.pdf and page 1 of North Cove.pdf. The reader on the right shows the North Cove tide observations handout.'} />
+          : 'The Tidesnip interface in English. Two snips are checked in the left column, from page 2 of Tide Guide.pdf and page 1 of North Cove.pdf. The reader on the right shows the North Cove tide observations handout.'} />
       <figcaption>
         <span>{zh ? '左栏放摘录卡片，右边读 PDF（示例讲义）' : 'Snips on the left, the PDF on the right (sample handouts)'}</span>
-        <a class="text-link" href={tidesnip.workspace}>
+        <a class="text-link" href={copy.workspace.src}>
           {zh ? '查看原图' : 'View full size'}
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
@@ -53,7 +53,7 @@ const copy = tidesnip[lang];
     <ol>
       <li><strong>Snip the formula.</strong> Drag in handout A, go to page 2, press <kbd>S</kbd> and drag a box around the formula. When you let go, a card appears in the left column.</li>
       <li><strong>Switch PDFs and keep going.</strong> Drag in handout B and box the high and low tide readings on page 1. Your first card stays in the column. Press <kbd>Esc</kbd> when you’re done snipping.</li>
-      <li><strong>Pick the order, then copy.</strong> Check A, then B, and select <span lang="zh-Hans">复制长图</span> (Copy long image). Press <kbd>Ctrl</kbd>+<kbd>V</kbd> in any notes app that accepts images.</li>
+      <li><strong>Pick the order, then copy.</strong> Check A, then B, and select “Copy long image”. Press <kbd>Ctrl</kbd>+<kbd>V</kbd> in any notes app that accepts images.</li>
     </ol>
   )}
 
@@ -78,19 +78,19 @@ const copy = tidesnip[lang];
   {zh ? (
     <p>在左栏底部点「备份与恢复 → 备份摘录库」，会下载一个 <code>.tidesnip</code> 文件。到新的浏览器或网址打开 Tidesnip，先别截新卡，点「恢复摘录库」选这个文件。只能恢复到空库，不会合并或覆盖已有摘录。每份文档第一次回原页时，要重新选一次对应的 PDF。备份没有加密，请收好。</p>
   ) : (
-    <p>At the bottom of the left column, select <span lang="zh-Hans">备份与恢复 → 备份摘录库</span> (Backup and restore → Back up library) to download a <code>.tidesnip</code> file. Open Tidesnip in the other browser or at the other address, and before snipping anything new, select <span lang="zh-Hans">恢复摘录库</span> (Restore library) and choose the file. You can only restore into an empty library, so nothing gets merged or overwritten. The first time you go back to a page in each document, you’ll need to choose its PDF again. Backups aren’t encrypted, so keep them safe.</p>
+    <p>At the bottom of the left column, select “Backup and restore → Back up library” to download a <code>.tidesnip</code> file. Open Tidesnip in the other browser or at the other address, and before snipping anything new, select “Restore library” and choose the file. You can only restore into an empty library, so nothing gets merged or overwritten. The first time you go back to a page in each document, you’ll need to choose its PDF again. Backups aren’t encrypted, so keep them safe.</p>
   )}
   {zh ? (
     <p>想在别的地方留一份，点「导出所选」或「导出本书」，会下载一个装着 Markdown 和原图的 ZIP。解压后让 <code>Tidesnip.md</code> 和 <code>images</code> 文件夹待在一起。ZIP 里有原文件名，分享前请检查。它不能用来恢复摘录库。</p>
   ) : (
-    <p>To keep a copy somewhere else, select <span lang="zh-Hans">导出所选</span> (Export selected) or <span lang="zh-Hans">导出本书</span> (Export this book). You’ll get a ZIP with a Markdown file and the original images. After unzipping, keep <code>Tidesnip.md</code> next to the <code>images</code> folder. The ZIP includes your file names, so check it before you share it. You can’t restore a library from it.</p>
+    <p>To keep a copy somewhere else, select “Export selected” or “Export PDF”. You’ll get a ZIP with a Markdown file and the original images. After unzipping, keep <code>Tidesnip.md</code> next to the <code>images</code> folder. The ZIP includes your file names, so check it before you share it. You can’t restore a library from it.</p>
   )}
 
   <h2>{zh ? '断网也能用吗？' : 'Does it work offline?'}</h2>
   {zh ? (
     <p>在公测版里点「离线使用」，保持联网，直到看到「离线资源已就绪」。之后断网也能打开同一个网址，摘录新的本地 PDF，导出和备份。出现「新版就绪」时，先保存摘录、关掉其他 Tidesnip 标签页，再点「刷新到新版本」。页面不会自己刷新打断你，刷新后要重新打开 PDF。</p>
   ) : (
-    <p>In the beta, select <span lang="zh-Hans">离线使用</span> (Offline use) and stay online until you see <span lang="zh-Hans">离线资源已就绪</span> (offline files ready). After that, you can open the same address without a connection, snip new local PDFs, export and back up. When <span lang="zh-Hans">新版就绪</span> (new version ready) appears, save your work, close any other Tidesnip tabs and select <span lang="zh-Hans">刷新到新版本</span> (refresh to the new version). Tidesnip never refreshes on its own while you read, and you’ll need to reopen your PDF afterward.</p>
+    <p>In the beta, select “Offline use” and stay online until you see “Offline files are ready”. After that, you can open the same address without a connection, snip new local PDFs, export and back up. When “Update ready” appears, save your work, close any other Tidesnip tabs and select “Refresh to new version”. Tidesnip never refreshes on its own while you read, and you’ll need to reopen your PDF afterward.</p>
   )}
 
   <h2>{zh ? '它还不能做什么？' : 'What can’t it do yet?'}</h2>
