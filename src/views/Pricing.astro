@@ -4,35 +4,39 @@ const { lang } = Astro.props;
 const zh = lang === 'zh';
 ---
 <article class="reading">
-  <h1>{zh ? '价格' : 'Pricing'}</h1>
+  <h1>{zh ? 'Swash 价格' : 'Swash pricing'}</h1>
   <p class="lede">{zh
-    ? 'Swash 在线公测免费，目前没有订阅可买。'
-    : 'The Swash online beta is free. There are no subscriptions for sale yet.'}</p>
+    ? '在线公测和开源核心都免费。付费订阅尚未开售。'
+    : 'The online beta and open-source core are free. Paid subscriptions aren’t on sale yet.'}</p>
 
+  <h2>{zh ? '在线公测' : 'Free online reviews'}</h2>
   {zh ? (
-    <p><a href={swash[lang].beta}>在线批改自己的作文</a>不用注册，也不用自己配置模型或支付模型费用。每个浏览器每天最多成功批改 1 篇，受<a href={href(swash.page, lang) + '#limits'}>全站额度</a>限制。</p>
+    <p><a href={swash[lang].beta}>批改自己的作文</a>不用注册，也不用自己配置模型或支付模型费用。每个浏览器每天最多成功批改 1 篇，每篇不超过 500 个英文单词。全站每天最多调用模型 50 次，另设费用上限。<a href={href(swash.page, lang) + '#limits'}>查看批改限制和恢复时间</a>。</p>
     <p><a href={swash[lang].example}>试改范文</a>、回看批改结果和复习错题都不占额度。当天的次数用完了，也可以继续练习。</p>
   ) : (
-    <p>You can <a href={swash[lang].beta}>submit an essay online</a> without an account. I cover model setup and costs during the beta. Each browser gets up to one successful review a day, subject to <a href={href(swash.page, lang) + '#limits'}>sitewide limits</a>.</p>
+    <p>You can <a href={swash[lang].beta}>submit an essay</a> without signing up or paying for a model. Each browser gets up to one successful review a day, with a limit of 500 English words per essay. The site has a daily limit of 50 model requests and a spending cap. <a href={href(swash.page, lang) + '#limits'}>See how the limits work and when they reset</a>.</p>
     <p>You can <a href={swash[lang].example}>try the sample</a> or revisit saved feedback and suggestions without using your allowance, even after you’ve reached your daily limit.</p>
   )}
 
   <h2>{zh ? '在本机运行 Swash' : 'Running Swash locally'}</h2>
   {zh ? (
-    <p>核心功能免费。你可以按 <a href={swash.source}>GitHub 上的说明</a>在本机运行 Swash。使用自己配置的模型时，服务商可能按用量直接向你收费。</p>
+    <p>你可以按 <a href={swash.source}>GitHub 上的说明</a>在本机免费运行开源版。批改时需要自己配置模型，所选服务商可能按用量直接向你收费。</p>
   ) : (
-    <p>The core software is free. Follow the <a href={swash.source}>instructions on GitHub</a> to run Swash locally. If you connect your own model, the provider you choose may bill you directly for usage.</p>
+    <p>Follow the <a href={swash.source}>instructions on GitHub</a> to run the open-source software locally for free. For AI reviews, you’ll need to connect a model. Your provider may bill you directly for usage.</p>
   )}
 
   <h2>{zh ? '未来可选的托管服务' : 'Plans for hosted feedback'}</h2>
   <p>{plans[lang]}</p>
+  <p>{zh
+    ? '我希望为世界各地说中文的学习者提供这项服务，包括在美国生活的华人和留学生。你可以用它练习写英文课程作业，也可以推敲日常邮件里的措辞。'
+    : 'I’d like to offer these plans to Chinese speakers worldwide, including international students and other Chinese speakers living in the US. You might use Swash to practice writing for a class or to fine-tune an everyday email.'}</p>
 
   <h2>{zh ? '订阅价格与税费' : 'Subscription prices and taxes'}</h2>
   <p>{zh
-    ? '开放订阅前，我会以美元公布两档订阅的月费。'
-    : 'I’ll publish the monthly price of each plan in US dollars before subscriptions open.'}</p>
+    ? '月费和开售时间还没定。开放订阅前，我会以美元公布两档的月费。'
+    : 'I haven’t set prices or a launch date. I’ll publish both monthly prices in US dollars before subscriptions open.'}</p>
   <p>{zh
-    ? '我计划通过第三方销售商（merchant of record）向全球用户销售订阅，由它处理交易和适用的销售税或增值税。'
-    : 'I plan to sell subscriptions worldwide through a merchant of record, which will handle the transactions and any applicable sales tax or VAT.'}</p>
+    ? '我计划由第三方销售商处理交易和适用的销售税或增值税。具体销售商还没选定。'
+    : 'I plan to use a merchant of record to handle transactions and any applicable sales tax or VAT. I haven’t chosen one yet.'}</p>
   <p>{zh ? '如有价格方面的问题，请发邮件至 ' : 'For pricing questions, email '}<a href={`mailto:${email}`}>{email}</a>{zh ? '。' : '.'}</p>
 </article>

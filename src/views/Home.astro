@@ -10,17 +10,25 @@ const project = swash[lang];
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-grid">
     <div class="hero-copy">
-      <h1 id="hero-title">{zh ? <>AI 为什么<span>要改我这句话？</span></> : 'Why did AI change my sentence?'}</h1>
-      <p class="hero-lede">{zh
-        ? '写英语作文时，我总想问这个。我是 Hixz12，Aswaveby 是我一个人的软件工作室。我做的 Swash 会在原文里标出建议，用中文或英文讲清原因。公测免费，试改范文不用注册，也不占批改额度。'
-        : 'I kept asking that while writing in English. I’m Hixz12, and Aswaveby is my one-person software studio. I built Swash to explain edits in Chinese or English. Try the free beta’s sample essay without signing up or using your daily review.'}</p>
+      <h1 id="hero-title">{zh
+        ? <>Swash 帮说中文的你<span>把英文写得更好</span></>
+        : <>Swash helps <span>Chinese-speaking</span> learners improve their English writing.</>}</h1>
+      <p class="hero-lede">
+        {zh
+          ? <>贴上英语短文，逐条查看修改建议。<br />讲解可以选中文或英文。</>
+          : 'See suggested edits in your draft, with explanations in Chinese or English.'}
+        <span>{zh ? '在线公测免费，无需注册。' : 'Free public beta. No sign-up required.'}</span>
+      </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href={project.example}>
-          {project.sample}
+        <a class="btn btn-primary" href={project.beta}>
+          {project.try}
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
-        <a class="btn btn-secondary" href={href('contact', lang)}>{zh ? '联系我' : 'Get in touch'}</a>
+        <a class="btn btn-secondary" href={href('pricing', lang)}>{zh ? '查看价格' : 'View pricing'}</a>
       </div>
+      <p class="hero-sample">
+        <a href={project.example}>{project.sample}</a>{zh ? '，不占批改额度。' : ' without using your daily review.'}
+      </p>
     </div>
 
     <div class="strata" aria-hidden="true">
@@ -51,17 +59,20 @@ const project = swash[lang];
 <section class="projects" id="projects" aria-labelledby="projects-title">
   <div class="wrap project reveal">
     <div class="project-copy">
-      <span class="status">{project.status}</span>
-      <h2 id="projects-title">{swash.name}</h2>
-      <p class="byline">{project.description}</p>
+      <div class="project-heading">
+        <h2 id="projects-title">{swash.name}</h2>
+        <span class="status">{project.status}</span>
+      </div>
+      <p class="byline">{zh ? '为什么要把 wrote 改成 write？' : 'Why change “wrote” to “write”?'}</p>
       {zh
-        ? <p>你也可以<a href={project.beta}>贴一篇自己的短文</a>。下次用同一个浏览器打开 Swash，就能对照原稿和改稿，复习自己收藏的建议。</p>
-        : <p>You can also <a href={project.beta}>paste your own essay</a>. Come back in the same browser to compare your draft with the original and revisit suggestions you saved.</p>}
+        ? <p>这是 Swash 在化学实验范文里标出的一处问题。你也可以<a href={project.beta}>试改自己的英文邮件或课程短文</a>，把容易写错的句子收进错题本。下次用同一个浏览器打开，试试不看答案，自己改一遍。</p>
+        : <p>That’s one edit Swash suggests in the sample essay. You can <a href={project.beta}>try it on an email or a short essay for class</a> and save a tricky sentence. Come back in the same browser and try correcting it from memory.</p>}
       <p class="source-links">
         <a class="text-link" href={href(swash.page, lang)}>
           {zh ? '了解 Swash' : 'More about Swash'}
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
+        <a href={href(swash.page, lang) + '#updates'}>{zh ? '更新记录' : 'Web app updates'}</a>
         <a href={swash.source}>{project.code}</a>
       </p>
     </div>
@@ -86,17 +97,20 @@ const project = swash[lang];
     </div>
     <div class="about-text reveal" style="--d:1">
       <p>{zh
-        ? '我是化学专业的学生，还在学写代码，Swash 是我动手做的第一个工具。'
-        : 'I’m a chemistry student learning to code, and Swash is my first project.'}</p>
+        ? '我是 Hixz12，Aswaveby 是我一个人的软件工作室。写英语作文时，我总想问「AI 为什么要改我这句话？」这就是我做 Swash 的起点。'
+        : 'I’m Hixz12. I run Aswaveby, a one-person software studio. Whenever I wrote in English, I kept wondering, “Why did AI change my sentence?” That’s how Swash began.'}</p>
       {zh
         ? <p>名字取自 Soulostar 的曲子《<cite lang="en">As The Waves Wash Over Me</cite>》，我把每个项目都看作一道浪。</p>
         : <p>The name comes from Soulostar’s track <cite>As The Waves Wash Over Me</cite>. To me, every project is a wave.</p>}
       <p>
         <a class="text-link" href={href('about', lang)}>
-          {zh ? '读读我的故事' : 'About Aswaveby LLC'}
+          {zh ? '读读我的故事' : 'Read my story'}
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
       </p>
+      {zh
+        ? <p>用过 Swash？欢迎<a href={href('contact', lang)}>告诉我</a>哪些讲解帮到了你，哪些还没说清楚。</p>
+        : <p>Have you tried Swash? <a href={href('contact', lang)}>Tell me</a> which explanations helped and which left you puzzled.</p>}
     </div>
   </div>
 </section>
@@ -129,8 +143,8 @@ const project = swash[lang];
       <details>
         <summary>{zh ? '用 Swash 批改作文时，谁会收到我的文字？' : 'Where does my writing go for AI feedback in Swash?'}</summary>
         {zh
-          ? <p>草稿、反馈和错题本都存在本机浏览器里。只有你提交批改时，公测版才会把当前作文的全文、写作场景、英语水平和讲解语言发给 Cloudflare Workers AI。<a href={href('privacy', lang) + '#swash'}>查看数据处理和清除方法</a>。</p>
-          : <p>The beta keeps drafts, feedback and saved suggestions in this browser. When you request a review, Cloudflare Workers AI receives the full essay, writing context, English level and your choice of language for explanations. <a href={href('privacy', lang) + '#swash'}>See how your data is handled and how to clear it</a>.</p>}
+          ? <p>草稿、反馈和错题本都存在本机浏览器里。只有你提交批改时，公测版才会把当前作文的全文、写作场景、英语水平和讲解语言，经 Aswaveby 运营的转发服务交给 OpenAI 处理。<a href={href('privacy', lang) + '#swash'}>查看数据处理和清除方法</a>。</p>
+          : <p>The beta keeps drafts, feedback and saved suggestions in this browser. When you request a review, the full essay, writing context, English level and your choice of language for explanations go to OpenAI for processing, through a relay service run by Aswaveby. <a href={href('privacy', lang) + '#swash'}>See how your data is handled and how to clear it</a>.</p>}
       </details>
       <details>
         <summary>{zh ? '怎么联系我？' : 'How can I reach you?'}</summary>

@@ -1,4 +1,5 @@
 export const origin = 'https://aswaveby.com';
+export const legalName = 'ASWAVEBY LLC';
 export const email = 'hello@aswaveby.com';
 export const studio = 'https://github.com/AsWaveBy';
 export const founder = 'https://github.com/Hixz12-ASW';
@@ -24,6 +25,23 @@ export const swash = {
   source: 'https://github.com/AsWaveBy/Swash',
   license: '/assets/swash/LICENSE.txt',
   upstream: 'https://github.com/ETOLucy/WriteMelo/tree/134c9f9d17097f165a942c59c743c38755ab4ef3',
+  releases: [
+    {
+      version: '1.4', commit: 'f868b9d4388538b4b97805bbef6c42941b5d80cb',
+      en: 'Choose the interface and explanation languages separately. See when your allowance resets in your local time.',
+      zh: '界面和讲解可以分别选择中文或英文。额度恢复时间按设备所在时区显示。',
+    },
+    {
+      version: '1.3', commit: '59f1eddac8255091a6d450cad1d5581366f990ae',
+      en: 'Pick a daily writing challenge, try the sample’s grammar rule on a new sentence and see your learning report.',
+      zh: '每天可以选题练笔。读完范文讲解，还能换一句试试同一条规则，在学习报告里回顾练习情况。',
+    },
+    {
+      version: '1.2', commit: '0d2df638ce47ca54aba54f9dbe52ca342cbe7166',
+      en: 'Set your writing context and level, revisit saved corrections and export drafts. You can keep writing offline after your first visit.',
+      zh: '可以选择写作场景和英语水平，分次复习错题、导出作文。首次加载完成后，断网也能继续写。',
+    },
+  ],
   en: {
     ...swashLinks('en'),
     status: 'Free public beta',
@@ -53,30 +71,30 @@ function page(path, lastmod, en, zh) {
 
 // Update the date of a page pair only when its content changes.
 export const pages = {
-  home: page('', '2026-12-14',
-    ['Home', 'Aswaveby · Home of Swash, an English writing coach', 'Aswaveby is Hixz12’s one-person software studio. Try a sample essay in the free Swash beta and read the reasons for each edit in Chinese or English. No sign-up required.'],
-    ['首页', 'Aswaveby · 英语写作教练 Swash', 'Aswaveby 是 Hixz12 一个人的软件工作室。Swash 免费公测中，无需注册就能试改英语范文，用中文或英文了解每条建议的理由。']),
-  projects: page('projects/', '2026-12-14',
-    ['Projects', 'Projects · Aswaveby', 'Explore Swash, Aswaveby’s first open-source project. Practice writing in English, read explanations in Chinese or English and save suggestions to revisit.'],
-    ['项目', '项目一览 · Aswaveby', '了解 Aswaveby 的第一个开源项目 Swash。在线练习英语写作，选择中文或英文讲解，把想复习的建议收进错题本。']),
-  swash: page('projects/swash/', '2026-12-14',
-    ['Swash', 'Swash by Aswaveby · English writing feedback with Chinese explanations', 'Swash helps native Chinese speakers improve their English writing with feedback in Chinese or English. Try the free beta. No account required.'],
-    ['Swash', 'Swash 英文作文批改工具 · 中文讲解 · Aswaveby', 'Swash 为中文母语者提供英文作文批改，支持中文或英文讲解。免费公测期间，无需账号就能试改范文或提交自己的作文，了解每处修改的理由。']),
-  pricing: page('pricing/', '2026-12-14',
-    ['Pricing', 'Pricing · Aswaveby', 'The Swash beta and core software are free. Learn about possible provider fees when using your own model and plans for optional hosted subscriptions.'],
-    ['价格', '价格 · Aswaveby', 'Swash 在线公测和核心功能免费。了解本地版自选模型可能产生的第三方费用，以及未来可选的托管订阅计划。']),
-  about: page('about/', '2026-12-14',
-    ['About', 'About Aswaveby LLC · Aswaveby', 'Aswaveby LLC is a Missouri limited liability company. Find out how this one-person software studio got its name and why Hixz12 built Swash.'],
-    ['关于', '关于工作室与创始人 Hixz12 · Aswaveby', '了解 Aswaveby 的方向，听创始人 Hixz12 讲述化学、音乐、海浪和英语写作练习工具 Swash 的故事。']),
-  contact: page('contact/', '2026-12-13',
-    ['Contact', 'Contact Aswaveby LLC · Aswaveby', 'Contact Aswaveby LLC, a Missouri limited liability company, about Swash, planned subscriptions or privacy. Find the studio and Hixz12 on GitHub.'],
-    ['联系', '联系 Hixz12 · Aswaveby', '通过邮箱咨询项目、订阅计划或隐私事项，也可以查看 Aswaveby 工作室和 Hixz12 各自的 GitHub 主页。']),
-  privacy: page('privacy/', '2026-12-14',
-    ['Privacy', 'Privacy on this site and in the Swash beta · Aswaveby', 'Learn what Swash sends to Cloudflare for feedback and how to clear drafts, reviews and saved suggestions from this browser. See how Aswaveby handles site visits.'],
-    ['隐私说明', '官网与 Swash 公测版隐私说明 · Aswaveby', '了解 Swash 批改时会向 Cloudflare 发送什么，怎样清除本机草稿、反馈和错题本，以及官网如何处理访问请求与偏好。']),
-  terms: page('terms/', '2026-12-14',
-    ['Terms', 'Terms for this site and the Swash beta · Aswaveby', 'Read the Swash beta usage limits, how to assess AI feedback, and how the MIT License for Swash relates to this site’s content and branding.'],
-    ['使用条款', '官网与 Swash 公测版使用条款 · Aswaveby', '了解 Swash 免费公测的用量限制、如何看待 AI 建议，以及源码的 MIT 许可与网站内容和品牌权利的区别。']),
+  home: page('', '2026-12-15',
+    ['Home', 'Swash · English writing practice for Chinese speakers · Aswaveby', 'Try Swash free without signing up. Get feedback on your English draft, read the reasons in Chinese or English and decide which changes to make.'],
+    ['首页', 'Swash 英语写作练习 · Aswaveby', 'Swash 帮助说中文的学习者练习英语写作。在原文中查看建议，选择中文或英文讲解，自己决定怎么改。在线公测免费，无需注册。']),
+  projects: page('projects/', '2026-12-15',
+    ['Projects', 'Projects · Swash and its open-source code · Aswaveby', 'Explore Swash, an English writing coach for Chinese speakers. Try a sample without using your daily review, or read the open-source code.'],
+    ['项目', '开源项目与免费试用 · Aswaveby', '了解 Aswaveby 开发的英语写作工具 Swash，免费试改一篇不占批改额度的范文，或查看开源代码。']),
+  swash: page('projects/swash/', '2026-12-15',
+    ['Swash', 'Swash · English writing feedback in Chinese or English · Aswaveby', 'See how Swash marks passages in an English draft and explains each edit. Try the free beta without an account, check review limits and browse web app updates.'],
+    ['Swash', 'Swash 英语作文批改与中英文讲解 · Aswaveby', '在英语作文原文里逐条查看修改建议和中英文讲解。免费公测无需注册，可试改范文、复习错题，查看批改限额和网页版更新记录。']),
+  pricing: page('pricing/', '2026-12-15',
+    ['Pricing', 'Swash pricing · Free beta and open-source core · Aswaveby', 'The Swash beta and open-source core are free. A model provider may charge for local use. Two optional hosted subscriptions are planned and are not on sale.'],
+    ['价格', 'Swash 免费公测与订阅计划 · Aswaveby', '在线公测和开源核心免费。在本机使用自选模型可能产生服务商费用。两档含模型用量的托管月订阅仍在计划中，尚未开售。']),
+  about: page('about/', '2026-12-15',
+    ['About', 'About Aswaveby and its founder Hixz12', `${legalName} was formed in Missouri in 2026. Meet Hixz12, the founder who develops Swash and answers questions from learners.`],
+    ['关于', '关于 Aswaveby 与创始人 Hixz12', `${legalName} 于 2026 年在美国密苏里州成立。了解创始人 Hixz12 开发和维护 Swash、为学习者提供支持的经历。`]),
+  contact: page('contact/', '2026-12-15',
+    ['Contact', 'Contact Aswaveby · Swash support and feedback', `Email Hixz12 at ${legalName} about Swash, pricing plans or privacy. Find Aswaveby and the founder on GitHub.`],
+    ['联系', '联系 Aswaveby · Swash 支持与反馈', '向 Hixz12 反馈 Swash 使用体验，咨询订阅计划或隐私问题，也可以查看 Aswaveby 和创始人各自的 GitHub 主页。']),
+  privacy: page('privacy/', '2026-12-15',
+    ['Privacy', 'Privacy on this site and in the Swash beta · Aswaveby', `Learn how ${legalName} handles site visits, what Swash sends for review and how to clear drafts and saved feedback from your browser.`],
+    ['隐私说明', '官网与 Swash 公测版隐私说明 · Aswaveby', `了解 ${legalName} 如何处理网站访问、Swash 批改时发送哪些内容，以及如何清除浏览器里的草稿、反馈和错题。`]),
+  terms: page('terms/', '2026-12-15',
+    ['Terms', 'Terms for this site and the Swash beta · Aswaveby', `Read the terms from ${legalName} for using the free Swash beta, including review limits, AI feedback and the scope of the MIT License.`],
+    ['使用条款', '官网与 Swash 公测版使用条款 · Aswaveby', `查看 ${legalName} 的官网和免费公测使用条款，了解 Swash 的批改限制、如何看待 AI 建议及 MIT 许可的适用范围。`]),
 };
 
 export const languages = { en: 'en', zh: 'zh-Hans' };

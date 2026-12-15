@@ -1,6 +1,6 @@
 ---
 import Icons from './components/Icons.astro';
-import { email, founder, href, languages, origin, pages, studio } from './site.mjs';
+import { email, founder, href, languages, legalName, origin, pages, studio, swash } from './site.mjs';
 
 const { id, lang, errorTitle } = Astro.props;
 const zh = lang === 'zh';
@@ -18,7 +18,7 @@ const schema = id && {
   '@graph': [
     {
       '@type': 'Organization', '@id': origin + '/#studio',
-      name: 'Aswaveby LLC', legalName: 'Aswaveby LLC', alternateName: 'AsWaveBy',
+      name: 'Aswaveby', legalName, alternateName: 'AsWaveBy', foundingDate: '2026',
       url: origin + '/', logo: origin + '/assets/Aswaveby-icon-color-1024px.png', email, sameAs: [studio],
       founder: { '@type': 'Person', name: 'Hixz12', url: founder },
     },
@@ -29,9 +29,10 @@ const schema = id && {
     },
     ...(id === 'swash' ? [{
       '@type': 'SoftwareApplication', '@id': origin + href('swash', 'en') + '#software',
-      name: 'Swash by Aswaveby', applicationCategory: 'EducationalApplication',
+      name: swash.name, applicationCategory: 'EducationalApplication',
+      url, description, inLanguage: Object.values(languages), operatingSystem: 'Web',
       publisher: { '@id': origin + '/#studio' },
-      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      offers: { '@type': 'Offer', name: swash[lang].status, url: swash[lang].beta, price: 0, priceCurrency: 'USD' },
     }] : []),
     ...(!home ? [{
       '@type': 'BreadcrumbList',
@@ -84,7 +85,7 @@ const schema = id && {
     <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
     <link rel="icon" href="/assets/Aswaveby-icon-color.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="stylesheet" href="/assets/site.css?v=20261213-swash" />
+    <link rel="stylesheet" href="/assets/site.css?v=20261215-writing" />
     {home && <script is:inline>
       // Support old bookmarks on static hosts as well as the main site.
       if (location.pathname === '/') {
@@ -147,7 +148,7 @@ const schema = id && {
           <a href={founder}>{zh ? 'Hixz12 的 GitHub' : 'Hixz12 on GitHub'}</a>
           {['privacy', 'terms'].map(key => <a href={href(key, lang)}>{pages[key][lang][0]}</a>)}
         </nav>
-        <p class="copyright">© 2026 Aswaveby LLC</p>
+        <p class="copyright">© 2026 {legalName}</p>
       </div>
     </footer>
     <script is:inline>

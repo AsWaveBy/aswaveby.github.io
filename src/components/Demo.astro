@@ -21,10 +21,10 @@ const demo = swash[Astro.props.lang];
     <p>{zh
       ? '这篇虚构的范文里，作者第一次做化学实验，光顾着看溶液变蓝，忘了计时。'
       : 'In this fictional essay, a student is so excited to see the liquid turn blue that they forget to time the reaction.'}</p>
-    <p class="correction" lang="en">
-      <del><span class="sr-only">Original wording, </span>didn't wrote</del>
+    <p class="correction">
+      <del><span class="sr-only">{zh ? '原文，' : 'Original wording, '}</span><span lang="en">didn't wrote</span></del>
       <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-      <ins><span class="sr-only">Suggested wording, </span>didn't write</ins>
+      <ins><span class="sr-only">{zh ? '建议改为，' : 'Suggested wording, '}</span><span lang="en">didn't write</span></ins>
     </p>
     {zh
       ? <p><em lang="en">didn't</em> 已经表示过去，后面的动词用原形 <em lang="en">write</em>。每一处改不改，都由你决定。</p>
