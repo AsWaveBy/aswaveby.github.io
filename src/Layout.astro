@@ -1,18 +1,25 @@
 ---
 import Icons from './components/Icons.astro';
-import { email, founder, href, languages, legalName, origin, pages, studio, swash } from './site.mjs';
+import { email, founder, href, languages, legalName, origin, pages, studio, swash, tidesnip } from './site.mjs';
 
 const { id, lang, errorTitle } = Astro.props;
 const zh = lang === 'zh';
 const home = id === 'home';
 const other = zh ? 'en' : 'zh';
+const product = { swash, tidesnip }[id];
 const [, title, description] = id ? pages[id][lang] : [];
 const url = id && origin + href(id, lang);
-const image = `${origin}/assets/swash/share-${lang}.png?v=${zh ? '20261214-coach' : '20261214-bilingual'}`;
-const imageAlt = zh
-  ? 'Aswaveby 标志和 Swash 的英语作文修改建议，附中文解释。'
-  : 'The Aswaveby logo and a Swash example explaining why “didn’t wrote” changes to “didn’t write”.';
-const crumbs = !id || home ? [] : ['home', ...(id === 'swash' ? ['projects'] : []), id];
+const image = id === 'tidesnip'
+  ? `${origin}/assets/tidesnip/share-${lang}.png?v=20261215`
+  : `${origin}/assets/swash/share-${lang}.png?v=${zh ? '20261214-coach' : '20261214-bilingual'}`;
+const imageAlt = id === 'tidesnip'
+  ? (zh
+    ? 'Aswaveby 标志和 Tidesnip 复制出的长图：上方是讲义 A 第 2 页的潮差公式，下方是讲义 B 第 1 页的高低潮记录。'
+    : 'The Aswaveby logo and an image copied from Tidesnip: a tidal range formula from page 2 of one PDF above high and low tide readings from page 1 of another.')
+  : (zh
+    ? 'Aswaveby 标志和 Swash 的英语作文修改建议，附中文解释。'
+    : 'The Aswaveby logo and a Swash example explaining why “didn’t wrote” changes to “didn’t write”.');
+const crumbs = !id || home ? [] : ['home', ...(product ? ['projects'] : []), id];
 const schema = id && {
   '@context': 'https://schema.org',
   '@graph': [
@@ -27,12 +34,13 @@ const schema = id && {
       url: origin + '/', inLanguage: Object.values(languages),
       publisher: { '@id': origin + '/#studio' },
     },
-    ...(id === 'swash' ? [{
-      '@type': 'SoftwareApplication', '@id': origin + href('swash', 'en') + '#software',
-      name: swash.name, applicationCategory: 'EducationalApplication',
-      url, description, inLanguage: Object.values(languages), operatingSystem: 'Web',
+    ...(product ? [{
+      '@type': 'SoftwareApplication', '@id': origin + href(id, 'en') + '#software',
+      name: product.name, applicationCategory: 'EducationalApplication',
+      url, description, inLanguage: product.appLanguages, operatingSystem: 'Web',
+      ...(product.requirements ? { browserRequirements: product.requirements } : {}),
       publisher: { '@id': origin + '/#studio' },
-      offers: { '@type': 'Offer', name: swash[lang].status, url: swash[lang].beta, price: 0, priceCurrency: 'USD' },
+      offers: { '@type': 'Offer', name: product[lang].status, url: product[lang].beta, price: 0, priceCurrency: 'USD' },
     }] : []),
     ...(!home ? [{
       '@type': 'BreadcrumbList',
@@ -85,7 +93,7 @@ const schema = id && {
     <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
     <link rel="icon" href="/assets/Aswaveby-icon-color.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="stylesheet" href="/assets/site.css?v=20261215-writing" />
+    <link rel="stylesheet" href="/assets/site.css?v=20261215-tidesnip" />
     {home && <script is:inline>
       // Support old bookmarks on static hosts as well as the main site.
       if (location.pathname === '/') {
@@ -127,7 +135,7 @@ const schema = id && {
         <div class="nav-items" id="navigation">
           {['projects', 'pricing', 'about', 'contact'].map(key => (
             <a href={href(key, lang)} aria-current={id === key ? 'page' : undefined}
-              class:list={{ 'current-section': key === 'projects' && id === 'swash' }}>
+              class:list={{ 'current-section': key === 'projects' && !!product }}>
               {pages[key][lang][0]}
             </a>
           ))}

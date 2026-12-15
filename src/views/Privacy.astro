@@ -1,16 +1,16 @@
 ---
-import { email, href, legalName, swash } from '../site.mjs';
+import { email, href, legalName, swash, tidesnip } from '../site.mjs';
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 ---
 <article class="reading">
-  <h1>{zh ? '官网与 Swash 公测版隐私说明' : 'Privacy on this site and in the Swash beta'}</h1>
+  <h1>{zh ? '官网、Swash 与 Tidesnip 公测版隐私说明' : 'Privacy on this site and in the Swash and Tidesnip betas'}</h1>
   <p class="lede">
     <time datetime="2026-12-15">{zh ? '2026 年 12 月 15 日生效' : 'Effective December 15, 2026'}</time>
   </p>
   <p>{zh
-    ? `本说明中的「我们」指 ${legalName}，一家由 Hixz12 创办的美国密苏里州有限责任公司。我们运营官网 aswaveby.com 和 Swash 在线公测版 swash.aswaveby.com。官网本身不接收作文。`
-    : `In this policy, “we” means ${legalName}, a Missouri limited liability company founded by Hixz12. We operate aswaveby.com and the Swash beta at swash.aswaveby.com. The main website doesn’t accept essays.`}</p>
+    ? `本说明中的「我们」指 ${legalName}，一家由 Hixz12 创办的美国密苏里州有限责任公司。我们运营官网 aswaveby.com、Swash 在线公测版 swash.aswaveby.com 和 Tidesnip 公测版 tidesnip.aswaveby.com。官网本身不接收作文或文件。`
+    : `In this policy, “we” means ${legalName}, a Missouri limited liability company founded by Hixz12. We operate aswaveby.com, the Swash beta at swash.aswaveby.com and the Tidesnip beta at tidesnip.aswaveby.com. The main website doesn’t accept essays or files.`}</p>
 
   <h2 id="swash">{zh ? 'Swash 草稿与批改' : 'Swash drafts and reviews'}</h2>
   <p>{zh
@@ -36,7 +36,7 @@ const zh = lang === 'zh';
     <p>If you run <a href={swash.source}>Swash locally</a>, the text needed for AI feedback goes to the model you configure. If you use a third-party provider, its data policies apply.</p>
   )}
 
-  <h2>{zh ? '离线访问、备份与导出' : 'Offline access, backups and exports'}</h2>
+  <h2>{zh ? 'Swash 离线访问、备份与导出' : 'Offline access, backups and exports in Swash'}</h2>
   <p>{zh
     ? '支持离线访问的浏览器会缓存网页、字体和图标等应用文件。离线缓存不含你的作文或批改结果，这些学习记录另存在浏览器里。'
     : 'Supported browsers cache app files such as pages, fonts and icons for offline use. Your browser stores your essays and feedback separately from this offline cache.'}</p>
@@ -44,7 +44,7 @@ const zh = lang === 'zh';
     ? '备份、导入和导出都在浏览器里完成，不会把文件上传给我们。JSON 备份以明文保存全部作文、批改记录和错题进度。请妥善保管备份和导出的文档。'
     : 'Your browser handles backups, imports and exports without uploading files to us. The JSON backup contains all your essays, saved feedback and practice progress in plain text. Keep backups and exported documents in a safe place.'}</p>
 
-  <h2>{zh ? '怎样清除学习数据？' : 'How do I clear my learning data?'}</h2>
+  <h2>{zh ? '怎样清除 Swash 学习数据？' : 'How do I clear my Swash learning data?'}</h2>
   <p>{zh
     ? '共用同一个浏览器的人可能看到这些记录。离开共用设备前，请先复制要保留的文字，再清除学习数据。如果浏览器无法保存数据，关闭页面前也请先复制。'
     : 'Others using the same browser may see your work. Copy anything you want to keep and clear your learning data before leaving a shared device. If your browser can’t save your work, copy it before closing the page.'}</p>
@@ -52,7 +52,7 @@ const zh = lang === 'zh';
     ? '确认清空草稿或删除一篇作文后，这篇作文的批改记录和关联的错题也会一起删除。要一次删除当前浏览器里的全部作文、反馈和错题，请打开「我的作文」，选择「清除全部学习数据」并确认。此操作不会重置批改额度。已下载的备份和导出文件需要你另行删除。'
     : 'When you confirm clearing a draft or deleting an essay, Swash also removes its feedback and saved suggestions. To erase all essays, feedback and saved suggestions from this browser, open “My essays”, choose “Clear all learning data” and confirm. This leaves your review allowance unchanged. You’ll need to delete downloaded backups and exported files separately.'}</p>
 
-  <h2>{zh ? '每日用量与 Cookie' : 'Daily usage and cookies'}</h2>
+  <h2>{zh ? 'Swash 每日用量与 Cookie' : 'Swash daily usage and cookies'}</h2>
   <p>{zh
     ? '在 swash.aswaveby.com 上，Cloudflare 可能会加载性能监测脚本，收集所访问的页面路径、加载时间和浏览器性能指标。Swash 不会把作文、批改结果或错题作为性能数据发送。'
     : 'On swash.aswaveby.com, Cloudflare may load a performance monitoring script that collects the page path, loading times and browser performance metrics. Swash does not send essays, feedback or saved suggestions as performance data.'}</p>
@@ -64,6 +64,35 @@ const zh = lang === 'zh';
   <p>{zh
     ? '如果还要移除 Cookie 和语言偏好，可以在浏览器设置中清除 swash.aswaveby.com 的网站数据。这也会删除该浏览器里的学习数据，服务端已有的用量记录会保留。'
     : 'To remove the cookie and language preferences as well, clear site data for swash.aswaveby.com in your browser settings. This also removes local learning data. Existing server-side usage records remain in place.'}</p>
+
+  <h2 id="tidesnip">{zh ? 'Tidesnip 的 PDF 与摘录' : 'PDFs and snips in Tidesnip'}</h2>
+  <p>{zh
+    ? 'Tidesnip 在你的浏览器里打开和处理 PDF。PDF 原件、摘录图片、出处信息和备份都不会上传给我们，也不会发给任何 AI 模型。公测网页只向 tidesnip.aswaveby.com 请求网页文件，用来打开页面、准备离线使用和检查更新。我们没有在 Tidesnip 里加入访问统计、诊断上报或广告。'
+    : 'Tidesnip opens and processes PDFs in your browser. Your PDFs, snip images, source details and backups are never uploaded to us or sent to any AI model. The beta requests only its own files from tidesnip.aswaveby.com, to open the page, prepare for offline use and check for updates. We haven’t added analytics, diagnostic reporting or ads to Tidesnip.'}</p>
+  <p>{zh
+    ? '公测版托管在 Cloudflare 上。为提供网页和保护网站，Cloudflare 可能处理你请求的网址、IP 地址等访问信息。'
+    : 'The beta is hosted on Cloudflare. To deliver pages and protect the site, Cloudflare may process the URLs you request, your IP address and similar details about your visit.'}</p>
+  <p>{zh
+    ? '摘录图片、来源文件名、文档指纹、页码和框选位置保存在当前浏览器的本地数据库里。为了让你点卡片就能回到原页，浏览器可能记住每份 PDF 在电脑上的位置，Tidesnip 只有在你允许后才会重新读取原件。离线使用时，浏览器还会缓存网页、字体和图标等应用文件，这部分不含你的资料。'
+    : 'Snip images, source file names, document fingerprints, page numbers and box positions are saved in a local database in this browser. So that a card can take you back to its page, your browser may remember where each PDF is on your computer, and Tidesnip reads the original again only after you allow it. For offline use, your browser also caches app files such as pages, fonts and icons, separately from your snips.'}</p>
+  {zh ? (
+    <p>如果你在本机运行 <a href={tidesnip.source}>Tidesnip 源码</a>，它在 localhost 上同样只读本地文件，摘录存在另一套独立的库里。</p>
+  ) : (
+    <p>If you run <a href={tidesnip.source}>Tidesnip from source</a>, it works the same way on localhost, with your snips in a separate library.</p>
+  )}
+
+  <h2>{zh ? 'Tidesnip 备份、导出与清除' : 'Tidesnip backups, exports and clearing data'}</h2>
+  <p>{zh
+    ? '备份和导出都在浏览器里完成。.tidesnip 备份没有加密，里面有来源文件名、文档指纹、摘录图片和框选位置，不含 PDF 原件或读取权限。导出的 ZIP 含原文件名。请妥善保管这些文件，分享前先检查内容。'
+    : 'Backups and exports happen in your browser. A .tidesnip backup isn’t encrypted. It contains source file names, document fingerprints, snip images and box positions, but not your PDFs or permission to read them. Exported ZIP files include your file names. Keep these files somewhere safe and check them before sharing.'}</p>
+  <p>{zh
+    ? '共用电脑时，别人也可能看到你的摘录。要删除部分摘录，勾选后按 Delete，下次打开时 Tidesnip 会把它们从浏览器里清掉。要全部删除，请在浏览器设置中清除 tidesnip.aswaveby.com 的网站数据，摘录库、记住的原件位置和离线文件会一起删除。已下载的备份和导出文件需要你另行删除。'
+    : 'Others who share your computer may see your snips. To remove some, check them and press Delete, and Tidesnip clears them from the browser the next time it opens. To remove everything, clear site data for tidesnip.aswaveby.com in your browser settings. That deletes your library, remembered file locations and offline files. Delete downloaded backups and exports separately.'}</p>
+  {zh ? (
+    <p>Tidesnip 里的「反馈」只会打开你的邮件程序，发不发由你决定。请不要附上 PDF、摘录、备份、文件名或个人信息。</p>
+  ) : (
+    <p>The <span lang="zh-Hans">反馈</span> (Feedback) button in Tidesnip only opens your email app, and you decide whether to send anything. Please leave out PDFs, snips, backups, file names and personal information.</p>
+  )}
 
   <h2>{zh ? '官网浏览偏好' : 'Preferences on the main site'}</h2>
   <p>{zh

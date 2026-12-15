@@ -659,6 +659,8 @@ h2 {
   cursor: zoom-in;
 }
 .project-demo:focus-within img { outline: 2px solid var(--focus); outline-offset: 2px; }
+.project + .project { margin-top: var(--sp-4); }
+.correction strong { color: var(--ink); font-weight: 600; }
 
 @media (max-width: 479px) {
   .project h2 { font-size: 26px; line-height: 34px; }
@@ -878,8 +880,19 @@ main { flex: 1; }
   .releases { grid-template-columns: 1fr; row-gap: var(--sp-1); }
   .releases dd + dt { margin-top: var(--sp-3); }
 }
-.reading p, .reading ul { margin-top: var(--sp-3); text-wrap: pretty; }
-.reading p { line-height: 1.75; }
+.reading p, .reading ul, .reading ol { margin-top: var(--sp-3); text-wrap: pretty; }
+.reading p, .reading li { line-height: 1.75; }
+.reading ol { padding-inline-start: var(--sp-4); }
+.reading li + li { margin-top: var(--sp-2); }
+.reading kbd, .reading code {
+  padding: 0 var(--sp-1);
+  background: var(--tint);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.reading .demo-wide { width: 100%; }
 .reading .lede { font-size: 19px; color: var(--ink-2); line-height: 1.55; }
 .reading .demo { margin-block: var(--sp-5); }
 .reading .demo-example p:first-child { margin-top: 0; }

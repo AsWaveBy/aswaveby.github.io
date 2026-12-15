@@ -28,6 +28,12 @@
 !/assets/swash/share-zh.png
 !/assets/swash/suggestion.png
 !/assets/swash/suggestion-en.png
+!/assets/tidesnip/
+/assets/tidesnip/*
+!/assets/tidesnip/result.png
+!/assets/tidesnip/share-en.png
+!/assets/tidesnip/share-zh.png
+!/assets/tidesnip/workspace.png
 !/astro.config.mjs
 !/contact/
 /contact/*
@@ -51,6 +57,9 @@
 !/projects/swash/
 /projects/swash/*
 !/projects/swash/index.html
+!/projects/tidesnip/
+/projects/tidesnip/*
+!/projects/tidesnip/index.html
 !/robots.txt
 !/scripts/
 /scripts/*
@@ -63,6 +72,7 @@
 /src/components/*
 !/src/components/Demo.astro
 !/src/components/Icons.astro
+!/src/components/TidesnipDemo.astro
 !/src/pages/
 /src/pages/*
 !/src/pages/404.astro
@@ -83,6 +93,7 @@
 !/src/views/Projects.astro
 !/src/views/Swash.astro
 !/src/views/Terms.astro
+!/src/views/Tidesnip.astro
 !/terms/
 /terms/*
 !/terms/index.html
@@ -110,6 +121,9 @@
 !/zh/projects/swash/
 /zh/projects/swash/*
 !/zh/projects/swash/index.html
+!/zh/projects/tidesnip/
+/zh/projects/tidesnip/*
+!/zh/projects/tidesnip/index.html
 !/zh/terms/
 /zh/terms/*
 !/zh/terms/index.html

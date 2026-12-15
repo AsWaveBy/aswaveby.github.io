@@ -1,18 +1,18 @@
 ---
-import { email, href, legalName, swash } from '../site.mjs';
+import { email, href, legalName, swash, tidesnip } from '../site.mjs';
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 ---
 <article class="reading">
-  <h1>{zh ? '官网与 Swash 公测版使用条款' : 'Terms for this site and the Swash beta'}</h1>
+  <h1>{zh ? '官网、Swash 与 Tidesnip 公测版使用条款' : 'Terms for this site and the Swash and Tidesnip betas'}</h1>
   <p class="lede">
     <time datetime="2026-12-15">{zh ? '2026 年 12 月 15 日生效' : 'Effective December 15, 2026'}</time>
   </p>
   <p>{zh
-    ? `本条款适用于官网 aswaveby.com 和 Swash 在线公测版 swash.aswaveby.com。两者均由 ${legalName} 运营。这是一家由 Hixz12 创办并经营的美国密苏里州有限责任公司。`
-    : `These terms cover aswaveby.com and the Swash beta at swash.aswaveby.com. ${legalName}, a Missouri limited liability company founded and run by Hixz12, operates both services.`}</p>
+    ? `本条款适用于官网 aswaveby.com、Swash 在线公测版 swash.aswaveby.com 和 Tidesnip 公测版 tidesnip.aswaveby.com。三者均由 ${legalName} 运营。这是一家由 Hixz12 创办并经营的美国密苏里州有限责任公司。`
+    : `These terms cover aswaveby.com, the Swash beta at swash.aswaveby.com and the Tidesnip beta at tidesnip.aswaveby.com. ${legalName}, a Missouri limited liability company founded and run by Hixz12, operates all three services.`}</p>
 
-  <h2>{zh ? '免费公测的使用范围' : 'Using the free beta'}</h2>
+  <h2 id="swash">{zh ? 'Swash 免费公测的使用范围' : 'Using the free Swash beta'}</h2>
   {zh ? (
     <p><a href={swash[lang].beta}>Swash 公测版</a>供你免费练习英语写作。每个浏览器每天最多成功批改 1 篇，每篇最多 500 个英文单词且不超过 6,000 个 UTF-8 字节，最多提供 5 处建议。详见<a href={href(swash.page, lang) + '#limits'}>批改限制</a>。</p>
   ) : (
@@ -33,17 +33,35 @@ const zh = lang === 'zh';
     <p>AI can miss mistakes or misunderstand what you meant. Compare each suggestion with your draft before deciding whether to accept it. Before submitting, read <a href={href('privacy', lang) + '#swash'}>how Swash handles drafts and reviews</a>.</p>
   )}
 
+  <h2 id="tidesnip">{zh ? '使用 Tidesnip 公测版' : 'Using the Tidesnip beta'}</h2>
+  {zh ? (
+    <p><a href={tidesnip[lang].beta}>Tidesnip 公测版</a>免费提供，用于在电脑浏览器里阅读和摘录 PDF。它面向桌面版 Edge 和 Chrome，界面为简体中文。</p>
+  ) : (
+    <p>The <a href={tidesnip[lang].beta}>Tidesnip beta</a> is free to use for reading and snipping PDFs in a desktop browser. It’s built for desktop Edge and Chrome, and its interface is in Simplified Chinese.</p>
+  )}
+  {zh ? (
+    <p>PDF 和摘录只保存在你的浏览器里，我们没有副本，也无法替你找回。清除网站数据或浏览器回收存储空间，都可能让摘录丢失，请定期备份。备份和导出文件包含文件名等信息，详见<a href={href('privacy', lang) + '#tidesnip'}>隐私说明</a>。</p>
+  ) : (
+    <p>Your PDFs and snips stay in your browser. We don’t have a copy and can’t recover them for you. Clearing site data, or your browser reclaiming storage, can delete your snips, so back them up regularly. Backups and exports include file names and other details described in the <a href={href('privacy', lang) + '#tidesnip'}>privacy policy</a>.</p>
+  )}
+  <p>{zh
+    ? '请只打开和摘录你有权使用的资料。摘录、长图和导出文件仍受原资料的版权和使用条件约束。分享或发布前，请确认符合相应的许可、课程规定和学术规范。'
+    : 'Open and snip only materials you have the right to use. Snips, copied images and exports remain subject to the copyright and terms of the original material. Before sharing or publishing them, make sure you follow the applicable license, course rules and academic integrity policies.'}</p>
+  <p>{zh
+    ? '长图里的页码从 PDF 文件第 1 页算起，可能与印刷页码不同。引用前请对照原件核实。'
+    : 'Page numbers in copied images count from the first page of the PDF file and may differ from printed page numbers. Check them against the original before citing.'}</p>
+
   <h2>{zh ? '项目与订阅计划' : 'Projects and subscriptions'}</h2>
   {zh ? (
-    <p>官网和公测版都不接受注册、订单或付款。使用本地版时，你选择的模型服务商可能收费。未来可选的订阅计划见<a href={href('pricing', lang)}>价格页</a>。</p>
+    <p>官网和两个公测版都不接受注册、订单或付款。使用 Swash 本地版时，你选择的模型服务商可能收费。未来可选的订阅计划见<a href={href('pricing', lang)}>价格页</a>。</p>
   ) : (
-    <p>Neither the main site nor the beta accepts registrations, orders or payments. If you run Swash locally, your model provider may charge you. See the <a href={href('pricing', lang)}>pricing page</a> for planned optional subscriptions.</p>
+    <p>Neither the main site nor the betas accept registrations, orders or payments. If you run Swash locally, your model provider may charge you. See the <a href={href('pricing', lang)}>pricing page</a> for planned optional subscriptions.</p>
   )}
 
   <h2>{zh ? '网站内容与截图' : 'Site content and screenshots'}</h2>
   <p>{zh
-    ? '网站文字、标识、图片和项目截图的权利归各自的权利人所有。首页和项目页的截图展示了公测版对虚构范文的修改建议。转载或改编网站内容时，请遵守相应的许可条件，必要时向权利人取得授权。'
-    : 'The text, logos, images and project screenshots on this site belong to their respective rights holders. Screenshots on the home and Swash pages show feedback on a fictional essay in the beta. If you republish or adapt content, follow the applicable license and obtain permission from the rights holder when required.'}</p>
+    ? '网站文字、标识、图片和项目截图的权利归各自的权利人所有。Swash 的截图展示了公测版对虚构范文的修改建议，Tidesnip 的截图使用虚构的示例讲义。转载或改编网站内容时，请遵守相应的许可条件，必要时向权利人取得授权。'
+    : 'The text, logos, images and project screenshots on this site belong to their respective rights holders. Swash screenshots show feedback on a fictional essay in the beta, and Tidesnip screenshots use fictional sample handouts. If you republish or adapt content, follow the applicable license and obtain permission from the rights holder when required.'}</p>
 
   <h2>{zh ? '开源许可' : 'Open-source licenses'}</h2>
   {zh ? (
@@ -55,6 +73,11 @@ const zh = lang === 'zh';
     <p>Swash 源自 ETOLucy 开发的 <a href={swash.upstream}>En-IntelliSense（现名 WriteMelo）</a>，是该项目早期 MIT 版本的一个分支。<a href={swash.license}>Swash 的 MIT 许可全文</a>保留了 Hixz12 和 ETOLucy 的版权声明。软件许可不会自动适用于网站上的文字、标识或截图。</p>
   ) : (
     <p>Swash is a fork of an earlier MIT-licensed version of ETOLucy’s <a href={swash.upstream}>En-IntelliSense (now WriteMelo)</a>. The <a href={swash.license}>MIT License for Swash</a> includes copyright notices for both Hixz12 and ETOLucy. A software license does not automatically cover this website’s text, logos or screenshots.</p>
+  )}
+  {zh ? (
+    <p><a href={tidesnip.source}>Tidesnip 源码</a>按 <a href={tidesnip.license}>MIT 许可</a>开放，版权归 Hixz12。该许可不授予 Tidesnip 名称和图标的商标权。随附的第三方组件按<a href={tidesnip.notices}>各自的许可</a>提供。</p>
+  ) : (
+    <p>The <a href={tidesnip.source}>Tidesnip source code</a> is available under the <a href={tidesnip.license}>MIT License</a>, with copyright held by Hixz12. That license grants no trademark rights in the Tidesnip name or icon. Bundled third-party components are provided under <a href={tidesnip.notices}>their own licenses</a>.</p>
   )}
 
   <h2>{zh ? '外部链接' : 'Links to other sites'}</h2>

@@ -1,5 +1,5 @@
 ---
-import { href, projects } from '../site.mjs';
+import { href, projects, swash } from '../site.mjs';
 
 const { lang } = Astro.props;
 const zh = lang === 'zh';
@@ -11,12 +11,18 @@ const zh = lang === 'zh';
       <h2>{project.name} <span class="status">{project[lang].status}</span></h2>
       <p class="lede">{project[lang].description}</p>
       <p>{project[lang].note}</p>
-      <p>{zh
-        ? '想先看看批改是什么样的？试改范文不用注册，也不会用掉你当天批改自己作文的机会。'
-        : 'Curious about the feedback? You can try the sample without signing up or using your daily review.'}</p>
+      {project === swash ? (
+        <p>{zh
+          ? '想先看看批改是什么样的？试改范文不用注册，也不会用掉你当天批改自己作文的机会。'
+          : 'Curious about the feedback? You can try the sample without signing up or using your daily review.'}</p>
+      ) : (
+        <p>{zh
+          ? '用电脑上的 Edge 或 Chrome 打开就能用，界面是简体中文，资料都留在你自己的电脑上。'
+          : 'It runs in desktop Edge or Chrome with a Simplified Chinese interface, and your files stay on your own computer.'}</p>
+      )}
       <p class="source-links">
         <a class="text-link" href={project[lang].beta}>{project[lang].try}</a>
-        <a class="text-link" href={project[lang].example}>{project[lang].sample}</a>
+        {project[lang].example && <a class="text-link" href={project[lang].example}>{project[lang].sample}</a>}
         <a class="text-link" href={href(project.page, lang)}>
           {zh ? `了解 ${project.name}` : `About ${project.name}`}
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>

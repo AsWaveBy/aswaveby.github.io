@@ -4,6 +4,7 @@ import Layout from '../Layout.astro';
 import Home from '../views/Home.astro';
 import Projects from '../views/Projects.astro';
 import Swash from '../views/Swash.astro';
+import Tidesnip from '../views/Tidesnip.astro';
 import Pricing from '../views/Pricing.astro';
 import About from '../views/About.astro';
 import Contact from '../views/Contact.astro';
@@ -19,7 +20,7 @@ export function getStaticPaths() {
 
 const { id, lang } = Astro.props;
 const View = {
-  home: Home, projects: Projects, swash: Swash, pricing: Pricing,
+  home: Home, projects: Projects, swash: Swash, tidesnip: Tidesnip, pricing: Pricing,
   about: About, contact: Contact, privacy: Privacy, terms: Terms,
 }[id];
 ---

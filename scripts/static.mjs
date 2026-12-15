@@ -32,6 +32,10 @@ const resources = [
   'assets/swash/share-zh.png',
   'assets/swash/suggestion.png',
   'assets/swash/suggestion-en.png',
+  'assets/tidesnip/result.png',
+  'assets/tidesnip/share-en.png',
+  'assets/tidesnip/share-zh.png',
+  'assets/tidesnip/workspace.png',
   'assets/site.css',
 ];
 const expected = new Set([...generated, ...resources]);
