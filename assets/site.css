@@ -15,6 +15,7 @@
   --alt: #EEF8FF;
   --tint: #DBF0FF;
   --card: #FFFFFF;
+  --plan-live: var(--alt);
   --line: #E0E7EE;
   --line-strong: #B9C8D8;
   --control: #788593; /* borders of buttons and controls: 3.8:1 on white */
@@ -77,6 +78,7 @@
     --alt: #0C214C;
     --tint: #16336B;
     --card: #112A5B;
+    --plan-live: var(--card);
     --line: #213C6E;
     --line-strong: #3C5888;
     --control: #61799B;
@@ -975,4 +977,190 @@ main { flex: 1; }
 @media (max-width: 959px) {
   .footer-row { flex-wrap: wrap; }
   .footer-links { flex-basis: 100%; }
+}
+
+/* Pricing page */
+.pricing-intro { padding-block-end: 0; }
+.pricing-intro .btn { padding-block: var(--sp-2); }
+
+.pricing-wide {
+  width: min(100% - 2 * var(--gutter), 44rem);
+  margin-inline: auto;
+}
+.pricing-plans { margin-top: var(--sp-5); }
+.pricing-compare { margin-top: var(--sp-6); }
+.pricing-wide h2 {
+  font-size: clamp(23px, 2.5vw, 28px);
+  line-height: 1.3;
+}
+:lang(zh) .pricing-wide h2 { letter-spacing: 0; line-height: 1.35; }
+
+.plan-grid {
+  display: grid;
+  gap: var(--sp-3);
+}
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-3);
+  border-radius: var(--r-block);
+  overflow-wrap: break-word;
+}
+.plan-card-live {
+  background: var(--plan-live);
+  border: 1px solid var(--line-strong);
+}
+.plan-card-planned {
+  background: transparent;
+  border: 1px dashed var(--line-strong);
+}
+.plan-card h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.plan-card .status { letter-spacing: 0; }
+.status.status-planned {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+.status.status-planned::before { border-color: var(--ink-2); }
+
+.plan-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--sp-1);
+  margin-top: var(--sp-2);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.plan-amount {
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.plan-for {
+  margin-top: var(--sp-3);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+.plan-list {
+  margin-top: var(--sp-2);
+  padding-inline-start: var(--sp-4);
+  list-style: disc;
+  text-wrap: pretty;
+}
+.plan-list li::marker { color: var(--brand); }
+.plan-list li + li { margin-top: var(--sp-2); }
+.plan-desc {
+  margin-top: var(--sp-2);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.plan-action {
+  margin-top: auto;
+  padding-top: var(--sp-4);
+}
+.plan-action .btn {
+  display: flex;
+  width: 100%;
+  padding-block: var(--sp-2);
+}
+.plan-action .text-link {
+  gap: var(--sp-2);
+  min-height: 44px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin-top: var(--sp-3);
+}
+.compare-table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.compare-table th,
+.compare-table td {
+  padding: var(--sp-3);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.compare-table th:first-child { padding-inline-start: 0; }
+.compare-table th[scope="col"] {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom-color: var(--line-strong);
+}
+.compare-table th[scope="col"]:not(:first-child) { width: 26%; }
+.compare-table th[scope="row"] {
+  width: 22%;
+  font-weight: 600;
+  color: var(--ink);
+}
+.compare-table td { color: var(--ink); }
+.compare-table td.idea { color: var(--ink-2); }
+.pricing .nowrap { white-space: nowrap; }
+
+.pricing-more {
+  margin-top: var(--sp-6);
+  padding-block-start: 0;
+}
+.pricing-more section > h2:first-child { margin-top: 0; }
+.pricing-more section + section { margin-top: var(--sp-6); }
+.pricing-more h3 {
+  margin-top: var(--sp-4);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.pricing-more h3 + p { margin-top: var(--sp-2); }
+:lang(zh) .plan-card h3,
+:lang(zh) .pricing-more h3 { letter-spacing: 0; line-height: 30px; }
+
+@media (max-width: 959px) {
+  .compare-table th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--page);
+  }
+}
+
+/* Phones: a narrower row label leaves room for the Plus column to peek in. */
+@media (max-width: 639px) {
+  .compare-table { min-width: 36rem; }
+  .compare-table th[scope="row"] { width: 6.5rem; }
+}
+
+@media (min-width: 640px) {
+  .plan-card { padding: var(--sp-4); }
+}
+
+@media (min-width: 960px) {
+  .pricing-wide { width: min(100% - 2 * var(--gutter), 1200px); }
+  .plan-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-4);
+  }
+  .plan-price { min-height: 38px; }
 }

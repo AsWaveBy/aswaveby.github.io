@@ -4,11 +4,6 @@ export const email = 'hello@aswaveby.com';
 export const studio = 'https://github.com/AsWaveBy';
 export const founder = 'https://github.com/Hixz12-ASW';
 
-export const plans = {
-  en: 'I plan to offer two optional monthly subscriptions for hosted AI feedback. Both would include model usage, so you wouldn’t need to set up a model yourself.',
-  zh: '我计划推出两档可选的月付订阅，由我托管 AI 批改。两档都包含模型用量费用，你不用自己配置模型。',
-};
-
 function swashLinks(lang) {
   const url = 'https://swash.aswaveby.com/';
   const suffix = lang === 'en' ? '-en' : '';
@@ -115,15 +110,15 @@ export const pages = {
   projects: page('projects/', '2026-12-15',
     ['Projects', 'Projects · Swash and Tidesnip, free and open source · Aswaveby', 'Explore Swash, an English writing coach for Chinese speakers, and Tidesnip, a PDF snipping tool that keeps sources and page numbers. Try either for free or read the source code.'],
     ['项目', '开源项目与免费试用 · Aswaveby', '了解 Aswaveby 的两款开源工具：英语写作教练 Swash，以及带出处和页码的 PDF 摘录工具 Tidesnip。都能免费试用，也能查看源码。']),
-  swash: page('projects/swash/', '2026-12-15',
+  swash: page('projects/swash/', '2026-12-16',
     ['Swash', 'Swash · English writing feedback in Chinese or English · Aswaveby', 'See how Swash marks passages in an English draft and explains each edit. Try the free beta without an account, check review limits and browse web app updates.'],
     ['Swash', 'Swash 英语作文批改与中英文讲解 · Aswaveby', '在英语作文原文里逐条查看修改建议和中英文讲解。免费公测无需注册，可试改范文、复习错题，查看批改限额和网页版更新记录。']),
   tidesnip: page('projects/tidesnip/', '2026-12-15',
     ['Tidesnip', 'Tidesnip · Snip PDFs with sources and page numbers · Aswaveby', 'Snip passages from several PDFs and paste them into your notes as one image, each labeled with its source and page. Free beta in English or Chinese, tested in desktop Edge and Chrome on Windows. Your files stay on your device.'],
     ['Tidesnip', 'Tidesnip 带页码的 PDF 摘录工具 · Aswaveby', '从几份 PDF 里框选需要的内容，拼成一张带出处和页码的长图，一次贴进笔记。免费公测有中英文界面，已在 Windows 电脑版 Edge / Chrome 测试，不用注册，PDF 和摘录都留在你的电脑上。']),
-  pricing: page('pricing/', '2026-12-15',
-    ['Pricing', 'Pricing · Free Swash beta, planned plans and free Tidesnip · Aswaveby', 'The Swash beta and open-source core are free, and so is Tidesnip. A model provider may charge for local Swash use. Two optional hosted Swash subscriptions are planned and are not on sale.'],
-    ['价格', 'Swash 与 Tidesnip 价格 · Aswaveby', 'Swash 在线公测和开源核心免费，Tidesnip 也免费。在本机用自选模型运行 Swash 可能产生服务商费用。两档含模型用量的 Swash 托管月订阅仍在计划中，尚未开售。']),
+  pricing: page('pricing/', '2026-12-16',
+    ['Pricing', 'Pricing · Free beta and future subscriptions · Aswaveby', 'Swash and Tidesnip are in free public beta, and Swash includes a free daily review allowance. Swash Plus and Pro subscriptions are in the works, with prices to be announced and nothing on sale yet. The local open-source version is free.'],
+    ['价格', '价格 · 免费公测与未来订阅 · Aswaveby', 'Swash 和 Tidesnip 都在免费公测，Swash 每天有免费批改额度。Swash 的 Plus、Pro 两档方案还在计划中，价格待公布，尚未开售。本地运行的开源版免费。']),
   about: page('about/', '2026-12-15',
     ['About', 'About Aswaveby LLC and founder Hixz12 · Aswaveby', `${legalName} was formed in Missouri in 2026. Meet Hixz12, the founder who develops Swash and Tidesnip and answers questions from the people who use them.`],
     ['关于', '关于 Aswaveby LLC 与创始人 Hixz12 · Aswaveby', `${legalName} 于 2026 年在美国密苏里州成立。了解创始人 Hixz12 开发和维护 Swash、Tidesnip，亲自回复使用问题的经历。`]),

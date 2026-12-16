@@ -99,7 +99,7 @@ const schema = id && {
     <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
     <link rel="icon" href="/assets/Aswaveby-icon-color.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="stylesheet" href="/assets/site.css?v=20261215-bilingual" />
+    <link rel="stylesheet" href="/assets/site.css?v=20261216-pricing" />
     {home && <script is:inline>
       // Support old bookmarks on static hosts as well as the main site.
       if (location.pathname === '/') {
@@ -160,7 +160,7 @@ const schema = id && {
           <a href={'mailto:' + email}><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>{email}</a>
           <a href={studio}><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>{zh ? '工作室 GitHub' : 'Studio GitHub'}</a>
           <a href={founder}>{zh ? 'Hixz12 的 GitHub' : 'Hixz12 on GitHub'}</a>
-          {['privacy', 'terms'].map(key => <a href={href(key, lang)}>{pages[key][lang][0]}</a>)}
+          {['privacy', 'terms', 'contact'].map(key => <a href={href(key, lang)}>{pages[key][lang][0]}</a>)}
         </nav>
         <p class="copyright">© 2026 {legalName}</p>
       </div>
