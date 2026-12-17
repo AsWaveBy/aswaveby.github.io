@@ -10,8 +10,8 @@ const copy = swash[lang];
   <h1>{swash.name}</h1>
   <span class="status">{copy.status}</span>
   <p class="lede">{zh
-    ? '我做 Swash，是想帮说中文的学习者读懂英语作文里的每处修改建议。你可以看中文或英文讲解，再决定怎么改。'
-    : 'I built Swash for Chinese speakers practicing their English writing. Read the reasons for suggested edits in Chinese or English, then decide what to change.'}</p>
+    ? '我做 Swash，是想帮世界各地用英文上课、工作或日常写作的中文学习者读懂每处修改建议，也包括在美国等地留学和生活的同学。你可以看中文或英文讲解，再决定怎么改。'
+    : 'I built Swash for Chinese speakers around the world who write in English for classes, work or daily life, including international students in the US and elsewhere. Read the reasons for suggested edits in Chinese or English, then decide what to change.'}</p>
   <p>{zh
     ? '不用注册、安装或填密钥。可以先试改一篇化学实验范文。两条建议里，一条指出语法错误，另一条只是换个说法。范文不占批改额度，也不会覆盖你的草稿。'
     : 'No account, installation or API key needed. Try the sample essay about a chemistry experiment. One edit fixes a grammar mistake. The other offers different wording. The sample leaves your draft and your daily review untouched.'}</p>
@@ -76,9 +76,9 @@ const copy = swash[lang];
 
   <h2>{zh ? '谁能看到我的作文？' : 'Where does my writing go?'}</h2>
   {zh ? (
-    <p>只有你点「批改这篇」，公测版才会把当前作文的全文、写作场景、英语水平和讲解语言，经 Aswaveby 运营的转发服务交给 OpenAI 处理。共用浏览器的人也可能看到你存在本机的内容。离开前请先复制想保留的文字，再按<a href={href('privacy', lang) + '#swash'}>隐私说明</a>清除学习数据。</p>
+    <p>只有你点「批改这篇」，公测版才会把当前作文的全文、写作场景、英语水平和讲解语言，经 Aswaveby 运营的后端服务交给 OpenAI 处理。共用浏览器的人也可能看到你存在本机的内容。离开前请先复制想保留的文字，再按<a href={href('privacy', lang) + '#swash'}>隐私说明</a>清除学习数据。</p>
   ) : (
-    <p>Only when you select “Review this essay” does the beta send your full essay, writing context, English level and chosen explanation language to OpenAI for processing, through a relay service run by Aswaveby. Anyone sharing your browser may see your saved work. Before you leave a shared device, copy what you want to keep and <a href={href('privacy', lang) + '#swash'}>clear your learning data</a>.</p>
+    <p>Only when you select “Review this essay” does the beta send your full essay, writing context, English level and chosen explanation language to OpenAI for processing, through a backend service run by Aswaveby. Anyone sharing your browser may see your saved work. Before you leave a shared device, copy what you want to keep and <a href={href('privacy', lang) + '#swash'}>clear your learning data</a>.</p>
   )}
 
   <section aria-labelledby="updates">

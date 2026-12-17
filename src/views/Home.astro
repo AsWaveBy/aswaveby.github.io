@@ -20,8 +20,8 @@ const blank = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
         ? <>Swash 帮你写英文，<span>Tidesnip 帮你读教材</span></>
         : <>Swash helps you write. <span>Tidesnip helps you read.</span></>}</h1>
       <p class="hero-lede">{zh
-        ? <>Aswaveby 做小而免费的学习工具。Swash 用中文讲解批改<span class="nowrap">英文作文</span>；Tidesnip 在本地摘录教材 PDF，自动带<span class="nowrap">出处和页码</span>。</>
-        : 'Aswaveby builds small, free learning tools. Swash gives feedback on your English writing, with explanations in Chinese or English. Tidesnip snips textbook PDFs on your computer, with sources and page numbers.'}</p>
+        ? <>Aswaveby 做小巧开源的学习工具。Swash 用中英文讲解批改<span class="nowrap">英文作文</span>；Tidesnip 在本地摘录教材 PDF，自动带<span class="nowrap">出处和页码</span>。</>
+        : 'Aswaveby builds small, open-source learning tools. Swash gives feedback on your English writing, with explanations in Chinese or English. Tidesnip snips textbook PDFs on your computer, with sources and page numbers.'}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href={project.beta}>
           {project.try}
@@ -196,8 +196,8 @@ const blank = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
       <details>
         <summary>{zh ? '用 Swash 批改作文时，谁会收到我的文字？' : 'Where does my writing go for AI feedback in Swash?'}</summary>
         {zh
-          ? <p>草稿、反馈和错题本都存在本机浏览器里。只有你提交批改时，公测版才会把当前作文的全文、写作场景、英语水平和讲解语言，经 Aswaveby 运营的转发服务交给 OpenAI 处理。<a href={href('privacy', lang) + '#swash'}>查看数据处理和清除方法</a>。</p>
-          : <p>The beta keeps drafts, feedback and saved suggestions in this browser. When you request a review, the full essay, writing context, English level and your choice of language for explanations go to OpenAI for processing, through a relay service run by Aswaveby. <a href={href('privacy', lang) + '#swash'}>See how your data is handled and how to clear it</a>.</p>}
+          ? <p>草稿、反馈和错题本都存在本机浏览器里。只有你提交批改时，公测版才会把当前作文的全文、写作场景、英语水平和讲解语言，经 Aswaveby 运营的后端服务交给 OpenAI 处理。<a href={href('privacy', lang) + '#swash'}>查看数据处理和清除方法</a>。</p>
+          : <p>The beta keeps drafts, feedback and saved suggestions in this browser. When you request a review, the full essay, writing context, English level and your choice of language for explanations go to OpenAI for processing, through a backend service run by Aswaveby. <a href={href('privacy', lang) + '#swash'}>See how your data is handled and how to clear it</a>.</p>}
       </details>
       <details>
         <summary>{zh ? 'Tidesnip 会上传我的 PDF 吗？' : 'Does Tidesnip upload my PDFs?'}</summary>

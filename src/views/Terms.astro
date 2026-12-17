@@ -6,7 +6,7 @@ const zh = lang === 'zh';
 <article class="reading">
   <h1>{zh ? '官网、Swash 与 Tidesnip 公测版使用条款' : 'Terms for this site and the Swash and Tidesnip betas'}</h1>
   <p class="lede">
-    <time datetime="2026-12-15">{zh ? '2026 年 12 月 15 日生效' : 'Effective December 15, 2026'}</time>
+    <time datetime="2026-12-17">{zh ? '2026 年 12 月 17 日生效' : 'Effective December 17, 2026'}</time>
   </p>
   <p>{zh
     ? `本条款适用于官网 aswaveby.com、Swash 在线公测版 swash.aswaveby.com 和 Tidesnip 公测版 tidesnip.aswaveby.com。三者均由 ${legalName} 运营。这是一家由 Hixz12 创办并经营的美国密苏里州有限责任公司。`
@@ -32,6 +32,9 @@ const zh = lang === 'zh';
   ) : (
     <p>AI can miss mistakes or misunderstand what you meant. Compare each suggestion with your draft before deciding whether to accept it. Before submitting, read <a href={href('privacy', lang) + '#swash'}>how Swash handles drafts and reviews</a>.</p>
   )}
+  <p>{zh
+    ? '请只提交你有权使用的本人草稿，并遵守所在学校、课程或机构的学术诚信规定；Swash 只对已有文稿提供修改建议与讲解，不提供代写或考试评分。请勿提交违法、侵权或他人的保密内容，也不要用自动化脚本批量调用或绕过批改限额。'
+    : 'Submit only your own writing or text you have the right to use, and follow your school’s or institution’s academic integrity rules. Swash explains suggested edits on an existing draft; it does not write essays for you or score exams. Do not submit unlawful, infringing or confidential third-party content, and do not use automated scripts to call the service or bypass usage limits.'}</p>
 
   <h2 id="tidesnip">{zh ? '使用 Tidesnip 公测版' : 'Using the Tidesnip beta'}</h2>
   {zh ? (
@@ -84,6 +87,14 @@ const zh = lang === 'zh';
   <p>{zh
     ? 'GitHub 等外部网站由各自的运营者管理。访问这些网站时，适用对方的使用条款和隐私政策。'
     : 'GitHub and other sites we link to are run by their own operators. Their terms and privacy policies apply when you visit them.'}</p>
+
+  <h2>{zh ? '服务提供与适用法律' : 'Service availability and governing law'}</h2>
+  <p>{zh
+    ? '本网站及 Swash、Tidesnip 两项免费公测均按「现状」和「现有可用状态」提供，不对持续可用性、无故障或特定用途适用性作额外承诺。我们可以根据运营情况修改、暂停或停止免费公测功能，并随时更新本条款（更新后会在页首标明新的生效日期）。'
+    : 'We provide this website and the free Swash and Tidesnip betas “as is” and “as available”, without warranties of uninterrupted availability or fitness for a particular purpose. We may modify, pause or discontinue free beta features, and we may update these terms by posting a new effective date at the top of this page.'}</p>
+  <p>{zh
+    ? '在适用法律允许的范围内，本条款受美国密苏里州法律管辖并据其解释（不含冲突法规则），但不影响你居住地强制性消费者保护法律赋予你的法定权利。'
+    : 'To the extent permitted by law, these terms are governed by the laws of the State of Missouri, USA, without regard to conflict-of-law rules, while preserving any mandatory consumer rights that apply where you live.'}</p>
 
   <h2>{zh ? '联系我们' : 'Contact us'}</h2>
   <p>{zh ? '如需咨询本条款或网站内容的使用许可，请发邮件至 ' : 'For questions about these terms or permission to reuse content, email '}<a href={`mailto:${email}`}>{email}</a>{zh ? '。' : '.'}</p>

@@ -1,5 +1,5 @@
 ---
-import { email, founder, href, studio, swash, tidesnip } from '../site.mjs';
+import { email, founder, href, legalName, studio, swash, tidesnip } from '../site.mjs';
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 const mail = subject => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
@@ -12,13 +12,13 @@ const mail = subject => `mailto:${email}?subject=${encodeURIComponent(subject)}`
     <>
       <p>我是 Hixz12。如果你用 <a href={href(swash.page, lang)}>Swash</a> 练习写作时遇到问题，欢迎告诉我你当时在做什么、在哪一步卡住了。哪条讲解特别有用，或者读完还是不明白，我也想听听。用自己的话说就好，不用发来整篇作文或个人资料。<a href={mail('Swash 反馈')}>点这里写 Swash 反馈</a>，邮件主题已经填好。</p>
       <p><a href={href(tidesnip.page, lang)}>Tidesnip</a> 出了问题，写下你用的浏览器和版本，再说说按了哪几步就够了。请别附上 PDF、摘录图、备份文件或文件名。也可以直接<a href={mail('Tidesnip 反馈')}>发一封 Tidesnip 反馈邮件</a>。</p>
-      <p>想了解<a href={href('pricing', lang)}>订阅计划</a>，或对<a href={href('privacy', lang)}>隐私说明</a>有疑问，也可以给我写信。</p>
+      <p>这个邮箱也是 {legalName} 的官方联系地址。想了解<a href={href('pricing', lang)}>订阅计划</a>，咨询商务、账单或合规事宜，或者对<a href={href('privacy', lang)}>隐私说明</a>和<a href={href('terms', lang)}>使用条款</a>有疑问，都可以直接写信到这里。</p>
     </>
   ) : (
     <>
       <p>I’m Hixz12. If you got stuck in <a href={href(swash.page, lang)}>Swash</a>, tell me what you were trying to do and where you ran into trouble. I’d also like to hear which explanations helped or left a question unanswered. A short description is enough. Please leave out your full essay and personal details. <a href={mail('Swash feedback')}>Start a Swash feedback email</a> with the subject already filled in.</p>
       <p>If something goes wrong in <a href={href(tidesnip.page, lang)}>Tidesnip</a>, tell me your browser and its version and the steps that led there. Please don’t attach PDFs, snips, backup files or file names. You can <a href={mail('Tidesnip feedback')}>email Tidesnip feedback</a> straight from here.</p>
-      <p>You can also email me about <a href={href('pricing', lang)}>planned subscriptions</a> or <a href={href('privacy', lang)}>privacy</a>.</p>
+      <p>This address is also the official contact for {legalName}. You can email me here about <a href={href('pricing', lang)}>planned subscriptions</a>, business or billing inquiries, <a href={href('privacy', lang)}>privacy</a> or our <a href={href('terms', lang)}>terms</a>.</p>
     </>
   )}
 
