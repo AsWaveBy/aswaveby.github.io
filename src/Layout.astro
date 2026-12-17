@@ -9,22 +9,22 @@ const other = zh ? 'en' : 'zh';
 const product = { swash, tidesnip }[id];
 const [, title, description] = id ? pages[id][lang] : [];
 const url = id && origin + href(id, lang);
-const image = home
-  ? `${origin}/assets/home-share-${lang}.png?v=20261215-dual`
+const image = id === 'swash'
+  ? `${origin}/assets/swash/share-${lang}.png?v=${zh ? '20261214-coach' : '20261214-bilingual'}`
   : id === 'tidesnip'
     ? `${origin}/assets/tidesnip/share-${lang}.png?v=20261215-bilingual`
-    : `${origin}/assets/swash/share-${lang}.png?v=${zh ? '20261214-coach' : '20261214-bilingual'}`;
-const imageAlt = home
+    : `${origin}/assets/home-share-${lang}.png?v=20261215-dual`;
+const imageAlt = id === 'swash'
   ? (zh
-    ? 'Aswaveby 标志和两款免费工具：帮你写英文的 Swash，帮你摘录教材 PDF 的 Tidesnip。'
-    : 'The Aswaveby logo with its two free tools: Swash for English writing feedback and Tidesnip for snipping PDFs with page numbers.')
+    ? 'Aswaveby 标志和 Swash 的英语作文修改建议，附中文解释。'
+    : 'The Aswaveby logo and a Swash example explaining why “didn’t wrote” changes to “didn’t write”.')
   : id === 'tidesnip'
     ? (zh
       ? 'Aswaveby 标志和 Tidesnip 复制出的长图：上方是讲义 A 第 2 页的潮差公式，下方是讲义 B 第 1 页的高低潮记录。'
       : 'The Aswaveby logo and an image copied from Tidesnip: a tidal range formula from page 2 of one PDF above high and low tide readings from page 1 of another.')
     : (zh
-      ? 'Aswaveby 标志和 Swash 的英语作文修改建议，附中文解释。'
-      : 'The Aswaveby logo and a Swash example explaining why “didn’t wrote” changes to “didn’t write”.');
+      ? 'Aswaveby 标志和两款免费工具：帮你写英文的 Swash，帮你摘录教材 PDF 的 Tidesnip。'
+      : 'The Aswaveby logo with its two free tools: Swash for English writing feedback and Tidesnip for snipping PDFs with page numbers.');
 const crumbs = !id || home ? [] : ['home', ...(product ? ['projects'] : []), id];
 const schema = id && {
   '@context': 'https://schema.org',
@@ -32,6 +32,7 @@ const schema = id && {
     {
       '@type': 'Organization', '@id': origin + '/#studio',
       name: 'Aswaveby', legalName, alternateName: 'AsWaveBy', foundingDate: '2026',
+      foundingLocation: { '@type': 'AdministrativeArea', name: 'Missouri, USA' },
       url: origin + '/', logo: origin + '/assets/Aswaveby-icon-color-1024px.png', email, sameAs: [studio],
       founder: { '@type': 'Person', name: 'Hixz12', url: founder },
     },
@@ -99,7 +100,7 @@ const schema = id && {
     <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
     <link rel="icon" href="/assets/Aswaveby-icon-color.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="stylesheet" href="/assets/site.css?v=20261216-pricing" />
+    <link rel="stylesheet" href="/assets/site.css?v=20261217-anchors" />
     {home && <script is:inline>
       // Support old bookmarks on static hosts as well as the main site.
       if (location.pathname === '/') {

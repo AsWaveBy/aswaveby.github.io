@@ -61,10 +61,13 @@ const zh = lang === 'zh';
     <p>Neither the main site nor the betas accept registrations, orders or payments. If you run Swash locally, your model provider may charge you. See the <a href={href('pricing', lang)}>pricing page</a> for planned optional subscriptions.</p>
   )}
 
-  <h2>{zh ? '网站内容与截图' : 'Site content and screenshots'}</h2>
+  <h2>{zh ? '品牌、网站内容与截图' : 'Brand, site content and screenshots'}</h2>
   <p>{zh
-    ? '网站文字、标识、图片和项目截图的权利归各自的权利人所有。Swash 的截图展示了公测版对虚构范文的修改建议，Tidesnip 的截图使用虚构的示例讲义。转载或改编网站内容时，请遵守相应的许可条件，必要时向权利人取得授权。'
-    : 'The text, logos, images and project screenshots on this site belong to their respective rights holders. Swash screenshots show feedback on a fictional essay in the beta, and Tidesnip screenshots use fictional sample handouts. If you republish or adapt content, follow the applicable license and obtain permission from the rights holder when required.'}</p>
+    ? `Aswaveby、Swash 和 Tidesnip 的名称、品牌标识与本站原创内容归 ${legalName} 所有，并由其负责运营和商业化。两款工具的开源代码按各自的 MIT 许可提供，不含商标授权。`
+    : `The Aswaveby, Swash and Tidesnip names, brand marks and original content on this site belong to ${legalName}, which holds the rights to operate and commercialize these brands. Each tool’s open-source code is released under its own MIT License, which doesn’t grant trademark rights.`}</p>
+  <p>{zh
+    ? 'Swash 的截图展示了公测版对虚构范文的修改建议，Tidesnip 的截图使用虚构的示例讲义。第三方素材的权利仍归各自权利人所有。转载或改编本站内容时，请遵守相应的许可条件，必要时先向我们或相关权利人取得授权。'
+    : 'Swash screenshots show feedback on a fictional essay in the beta, and Tidesnip screenshots use fictional sample handouts. Any third-party materials remain the property of their respective rights holders. If you republish or adapt content from this site, follow the applicable license and ask us or the relevant rights holder for permission when required.'}</p>
 
   <h2>{zh ? '开源许可' : 'Open-source licenses'}</h2>
   {zh ? (
@@ -73,14 +76,14 @@ const zh = lang === 'zh';
     <p>The <a href={swash.source}>Swash source code</a> is available under the MIT License.</p>
   )}
   {zh ? (
-    <p>Swash 源自 ETOLucy 开发的 <a href={swash.upstream}>En-IntelliSense（现名 WriteMelo）</a>，是该项目早期 MIT 版本的一个分支。<a href={swash.license}>Swash 的 MIT 许可全文</a>保留了 Hixz12 和 ETOLucy 的版权声明。软件许可不会自动适用于网站上的文字、标识或截图。</p>
+    <p>Swash 源自 ETOLucy 开发的 <a href={swash.upstream}>En-IntelliSense（现名 WriteMelo）</a>，是该项目早期 MIT 版本的一个分支。<a href={swash.license}>Swash 的 MIT 许可全文</a>保留了 {legalName} 和 ETOLucy 的版权声明。软件许可不会自动适用于网站上的文字、标识或截图。</p>
   ) : (
-    <p>Swash is a fork of an earlier MIT-licensed version of ETOLucy’s <a href={swash.upstream}>En-IntelliSense (now WriteMelo)</a>. The <a href={swash.license}>MIT License for Swash</a> includes copyright notices for both Hixz12 and ETOLucy. A software license does not automatically cover this website’s text, logos or screenshots.</p>
+    <p>Swash is a fork of an earlier MIT-licensed version of ETOLucy’s <a href={swash.upstream}>En-IntelliSense (now WriteMelo)</a>. The <a href={swash.license}>MIT License for Swash</a> includes copyright notices for both {legalName} and ETOLucy. A software license does not automatically cover this website’s text, logos or screenshots.</p>
   )}
   {zh ? (
-    <p><a href={tidesnip.source}>Tidesnip 源码</a>按 <a href={tidesnip.license}>MIT 许可</a>开放，版权归 Hixz12。该许可不授予 Tidesnip 名称和图标的商标权。随附的第三方组件按<a href={tidesnip.notices}>各自的许可</a>提供。</p>
+    <p><a href={tidesnip.source}>Tidesnip 源码</a>按 <a href={tidesnip.license}>MIT 许可</a>开放，版权归 {legalName}。该许可不授予 Tidesnip 名称和图标的商标权。随附的第三方组件按<a href={tidesnip.notices}>各自的许可</a>提供。</p>
   ) : (
-    <p>The <a href={tidesnip.source}>Tidesnip source code</a> is available under the <a href={tidesnip.license}>MIT License</a>, with copyright held by Hixz12. That license grants no trademark rights in the Tidesnip name or icon. Bundled third-party components are provided under <a href={tidesnip.notices}>their own licenses</a>.</p>
+    <p>The <a href={tidesnip.source}>Tidesnip source code</a> is available under the <a href={tidesnip.license}>MIT License</a>, with copyright held by {legalName}. That license grants no trademark rights in the Tidesnip name or icon. Bundled third-party components are provided under <a href={tidesnip.notices}>their own licenses</a>.</p>
   )}
 
   <h2>{zh ? '外部链接' : 'Links to other sites'}</h2>
@@ -88,10 +91,13 @@ const zh = lang === 'zh';
     ? 'GitHub 等外部网站由各自的运营者管理。访问这些网站时，适用对方的使用条款和隐私政策。'
     : 'GitHub and other sites we link to are run by their own operators. Their terms and privacy policies apply when you visit them.'}</p>
 
-  <h2>{zh ? '服务提供与适用法律' : 'Service availability and governing law'}</h2>
+  <h2>{zh ? '服务提供、责任限制与适用法律' : 'Service availability, liability and governing law'}</h2>
   <p>{zh
     ? '本网站及 Swash、Tidesnip 两项免费公测均按「现状」和「现有可用状态」提供，不对持续可用性、无故障或特定用途适用性作额外承诺。我们可以根据运营情况修改、暂停或停止免费公测功能，并随时更新本条款（更新后会在页首标明新的生效日期）。'
     : 'We provide this website and the free Swash and Tidesnip betas “as is” and “as available”, without warranties of uninterrupted availability or fitness for a particular purpose. We may modify, pause or discontinue free beta features, and we may update these terms by posting a new effective date at the top of this page.'}</p>
+  <p>{zh
+    ? `在适用法律允许的最大范围内，对于因使用或无法使用本网站或免费公测版（包括 AI 修改建议、浏览器本地数据丢失或服务中断）而引起的任何间接、附带、特殊或后果性损失，${legalName} 不承担赔偿责任。由于本网站和两项公测版均免费提供，我们对与本服务相关的任何索赔承担的累计责任上限为 0 美元，或在适用法律不允许该上限时以法律允许的最低额度为准。本条不排除或限制依法不能免除的责任，也不影响你依法享有的强制性消费者权益。`
+    : `To the fullest extent permitted by law, ${legalName} isn’t liable for any indirect, incidental, special or consequential damages arising from your use of, or inability to use, this site or the free betas, including AI suggestions, loss of data stored in your browser or service interruptions. Because this site and both betas are provided free of charge, our total liability for any claim related to them is capped at $0, or the minimum amount required where applicable law doesn’t allow a zero cap. Nothing in these terms limits liability that can’t be excluded under applicable law or overrides your statutory consumer protections.`}</p>
   <p>{zh
     ? '在适用法律允许的范围内，本条款受美国密苏里州法律管辖并据其解释（不含冲突法规则），但不影响你居住地强制性消费者保护法律赋予你的法定权利。'
     : 'To the extent permitted by law, these terms are governed by the laws of the State of Missouri, USA, without regard to conflict-of-law rules, while preserving any mandatory consumer rights that apply where you live.'}</p>

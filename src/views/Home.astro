@@ -1,7 +1,7 @@
 ---
 import Demo from '../components/Demo.astro';
 import TidesnipDemo from '../components/TidesnipDemo.astro';
-import { email, href, swash, tidesnip } from '../site.mjs';
+import { email, href, legalName, swash, tidesnip } from '../site.mjs';
 
 const { lang } = Astro.props;
 const zh = lang === 'zh';
@@ -119,7 +119,7 @@ const blank = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
       </div>
       <p class="byline">{zh ? '公式和数据不在同一份 PDF 里？' : 'Formula in one PDF, data in another?'}</p>
       {zh
-        ? <p>在 Tidesnip 里边读边框，换一份 PDF 接着截，最后把几段拼成一张长图，一次贴进笔记。<a href={snip.beta}>用电脑上的 Edge 或 Chrome 打开</a>就能试，不用注册，PDF 也不会离开你的电脑。</p>
+        ? <p>在 Tidesnip 里边读边框，换一份 PDF 接着截，最后把几段拼成一张长图，一次贴进笔记。<a href={snip.beta}>用电脑上的 Edge 或 Chrome 打开</a>就能试，不用注册。PDF 不会离开你的电脑，界面可在中英文之间切换。</p>
         : <p>In Tidesnip, you snip as you read, switch to another PDF and keep going, then paste everything into your notes as one image. <a href={snip.beta}>Open it in desktop Edge or Chrome</a> to try it without signing up. Your PDFs never leave your computer, and you can switch the interface between English and Chinese.</p>}
       <p class="source-links">
         <a class="text-link" href={href(tidesnip.page, lang)}>
@@ -184,8 +184,8 @@ const blank = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
           ? <p>公开了。我把 <a href={swash.source}>Swash 源码</a>放在 GitHub 上，采用 MIT 许可。</p>
           : <p>Yes. I’ve published the <a href={swash.source}>Swash source code</a> on GitHub under the MIT License.</p>}
         {zh
-          ? <p>Swash 是从 ETOLucy 开发的 <a href={swash.upstream}>En-IntelliSense（现名 WriteMelo）</a>早期 MIT 版本分出来的，所以<a href={swash.license}>许可文件</a>里同时保留了 ETOLucy 和我的版权声明。</p>
-          : <p>It started as a fork of an early MIT-licensed version of ETOLucy’s <a href={swash.upstream}>En-IntelliSense (now WriteMelo)</a>, so the <a href={swash.license}>license</a> keeps ETOLucy’s copyright notice next to mine.</p>}
+          ? <p>Swash 是从 ETOLucy 开发的 <a href={swash.upstream}>En-IntelliSense（现名 WriteMelo）</a>早期 MIT 版本分出来的，所以<a href={swash.license}>许可文件</a>里同时保留了 {legalName} 和 ETOLucy 的版权声明。</p>
+          : <p>It started as a fork of an early MIT-licensed version of ETOLucy’s <a href={swash.upstream}>En-IntelliSense (now WriteMelo)</a>, so the <a href={swash.license}>license</a> lists copyright notices for both {legalName} and ETOLucy.</p>}
       </details>
       <details>
         <summary>{project.costQuestion}</summary>

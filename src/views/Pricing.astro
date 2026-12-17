@@ -155,60 +155,60 @@ const rows = zh
       <h2 id="faq-title">{zh ? '价格常见问题' : 'Frequently asked questions'}</h2>
       {zh ? (
         <>
-          <h3>不想交自己的作文，怎么先试试？</h3>
+          <h3 id="sample">不想交自己的作文，怎么先试试？</h3>
           <p><a href={swash[lang].example}>打开范文</a>就行。它在浏览器里运行，不会动你的草稿，也不占批改额度。界面语言和讲解语言可以分开选。</p>
 
-          <h3>什么情况会用掉免费额度？</h3>
+          <h3 id="allowance">什么情况会用掉免费额度？</h3>
           <p>自己的作文批改成功一次，就用掉当天的额度。服务提示批改失败时，不扣你的额度。如果结果还没出来就断网了，可以在 Swash 里点「刷新额度」，看今天这次有没有用掉。服务端不保存作文和批改结果，没收到的结果没法补发，已经记为成功的仍算一次。全站每天共用 50 次模型请求，失败和重试也算，另外还有费用上限，所以你的次数还在时批改也可能暂停。日额度在每天 UTC 00:00 重置，费用上限则没有固定的重置时间。<a href={href(swash.page, lang) + '#limits'}>查看完整的批改限制</a>。</p>
 
-          <h3>以后还有免费的用法吗？</h3>
+          <h3 id="free-tier">以后还有免费的用法吗？</h3>
           <p>我打算保留免费的用法。公测期间，回看批改结果、对比前后几稿、复习错题都不用再占一次批改。以后的额度还没最终定。</p>
 
-          <h3>我的作文会发到哪里？</h3>
+          <h3 id="data">我的作文会发到哪里？</h3>
           <p>草稿和批改结果都存在你的浏览器里。你点了「批改这篇」，我才会把这篇作文的全文连同写作场景、英语水平和讲解语言，经我运营的后端服务交给 OpenAI 处理。请不要在作文里写敏感信息。<a href={href('privacy', lang) + '#swash'}>看看我怎么处理你的文字</a>。</p>
 
-          <h3>什么时候能订阅？要多少钱？</h3>
+          <h3 id="launch">什么时候能订阅？要多少钱？</h3>
           <p>价格和开售时间都还没定。如果开放订阅，我会在任何人付款之前公布美元价格，并说明额度和可以使用的地区。</p>
 
-          <h3>付款和税费怎么处理？</h3>
+          <h3 id="payment-tax">付款和税费怎么处理？</h3>
           <p>我打算请第三方销售商（merchant of record）代为收款，并处理适用的销售税或增值税。具体用哪家还没选。结账时能用的币种和付款方式，可能因你所在的地区而不同。</p>
 
-          <h3>能取消或退款吗？</h3>
+          <h3 id="refunds">能取消或退款吗？</h3>
           <p>取消和退款规则还没定。开放订阅前，我会写清楚怎么续订、怎么取消、什么时候停止使用，以及怎么申请退款。你依法享有的权利不受影响。</p>
 
-          <h3>Tidesnip 算在订阅里吗？</h3>
+          <h3 id="tidesnip-free">Tidesnip 算在订阅里吗？</h3>
           <p>不算。<a href={tidesnip[lang].beta}>Tidesnip</a> 和它的<a href={tidesnip.source}>源码</a>都免费。它在浏览器里处理 PDF，不用 AI 模型。Tidesnip 没有任何收费计划。</p>
 
-          <h3>怎么告诉你我的需求？</h3>
+          <h3 id="feedback">怎么告诉你我的需求？</h3>
           <p>发邮件到 <a href={mail('Swash pricing feedback')}>{email}</a>。我想知道你的作文一般多长、通常改几遍。不用附上作文或个人信息。发邮件不会下单，也不会开始订阅。</p>
         </>
       ) : (
         <>
-          <h3>How do I try Swash without sharing a draft?</h3>
+          <h3 id="sample">How do I try Swash without sharing a draft?</h3>
           <p><a href={swash[lang].example}>Open the sample essay</a>. It runs in your browser, leaves your draft alone and uses none of your review allowance. You can choose the interface and explanation languages separately.</p>
 
-          <h3>What counts toward the free limit?</h3>
+          <h3 id="allowance">What counts toward the free limit?</h3>
           <p>A successful review of your own draft uses your daily allowance. If the service reports a failed review, it won’t use your personal allowance. If your connection drops before you see the result, select “Refresh quota” in Swash to see whether today’s review was used. The server doesn’t keep your essay or the result, so a result you didn’t receive can’t be sent again, and a review already recorded as successful still counts. The whole site shares 50 model requests a day, including failures and retries, plus a spending cap. Reviews may pause before you’ve used yours. Your allowance comes back at 00:00 UTC each day, while the spending cap doesn’t reset on a set date. <a href={href(swash.page, lang) + '#limits'}>See all review limits</a>.</p>
 
-          <h3>Will there still be a free option?</h3>
+          <h3 id="free-tier">Will there still be a free option?</h3>
           <p>I plan to keep a free option. During the beta you can revisit feedback, compare drafts and practice saved edits without using another review. I haven’t finalized future limits.</p>
 
-          <h3>What happens to my essay?</h3>
+          <h3 id="data">What happens to my essay?</h3>
           <p>Swash keeps drafts and feedback in this browser. Only when you select “Review this essay” do I send the full text of the current essay, its writing context, your English level and explanation language to OpenAI, through a backend service I operate. Please keep sensitive details out of your draft. <a href={href('privacy', lang) + '#swash'}>Read how I handle your writing</a>.</p>
 
-          <h3>When can I subscribe, and what will it cost?</h3>
+          <h3 id="launch">When can I subscribe, and what will it cost?</h3>
           <p>I haven’t set prices or a launch date. If I open subscriptions, I’ll publish the prices in US dollars and explain the limits and where the service is available before anyone pays.</p>
 
-          <h3>How would payment and taxes work?</h3>
+          <h3 id="payment-tax">How would payment and taxes work?</h3>
           <p>I plan to use a third-party merchant of record to handle payments and applicable sales tax or VAT. I haven’t chosen one. The currency and payment methods available at checkout could depend on your location.</p>
 
-          <h3>Could I cancel or get a refund?</h3>
+          <h3 id="refunds">Could I cancel or get a refund?</h3>
           <p>I haven’t set cancellation or refund terms. I’ll explain renewals, how to cancel, when access ends and how to request a refund before subscriptions open. Your rights under applicable law will still apply.</p>
 
-          <h3>Is Tidesnip part of a subscription?</h3>
+          <h3 id="tidesnip-free">Is Tidesnip part of a subscription?</h3>
           <p>No. <a href={tidesnip[lang].beta}>Tidesnip</a> and its <a href={tidesnip.source}>source code</a> are free. It processes PDFs in your browser without an AI model. I have no paid plan for Tidesnip.</p>
 
-          <h3>Can I tell you what I’d use?</h3>
+          <h3 id="feedback">Can I tell you what I’d use?</h3>
           <p>Email <a href={mail('Swash pricing feedback')}>{email}</a>. I’d like to know how long your drafts are and how many times you usually revise them. No need to include your essay or personal details. Your message won’t place an order or start a subscription.</p>
         </>
       )}

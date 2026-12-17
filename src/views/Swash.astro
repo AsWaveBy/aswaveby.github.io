@@ -1,6 +1,6 @@
 ---
 import Demo from '../components/Demo.astro';
-import { href, swash } from '../site.mjs';
+import { href, legalName, swash } from '../site.mjs';
 
 const { lang } = Astro.props;
 const zh = lang === 'zh';
@@ -117,7 +117,7 @@ const copy = swash[lang];
   ) : (
     <p>I’ve released the <a href={swash.source}>Swash source code</a> under the MIT License. The repository includes instructions for running Swash locally with your own model.</p>
   )}
-  <p><a href={swash.license}>{zh ? 'Swash 的 MIT 许可及 Hixz12 和 ETOLucy 的版权声明' : 'Swash MIT License and copyright notices for Hixz12 and ETOLucy'}</a></p>
+  <p><a href={swash.license}>{zh ? `Swash 的 MIT 许可及 ${legalName} 和 ETOLucy 的版权声明` : `Swash MIT License and copyright notices for ${legalName} and ETOLucy`}</a></p>
 
   <h2>{zh ? '要花钱吗？' : 'What does it cost?'}</h2>
   {zh ? (

@@ -8,13 +8,13 @@ const zh = lang === 'zh';
   {zh ? (
     <>
       <p class="lede">我是 Hixz12，创办了 Aswaveby 这间软件工作室。现在我一个人运营工作室，开发和维护英语写作工具 <a href={href(swash.page, lang)}>{swash.name}</a> 和 PDF 摘录工具 <a href={href(tidesnip.page, lang)}>{tidesnip.name}</a>，也亲自回复大家的使用问题。</p>
-      <p>{legalName} 是我于 2026 年在美国密苏里州成立的有限责任公司，面向世界各地的学生和英语学习者开发开源学习工具与未来的可选托管服务，目前负责运营 Aswaveby 官网以及 Swash、Tidesnip 的在线公测版。</p>
+      <p>{legalName} 是我于 2026 年在美国密苏里州成立的有限责任公司，面向包括在美留学生在内的全球学生和英语学习者开发开源学习工具与未来的可选托管服务，目前负责运营 Aswaveby 官网以及 Swash、Tidesnip 的在线公测版。</p>
       <p>你可以<a href={swash[lang].beta}>免费试用 Swash</a>。如果哪条修改建议没讲明白，欢迎<a href={href('contact', lang)}>给我写信</a>。</p>
     </>
   ) : (
     <>
       <p class="lede">I’m Hixz12. I founded and run Aswaveby, a one-person software studio. I develop and maintain <a href={href(swash.page, lang)}>{swash.name}</a>, an English writing coach, and <a href={href(tidesnip.page, lang)}>{tidesnip.name}</a>, a PDF snipping tool, and I answer your questions about using them.</p>
-      <p>I formed {legalName} in Missouri in 2026 to develop open-source learning tools and future optional hosted services for students and English learners worldwide. The company operates this website and the public betas of Swash and Tidesnip.</p>
+      <p>I formed {legalName} in Missouri in 2026 to develop open-source learning tools and future optional hosted services for students and English learners worldwide, including international students in the US. The company operates this website and the public betas of Swash and Tidesnip.</p>
       <p>You can <a href={swash[lang].beta}>try Swash for free</a>. If an edit leaves you wondering why your sentence needs to change, <a href={href('contact', lang)}>write to me</a>.</p>
     </>
   )}

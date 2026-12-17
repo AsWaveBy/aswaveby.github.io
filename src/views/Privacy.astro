@@ -107,6 +107,11 @@ const zh = lang === 'zh';
     ? '我们已在服务器上关闭本站的常规访问日志。服务器的错误日志和 Cloudflare 的日志仍可能包含请求详情和 IP 地址。'
     : 'We’ve disabled routine access logging for this site on our server. Server error logs and Cloudflare logs may still include request details and IP addresses.'}</p>
 
+  <h2>{zh ? '跨境数据传输' : 'International data transfers'}</h2>
+  <p>{zh
+    ? `${legalName} 是在美国成立的公司。当你访问本网站、加载公测网页，或在 Swash 中提交在线批改时，相关访问信息以及你主动提交的作文和批改设置会传输至美国等地的服务器进行处理，包括我们的服务器、Cloudflare 网络以及 OpenAI 的服务。这些地区的数据保护法律可能与你所在地区不同。`
+    : `${legalName} is a US company. When you visit this site, load the betas or submit a draft for online review in Swash, your request details and any essay text or review settings you send may be transferred to and processed on servers in the United States and other locations, including our server, Cloudflare’s network and OpenAI’s services. Data protection laws in those places may differ from the laws where you live.`}</p>
+
   <h2>{zh ? '外部链接' : 'Links to other sites'}</h2>
   <p>{zh
     ? '打开 GitHub 等外部网站的链接后，对方会按照自己的隐私政策处理你的访问信息。'
@@ -121,5 +126,9 @@ const zh = lang === 'zh';
   <p>{zh
     ? '如果你发来邮件，我们会用你的邮箱地址和邮件内容处理来信并回复。双方的邮件服务商会按照各自的政策处理邮件。'
     : 'If you email us, we use your address and the contents of your message to handle your inquiry and respond. Your email provider and ours process messages under their own policies.'}</p>
-  <p>{zh ? '如有隐私问题或涉及个人信息的请求，请发邮件至 ' : 'For privacy questions or requests about your personal information, email '}<a href={`mailto:${email}`}>{email}</a>{zh ? '。' : '.'}</p>
+  {zh ? (
+    <p>如有隐私问题，或希望请求查阅、更正或删除你来信中的个人信息，请发邮件至 <a href={`mailto:${email}`}>{email}</a>。</p>
+  ) : (
+    <p>For privacy questions, or to request access to, correction of, or deletion of personal information in your emails, email <a href={`mailto:${email}`}>{email}</a>.</p>
+  )}
 </article>
