@@ -4,9 +4,9 @@ import { merchant, onSale } from '../pricing.mjs';
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 // Everything that depends on onSale is a draft. It appears by itself once checkout opens, so before that:
-// update the effective date above the text, confirm recordYears, and delete older payment records automatically in Swash.
+// update the effective date above the text.
 const seller = merchant || (zh ? '我们的销售商（merchant of record）' : 'our merchant of record');
-const recordYears = 7;
+const recordYears = 3; // Swash deletes them by itself after this long.
 ---
 <article class="reading">
   <h1>{zh ? '隐私政策' : 'Privacy Policy'}</h1>
