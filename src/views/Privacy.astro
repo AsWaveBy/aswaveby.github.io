@@ -70,17 +70,19 @@ const zh = lang === 'zh';
     ? '账号目前只对受邀测试者开放，付费方案尚未开售。不登录也能使用免费批改，本节只适用于登录后的使用。'
     : 'Accounts are currently open to invited testers only, and paid plans aren’t on sale yet. Free reviews work without an account. This section applies only when you sign in.'}</p>
   <p>{zh
-    ? '登录时，我们保存你的邮箱地址，并通过 Cloudflare 向它发送 6 位验证码。验证码 10 分钟内有效。登录后，浏览器里会有一个登录 Cookie，最长 90 天，你可以随时退出当前设备或所有设备。数据库只保存验证码和登录凭证的哈希值，不保存原文。为防止滥用，我们统计每个邮箱和网络当天的登录尝试次数，IP 地址只以不可直接还原的代码参与统计。过期的验证码、登录和统计记录会定期清除。'
-    : 'When you sign in, we store your email address and send it a 6-digit code through Cloudflare. The code works for 10 minutes. After that, a sign-in cookie stays in your browser for up to 90 days, and you can sign out of this device or all devices at any time. Our database holds only hashes of codes and sign-in tokens, not the originals. To prevent abuse, we count each day’s sign-in attempts per address and per network, using a code that can’t be directly reversed in place of the IP address. Expired codes, sign-ins and counters are cleared regularly.'}</p>
+    ? '登录时，我们保存你的邮箱地址，并通过 Cloudflare 的邮件服务向它发送 6 位验证码。验证码 10 分钟内有效，输错 5 次作废。首次登录会创建账号，我们会记录账号创建时间和每次登录的时间。登录后，浏览器里会有一个登录 Cookie，最长 90 天，你可以随时退出当前设备或所有设备。数据库只保存验证码和登录凭证的哈希值，不保存原文。为防止滥用，我们统计每个邮箱和网络当天的登录尝试次数，IP 地址只以不可直接还原的代码参与统计。过期的验证码、登录和统计记录每天清理一次。'
+    : 'When you sign in, we store your email address and send it a 6-digit code through Cloudflare’s email service. The code works for 10 minutes and stops working after 5 wrong tries. Your first sign-in creates the account, and we record when it was created and the time of each sign-in. Once you’re signed in, a cookie stays in your browser for up to 90 days, and you can sign out of this device or all devices at any time. Our database holds only hashes of codes and sign-in tokens, not the originals. To prevent abuse, we count each day’s sign-in attempts per address and per network, using a code that can’t be directly reversed in place of the IP address. Expired codes, sign-ins and counters are cleared once a day.'}</p>
   <p>{zh
-    ? '账号还会记录批改次数的来源、数量和有效期，以及每次使用的时间、词数、结果状态和扣除的次数。这些记录不含作文和批改内容。'
-    : 'Your account also records where your review credits came from, how many there are and when they expire. For each review that uses them, it records the time, word count, outcome and credits used. These records don’t include your essay or the feedback.'}</p>
+    ? '账号还会记录批改次数的来源、数量和有效期，以及每次使用的时间、词数、是否成功和扣除的次数。这些记录不含作文和批改内容，也不会注明是哪一篇作文。'
+    : 'Your account also records where your review credits came from, how many there are and when they expire. For each review that uses them, it records the time, word count, whether it succeeded and the credits used. These records don’t include your essay or the feedback, or say which essay it was.'}</p>
   <p>{zh
-    ? '使用批改次数时，批改在服务器后台进行。长文会分成几段提交，没有成功的部分可能再试一次。为了让你离开页面后仍能取回结果，原文和批改结果会暂存在服务器，页面取回结果后删除，最多保留 1 小时。'
-    : 'Reviews that use credits run in the background on our server. Longer essays are submitted in several parts, and a part that fails may be tried once more. So that you can leave the page and come back, your essay and the feedback are kept on the server until the page collects them, for one hour at most, and then deleted.'}</p>
-  <p>{zh
-    ? '你可以在 Swash 的「账号」窗口里删除账号。邮箱、登录状态、剩余次数、使用记录和云端作文会立即一起删除，浏览器里的作文不受影响。为了在故障后恢复服务，Cloudflare 会为数据库保留最多 30 天的历史版本，已删除的内容在这段时间后才会从中彻底消失。'
-    : 'You can delete your account from the “Account” window in Swash. This immediately removes your email address, sign-ins, remaining credits, usage records and cloud copies of essays, and leaves the essays in your browser untouched. So that service can be restored after a failure, Cloudflare keeps a history of our databases for up to 30 days. Deleted content disappears from that history once the period has passed.'}</p>
+    ? '使用批改次数时，批改在服务器后台进行。长文会分成几段提交，没有成功的部分可能再试一次。为了让你离开页面后仍能取回结果，原文和批改结果会暂存在服务器，页面取回结果或批改失败后删除，最多保留 1 小时。'
+    : 'Reviews that use credits run in the background on our server. Longer essays are submitted in several parts, and a part that fails may be tried once more. So that you can leave the page and come back, your essay and the feedback are kept on the server until the page collects them or the review fails, for one hour at most, and then deleted.'}</p>
+  {zh ? (
+    <p>账号信息和使用记录会保留到你删除账号为止。你可以在 Swash 的「账号」窗口里自行删除，也可以用注册邮箱发邮件到 <a href={`mailto:${email}`}>{email}</a> 申请。邮箱、登录状态、剩余次数、使用记录和云端作文会立即一起删除，无法恢复，浏览器里的作文不受影响。为了在故障后恢复服务，Cloudflare 会为数据库保留最多 30 天的历史版本。已删除的内容，包括上面提到的暂存原文和批改结果，在这段时间后才会从中彻底消失。</p>
+  ) : (
+    <p>We keep your account details and usage records until you delete your account. You can do that yourself in the “Account” window in Swash, or ask us by writing to <a href={`mailto:${email}`}>{email}</a> from the address you signed up with. Your email address, sign-ins, remaining credits, usage records and cloud copies of essays are then removed at once and can’t be recovered. The essays in your browser aren’t affected. So that service can be restored after a failure, Cloudflare keeps a history of our databases for up to 30 days. Deleted content, including the essays and feedback held briefly for reviews as described above, disappears from that history once the period has passed.</p>
+  )}
 
   <h2 id="sync">{zh ? 'Swash 跨设备同步' : 'Sync across devices in Swash'}</h2>
   <p>{zh
