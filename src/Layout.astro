@@ -106,7 +106,7 @@ const schema = id && {
     <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
     <link rel="icon" href="/assets/Aswaveby-icon-color.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="stylesheet" href="/assets/site.css?v=20261223-voice" />
+    <link rel="stylesheet" href="/assets/site.css?v=20261223-ocean" />
     {home && <script is:inline>
       // Support old bookmarks on static hosts as well as the main site.
       if (location.pathname === '/') {
@@ -128,6 +128,7 @@ const schema = id && {
   <body id="top">
     <Icons home={home} />
     <a class="skip" href="#main">{zh ? '跳到正文' : 'Skip to content'}</a>
+    <div class="nav-shell" data-nav-shell>
     <header class="wrap nav">
       <a class="nav-logo" href={href('home', lang)} aria-label={zh ? 'Aswaveby 首页' : 'Aswaveby home'}>
         <picture>
@@ -155,6 +156,7 @@ const schema = id && {
         </div>
       </nav>
     </header>
+    </div>
     <main id="main">
       <slot />
     </main>
@@ -178,6 +180,13 @@ const schema = id && {
       </div>
     </footer>
     <script is:inline>
+      const navShell = document.querySelector('[data-nav-shell]');
+      if (navShell) {
+        const onScroll = () => navShell.classList.toggle('is-scrolled', window.scrollY > 12);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+
       const menu = document.querySelector('.menu');
       const setMenu = open => menu.setAttribute('aria-expanded', String(open));
       setMenu(false);
@@ -261,6 +270,32 @@ const schema = id && {
       sheet.querySelector('.margin-note').addEventListener('animationiteration', () => {
         show(choices.find(button => button.getAttribute('aria-pressed') === 'false').value);
       });
+
+      // Dual-wave hero stage: lets visitors flip between Swash paper and Tidesnip beam preview.
+      const stage = document.querySelector('[data-stage]');
+      const stageTabs = document.querySelector('[data-stage-tabs]');
+      if (stage && stageTabs) {
+        const btns = [...stageTabs.querySelectorAll('[data-stage-btn]')];
+        const panels = [...stage.querySelectorAll('[data-stage-panel]')];
+        const lines = [...document.querySelectorAll('[data-wave-line]')];
+        panels.forEach(p => { p.hidden = false; });
+        stageTabs.hidden = false;
+        function setStage(idx) {
+          stage.dataset.stage = String(idx);
+          btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stageBtn === String(idx))));
+          panels.forEach(p => {
+            const active = p.dataset.stagePanel === String(idx);
+            p.classList.toggle('is-active', active);
+            p.setAttribute('aria-hidden', String(!active));
+          });
+          lines.forEach(l => l.classList.toggle('is-highlighted', l.dataset.waveLine === String(idx)));
+        }
+        btns.forEach(b => b.addEventListener('click', () => setStage(b.dataset.stageBtn)));
+        panels.forEach(p => p.addEventListener('click', e => {
+          if (!p.classList.contains('is-active') && !e.target.closest('button, a')) setStage(p.dataset.stagePanel);
+        }));
+      }
+
       root.classList.add('js');
       if ('IntersectionObserver' in window) {
         const waves = new IntersectionObserver(entries => {

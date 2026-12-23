@@ -18,6 +18,10 @@
 /assets/fonts/*
 !/assets/fonts/Figtree-OFL.txt
 !/assets/fonts/figtree-latin-wght-normal.woff2
+!/assets/fonts/Instrument-Serif-OFL.txt
+!/assets/fonts/instrument-serif-latin-italic.woff2
+!/assets/fonts/JetBrains-Mono-OFL.txt
+!/assets/fonts/jetbrains-mono-latin-wght-normal.woff2
 !/assets/home-hero-swash-en.webp
 !/assets/home-hero-swash-zh.webp
 !/assets/home-hero-tidesnip-en.webp
@@ -99,6 +103,7 @@
 !/src/components/Clip.astro
 !/src/components/Fold.astro
 !/src/components/Icons.astro
+!/src/components/OceanCanvas.astro
 !/src/components/Stitch.astro
 !/src/pages/
 /src/pages/*

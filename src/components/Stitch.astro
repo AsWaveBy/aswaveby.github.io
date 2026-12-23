@@ -1,28 +1,56 @@
 ---
-// Two PDF pages, each with one boxed passage, stitched into one image with source labels.
-const { lang } = Astro.props;
+// Two PDF pages, each with one boxed passage, stitched via animated light beams into one image with source labels.
+const { lang, compact = false } = Astro.props;
 const zh = lang === 'zh';
 const page = n => zh ? `PDF 第 ${n} 页` : `PDF p. ${n}`;
 ---
-<div class="stitch" role="img" aria-label={zh
+<div class:list={['stitch', { 'stitch-compact': compact }]} role={compact ? undefined : 'img'} aria-label={compact ? undefined : (zh
   ? '从讲义 A 第 2 页框出潮差公式，从讲义 B 第 1 页框出高低潮记录，拼成一张图，每段都标着文件名和页码。'
-  : 'A tidal range formula boxed on page 2 of handout A and tide readings boxed on page 1 of handout B, combined into one image with a file name and page number on each part.'}>
+  : 'A tidal range formula boxed on page 2 of handout A and tide readings boxed on page 1 of handout B, combined into one image with a file name and page number on each part.')}>
   <div class="pages" aria-hidden="true">
     <div class="pdf" style="--i:0">
-      <b>A</b><i></i><i class="short"></i>
-      <span class="box">high − low</span>
+      <div class="pdf-head">
+        <b>A</b>
+        <kbd>S</kbd>
+      </div>
+      <i></i><i class="short"></i>
+      <span class="box"><span class="box-corner"></span>high − low</span>
       <i></i><i class="short"></i>
     </div>
     <div class="pdf" style="--i:1">
-      <b>B</b>
+      <div class="pdf-head">
+        <b>B</b>
+        <kbd>S</kbd>
+      </div>
       <svg viewBox="0 0 120 34" class="tide"><path d="M0 26C20 26 26 5 44 5s26 22 44 22 22-16 32-18"/></svg>
-      <span class="box">4.8 m&ensp;1.2 m</span>
+      <span class="box"><span class="box-corner"></span>4.8 m&ensp;1.2 m</span>
       <i></i><i class="short"></i>
     </div>
   </div>
-  <svg class="icon stitch-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+
+  <div class="beam-bridge" aria-hidden="true">
+    <svg class="beam-svg" viewBox="0 0 160 130" fill="none">
+      <path class="beam-track" d="M2 28 C 64 28, 72 65, 158 65" pathLength="1" />
+      <path class="beam-track" d="M2 102 C 64 102, 72 65, 158 65" pathLength="1" />
+      <path class="beam-pulse beam-pulse-1" d="M2 28 C 64 28, 72 65, 158 65" pathLength="1" />
+      <path class="beam-pulse beam-pulse-2" d="M2 102 C 64 102, 72 65, 158 65" pathLength="1" />
+      <circle cx="4" cy="28" r="3.5" fill="#05C9F9" />
+      <circle cx="4" cy="102" r="3.5" fill="#05C9F9" />
+      <circle cx="156" cy="65" r="3.5" fill="#FFFFFF" />
+    </svg>
+    <span class="beam-hub">
+      <svg class="icon stitch-arrow"><use href="#i-arrow"/></svg>
+    </span>
+  </div>
+
   <div class="stitched" aria-hidden="true">
-    <div style="--i:0"><small>A · Tide Guide · {page(2)}</small><p>{zh ? '潮差 = 高潮 − 低潮' : 'Tidal range = high tide − low tide'}</p></div>
-    <div style="--i:1"><small>B · North Cove · {page(1)}</small><p>{zh ? '高潮 4.8 m　低潮 1.2 m' : 'High 4.8 m · Low 1.2 m'}</p></div>
+    <div class="stitched-item" style="--i:0">
+      <small><span class="stitched-dot"></span>A · Tide Guide · {page(2)}</small>
+      <p>{zh ? '潮差 = 高潮 − 低潮' : 'Tidal range = high tide − low tide'}</p>
+    </div>
+    <div class="stitched-item" style="--i:1">
+      <small><span class="stitched-dot"></span>B · North Cove · {page(1)}</small>
+      <p>{zh ? '高潮 4.8 m　低潮 1.2 m' : 'High 4.8 m · Low 1.2 m'}</p>
+    </div>
   </div>
 </div>

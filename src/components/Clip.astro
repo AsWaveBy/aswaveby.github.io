@@ -1,19 +1,33 @@
 ---
-// A looping screen recording. Reduced motion and the pause button both show the still image instead.
+// A looping screen recording framed inside a crystal browser window.
+// Reduced motion and the pause button both show the still image instead.
 const { clip, alt, lang, eager = false, class: name } = Astro.props;
 const zh = lang === 'zh';
 const { src, still, width, height, phone } = clip;
+const host = src.includes('tidesnip') ? 'tidesnip.aswaveby.com' : 'swash.aswaveby.com';
 ---
 <figure class:list={['clip', name]} data-clip>
-  <picture>
-    {phone && <source media="(max-width: 540px) and (prefers-reduced-motion: reduce)" srcset={phone.still} width={phone.width} height={phone.height} />}
-    <source media="(prefers-reduced-motion: reduce)" srcset={still} />
-    {phone && <source media="(max-width: 540px)" srcset={phone.src} data-still={phone.still} width={phone.width} height={phone.height} />}
-    <img src={src} data-still={still} width={width} height={height} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
-  </picture>
-  <button class="round-toggle clip-toggle" type="button" aria-pressed="false" data-clip-toggle hidden>
-    <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg>
-    <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg>
-    <span class="sr-only">{zh ? '暂停录屏' : 'Pause recording'}</span>
-  </button>
+  <div class="clip-window">
+    <div class="clip-chrome" aria-hidden="true">
+      <span class="window-dots"><i></i><i></i><i></i></span>
+      <span class="window-url" lang="en">
+        <svg class="url-lock"><use href="#i-lock"/></svg>
+        <span>{host}</span>
+      </span>
+      <span class="window-spacer"></span>
+    </div>
+    <div class="clip-screen">
+      <picture>
+        {phone && <source media="(max-width: 540px) and (prefers-reduced-motion: reduce)" srcset={phone.still} width={phone.width} height={phone.height} />}
+        <source media="(prefers-reduced-motion: reduce)" srcset={still} />
+        {phone && <source media="(max-width: 540px)" srcset={phone.src} data-still={phone.still} width={phone.width} height={phone.height} />}
+        <img src={src} data-still={still} width={width} height={height} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      </picture>
+      <button class="round-toggle clip-toggle" type="button" aria-pressed="false" data-clip-toggle hidden>
+        <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+        <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg>
+        <span class="sr-only">{zh ? '暂停录屏' : 'Pause recording'}</span>
+      </button>
+    </div>
+  </div>
 </figure>
