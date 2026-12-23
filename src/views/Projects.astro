@@ -6,6 +6,9 @@ const zh = lang === 'zh';
 ---
 <article class="wrap shelf">
   <h1>{zh ? '项目' : 'Projects'}</h1>
+  <p class="lede">{zh
+    ? '这些是我目前做好的工具，都按 MIT 许可开源，我也还在继续维护。'
+    : 'These are the tools I’ve built so far. They’re open source under the MIT License, and I still maintain them.'}</p>
   <div class="shelf-grid">
     {projects.map(project => (
       <section class="shelf-card" aria-labelledby={`p-${project.page}`}>
@@ -22,6 +25,6 @@ const zh = lang === 'zh';
     ))}
   </div>
   <p class="shelf-next">{zh
-    ? <>下一个项目也许和化学有关。有想法就<a href={href('contact', lang)}>写信给我</a>。</>
-    : <>The next one might be about chemistry. Got an idea? <a href={href('contact', lang)}>Write to me</a>.</>}</p>
+    ? <>下一个项目可能和化学有关。你平时要是也有什么麻烦事，觉得能做成小工具，欢迎<a href={href('contact', lang)}>写信跟我说说</a>。</>
+    : <>The next one might be about chemistry. If something in your own work could use a small tool, <a href={href('contact', lang)}>I’d like to hear about it</a>.</>}</p>
 </article>

@@ -1,4 +1,4 @@
-import { pack, pro, refundDays } from './pricing.mjs';
+import { free, pack, pro, refundDays, reviewModel } from './pricing.mjs';
 
 export const origin = 'https://aswaveby.com';
 export const legalName = 'ASWAVEBY LLC';
@@ -53,15 +53,15 @@ export const swash = {
     try: 'Try Swash free',
     sample: 'Try the sample',
     code: 'View source on GitHub',
-    description: 'Feedback on your English writing that explains each edit in Chinese or English, then helps you practice it.',
+    description: `Marks up your English draft with ${reviewModel}, explains the grammar in Chinese or English, and brings your mistakes back for practice.`,
   },
   zh: {
     ...swashLinks('zh'),
     status: '免费使用',
-    try: '免费试用 Swash',
+    try: '现在体验 Swash',
     sample: '试改范文',
     code: '在 GitHub 查看源码',
-    description: '批改英文，用中文或英文讲清每处为什么改，再帮你隔几天复习一遍。',
+    description: `用 ${reviewModel} 逐句批注英文草稿，讲清语法规则和中英差异，错句还能隔几天拿出来重写。`,
   },
 };
 // The beta reads ?lang= once, remembers it and returns the address to /.
@@ -90,14 +90,14 @@ export const tidesnip = {
     status: 'Free and open source',
     try: 'Open Tidesnip',
     code: 'View source on GitHub',
-    description: 'Snip from several PDFs and paste it all as one image, with sources and page numbers.',
+    description: 'Boxes from several PDFs, joined into one long image with file names and page numbers. Click a card to go back to its page.',
   },
   zh: {
     ...tidesnipLinks('zh'),
     status: '免费开源',
     try: '打开 Tidesnip',
     code: '在 GitHub 查看源码',
-    description: '从几份 PDF 里框选，拼成一张长图，出处和页码自动带上。',
+    description: '从几份 PDF 里框选，拼成一张带文件名和页码的长图。点一下卡片，就能跳回原页。',
   },
 };
 
@@ -110,35 +110,35 @@ function page(path, lastmod, en, zh) {
 // Update the date of a page pair only when its content changes.
 export const pages = {
   home: page('', '2026-12-23',
-    ['Home', 'Swash and Tidesnip · Tools for writing and reading · Aswaveby', 'Swash explains the edits to your English in Chinese or English and helps you practice them. Tidesnip snips PDFs with sources and page numbers. Try both without signing up.'],
-    ['首页', 'Swash 与 Tidesnip · 写英文和读教材的学习工具 · Aswaveby', 'Swash 批改英文，用中文或英文讲清为什么改，再帮你复习。Tidesnip 摘录教材 PDF，自动带上出处和页码。不用注册就能试。']),
+    ['Home', 'Swash for English writing, Tidesnip for PDFs · Aswaveby', `Swash marks up your English draft with ${reviewModel}, explains the grammar and lets you practice your mistakes. Tidesnip joins snips from several PDFs and takes you back to the page. Both are free to try without signing up.`],
+    ['首页', 'Swash 英文批改与 Tidesnip PDF 摘录 · Aswaveby', `Swash 用 ${reviewModel} 逐句批注英文，讲清语法，错句还能反复练。Tidesnip 从几份 PDF 里框选拼成长图，点一下就跳回原页。免注册，打开就能试。`]),
   projects: page('projects/', '2026-12-23',
-    ['Projects', 'Projects · Swash and Tidesnip · Aswaveby', 'Two tools from Aswaveby: Swash for feedback on your English writing, and Tidesnip for snipping PDFs with sources and page numbers.'],
-    ['项目', '项目 · Swash 与 Tidesnip · Aswaveby', 'Aswaveby 的两款工具：帮你改英文、讲清原因的 Swash，摘录 PDF 自动带出处和页码的 Tidesnip。']),
+    ['Projects', 'Projects · Swash and Tidesnip · Aswaveby', 'The tools I’ve built so far, all open source under the MIT License: Swash for English writing and Tidesnip for snipping PDFs.'],
+    ['项目', '项目 · Swash 与 Tidesnip · Aswaveby', '我目前做好的工具，都按 MIT 许可开源：批改英文写作的 Swash，摘录和拼接 PDF 的 Tidesnip。']),
   swash: page('projects/swash/', '2026-12-23',
-    ['Swash', 'Swash · English writing feedback that explains why · Aswaveby', 'Swash marks what to change in your English, explains why in Chinese or English, and brings the sentence back for practice after 10 minutes, 1, 3 and 7 days.'],
-    ['Swash', 'Swash 英文批改 · 讲清为什么改 · Aswaveby', 'Swash 标出英文里该改的地方，用中文或英文讲清原因，再隔 10 分钟、1 天、3 天、7 天让你重新改一遍。']),
+    ['Swash', `Swash · English writing feedback with ${reviewModel} · Aswaveby`, `Swash uses ${reviewModel} to find grammar mistakes and suggest smoother phrasing, explained in Chinese or English. Practice your mistakes again after 10 minutes, 1, 3 and 7 days. One free review a day, up to ${free.words} words.`],
+    ['Swash', `Swash 英文批改 · 接入 ${reviewModel} · Aswaveby`, `Swash 用 ${reviewModel} 找语法错误、给更地道的说法，中文英文讲解任选。错句收进错题本，隔 10 分钟、1 天、3 天、7 天重练。每天免费批改 ${free.reviewsPerDay} 篇，${free.words} 词以内。`]),
   tidesnip: page('projects/tidesnip/', '2026-12-23',
-    ['Tidesnip', 'Tidesnip · Snip PDFs with sources and page numbers · Aswaveby', 'Box what you need in several PDFs and paste it into your notes as one image, each part labeled with its source and page. Free, open source, and your files stay on your computer.'],
-    ['Tidesnip', 'Tidesnip 带页码的 PDF 摘录工具 · Aswaveby', '在几份 PDF 里框出要用的内容，拼成一张长图贴进笔记，每段都标着出处和页码。免费开源，文件不离开你的电脑。']),
+    ['Tidesnip', 'Tidesnip · Join snips from several PDFs into one image · Aswaveby', 'Box what you need in several PDFs and copy it as one long image with file names and page numbers. Click a card to return to its page. Free, open source, and your files stay on your computer.'],
+    ['Tidesnip', 'Tidesnip 跨 PDF 摘录拼图 · 带文件名和页码 · Aswaveby', '在几份 PDF 里框出要用的内容，拼成一张带文件名和页码的长图。点一下卡片，就能跳回原页。免费开源，文件不离开你的电脑。']),
   pricing: page('pricing/', '2026-12-23',
-    ['Pricing', 'Pricing · Swash Free, Pro and Review Pack · Aswaveby', `Swash is free for one review a day. Swash Pro is ${pro.price} a month for ${pro.reviews} longer reviews, and the Review Pack is ${pack.price} once for ${pack.reviews}. Tidesnip is free and open source.`],
-    ['价格', '价格 · Swash 免费版、Pro 与批改包 · Aswaveby', `Swash 每天可免费批改 1 篇。Pro 每月 ${pro.price}，含 ${pro.reviews} 次长文批改；批改包一次付 ${pack.price}，含 ${pack.reviews} 次。Tidesnip 免费开源。`]),
+    ['Pricing', 'Pricing · Swash Free, Pro and Review Pack · Aswaveby', `One free Swash review a day, up to ${free.words} words. For papers of up to ${pro.words} words, Swash Pro is ${pro.price} a month with ${pro.reviews} reviews, and the Review Pack is ${pack.price} once with ${pack.reviews}. Tidesnip is free.`],
+    ['价格', '价格 · Swash 免费版、Pro 与批改包 · Aswaveby', `Swash 每天免费批改 ${free.reviewsPerDay} 篇，${free.words} 词以内。要改最多 ${pro.words} 词的长文，Pro 每月 ${pro.price}，含 ${pro.reviews} 次；批改包一次付 ${pack.price}，含 ${pack.reviews} 次。Tidesnip 免费开源。`]),
   about: page('about/', '2026-12-23',
-    ['About', `About ${legalName} and founder ${founderName} · Aswaveby`, `Aswaveby is a one-person software studio founded by ${founderName} (${handle}) and operated by ${legalName}, a Missouri company formed in 2026.`],
-    ['关于', `关于 ${legalName} 与创始人 ${founderName} · Aswaveby`, `Aswaveby 是 ${founderName}（${handle}）创办的一人软件工作室，由 2026 年在美国密苏里州成立的 ${legalName} 运营。`]),
+    ['About', `About ${legalName} and founder ${founderName} · Aswaveby`, `I’m ${founderName} (${handle}), a chemistry student learning to code. Aswaveby is my one-person software studio, operated by ${legalName}, a Missouri company formed in 2026.`],
+    ['关于', `关于 ${legalName} 与创始人 ${founderName} · Aswaveby`, `我是 ${founderName}（${handle}），化学专业的学生，也在学写代码。Aswaveby 是我一个人的软件工作室，由 2026 年在美国密苏里州成立的 ${legalName} 运营。`]),
   contact: page('contact/', '2026-12-23',
-    ['Contact', `Contact ${legalName} · Aswaveby`, `Email ${email} about Swash, Tidesnip, orders and refunds, business or privacy.`],
-    ['联系', `联系 ${legalName} · Aswaveby`, `有关 Swash、Tidesnip、订单与退款、商务或隐私的问题，请发邮件到 ${email}。`]),
+    ['Contact', `Contact ${legalName} · Aswaveby`, `Email ${email} about Swash, Tidesnip, orders, partnerships or privacy. I usually reply within 24 hours, and within 2 business days for orders and refunds.`],
+    ['联系', `联系 ${legalName} · Aswaveby`, `Swash、Tidesnip、订单、合作或隐私方面的问题，都可以发邮件到 ${email}。一般问题通常 24 小时内回复，订单和退款申请 2 个工作日内回复。`]),
   privacy: page('privacy/', '2026-12-23',
-    ['Privacy Policy', 'Privacy Policy · Aswaveby, Swash and Tidesnip', `Learn how ${legalName} handles site visits, what Swash sends for review, how Tidesnip keeps your PDFs on your device and how to clear local data.`],
-    ['隐私政策', '隐私政策 · Aswaveby、Swash 与 Tidesnip', `了解 ${legalName} 如何处理网站访问、Swash 批改时发送哪些内容、Tidesnip 怎样把 PDF 和摘录留在本机，以及如何清除浏览器里的数据。`]),
+    ['Privacy Policy', 'Privacy Policy · Aswaveby, Swash and Tidesnip', `How ${legalName} handles site visits, what Swash sends for review, how Tidesnip keeps your PDFs on your device and how to clear local data.`],
+    ['隐私政策', '隐私政策 · Aswaveby、Swash 与 Tidesnip', `${legalName} 怎样处理网站访问，Swash 批改时会发送哪些内容，Tidesnip 怎样把 PDF 和摘录留在本机，以及怎么清除浏览器里的数据。`]),
   terms: page('terms/', '2026-12-23',
     ['Terms of Service', 'Terms of Service · Aswaveby, Swash and Tidesnip', `The terms for using Swash and Tidesnip from ${legalName}, including review limits, paid plans, AI feedback and open-source licenses.`],
-    ['使用条款', '使用条款 · Aswaveby、Swash 与 Tidesnip', `${legalName} 的 Swash 与 Tidesnip 使用条款，包括批改限额、付费方案、AI 建议的使用和开源许可。`]),
+    ['使用条款', '使用条款 · Aswaveby、Swash 与 Tidesnip', `使用 Swash 和 Tidesnip 的条款，由 ${legalName} 提供，包括批改限额、付费方案、AI 建议的使用和开源许可。`]),
   refund: page('refund/', '2026-12-23',
-    ['Refund Policy', 'Refund Policy · Aswaveby', `Get a full refund on Swash Pro or a Review Pack within ${refundDays} days. How to ask for one, how long it takes and how to cancel a subscription.`],
-    ['退款政策', '退款政策 · Aswaveby', `Swash Pro 和批改包在 ${refundDays} 天内可全额退款。这里写明怎么申请、多久到账，以及怎么取消订阅。`]),
+    ['Refund Policy', 'Refund Policy · Aswaveby', `Swash Pro and the Review Pack come with a full refund within ${refundDays} days, tax included. How to ask, how long it takes and how to cancel a subscription.`],
+    ['退款政策', '退款政策 · Aswaveby', `Swash Pro 和批改包付款后 ${refundDays} 天内可以全额退款，含已付税款。这里写明怎么申请、多久到账，以及怎么取消订阅。`]),
 };
 
 export const languages = { en: 'en', zh: 'zh-Hans' };

@@ -30,13 +30,13 @@ const seller = merchant || (zh ? '第三方销售商（merchant of record）' : 
     ? '试改范文、对照原稿和复习错题不占批改额度。免费版的学习记录保存在当前浏览器里，不会跨设备同步。清除网站数据前，请自行备份想保留的内容。'
     : 'Trying the sample, comparing drafts and studying saved suggestions don’t use your review allowance. The free plan saves your work in this browser and doesn’t sync it across devices. Back up anything you want to keep before clearing site data.'}</p>
   {zh ? (
-    <p>AI 可能漏掉错误，也可能误解原意。请对照原文自行判断是否采纳每条建议。提交前，请查看<a href={href('privacy', lang) + '#swash'}>草稿保存与批改说明</a>。</p>
+    <p>AI 可能漏掉错误，也可能误解你的意思。每条建议要不要采纳，请对照原文自己判断。提交前，请查看<a href={href('privacy', lang) + '#swash'}>草稿保存与批改说明</a>。</p>
   ) : (
     <p>AI can miss mistakes or misunderstand what you meant. Compare each suggestion with your draft before deciding whether to accept it. Before submitting, read <a href={href('privacy', lang) + '#swash'}>how Swash handles drafts and reviews</a>.</p>
   )}
   <p>{zh
-    ? '请只提交你有权使用的本人草稿，并遵守所在学校、课程或机构的学术诚信规定；Swash 只对已有文稿提供修改建议与讲解，不提供代写或考试评分。请勿提交违法、侵权或他人的保密内容，也不要用自动化脚本批量调用或绕过批改限额。'
-    : 'Submit only your own writing or text you have the right to use, and follow your school’s or institution’s academic integrity rules. Swash explains suggested edits on an existing draft; it does not write essays for you or score exams. Do not submit unlawful, infringing or confidential third-party content, and do not use automated scripts to call the service or bypass usage limits.'}</p>
+    ? '请只提交你自己写的草稿（或你有权使用的文字），并遵守所在学校、课程或机构的学术诚信规定。Swash 只对已有的文稿给出修改建议和讲解，不提供代写或考试评分。请勿提交违法、侵权或他人的保密内容，也不要用自动化脚本批量调用或绕过批改限额。'
+    : 'Submit only your own writing or text you have the right to use, and follow your school’s or institution’s academic integrity rules. Swash suggests and explains edits on an existing draft. It doesn’t write essays for you or score exams. Don’t submit unlawful, infringing or confidential third-party content, and don’t use automated scripts to call the service or bypass usage limits.'}</p>
 
   <h2 id="tidesnip">{zh ? '使用 Tidesnip' : 'Using Tidesnip'}</h2>
   {zh ? (
@@ -60,7 +60,7 @@ const seller = merchant || (zh ? '第三方销售商（merchant of record）' : 
   {zh ? (
     <>
       <p>Swash Pro（按月订阅）和批改包（一次性购买）都是可选的。价格、次数和字数以付款时<a href={href('pricing', lang)}>价格页</a>显示的为准。只有价格页开放购买后，你才能下单。</p>
-      <p>付款由{seller}处理。它是你的交易对方，会出现在收据上，并代收适用的销售税或增值税，付款同时适用它的买家条款。付款成功后，对应权益会立即开通，全部通过网络提供，不寄送实物。</p>
+      <p>付款由{seller}处理。它是这笔交易的卖方，名称会显示在你的收据上，适用的销售税或增值税也由它代收。你的付款同时适用它的买家条款。付款成功后，对应权益会立即开通。所有内容都通过网络提供，不寄送实物。</p>
       <p>Swash Pro 每月自动续费，直到你取消。你可以随时取消，权益保留到当期结束，每月未用完的次数不累积。批改包在购买后 {pack.months} 个月内有效，不自动续费。付款或续费后 {refundDays} 天内可申请全额退款，详见<a href={href('refund', lang)}>退款政策</a>。</p>
       <p>如果价格或额度有变，我们会提前通知订阅者，变动从下一个计费周期开始生效。在本机运行开源版时，你选择的模型服务商可能向你收费。</p>
     </>
@@ -109,7 +109,7 @@ const seller = merchant || (zh ? '第三方销售商（merchant of record）' : 
 
   <h2>{zh ? '服务提供、责任限制与适用法律' : 'Service availability, liability and governing law'}</h2>
   <p>{zh
-    ? '本网站、Swash 和 Tidesnip 均按「现状」和「现有可用状态」提供，不对持续可用性、无故障或特定用途适用性作额外承诺。我们可以根据运营情况修改、暂停或停止免费功能，并随时更新本条款（更新后会在页首标明新的生效日期）。'
+    ? '本网站、Swash 和 Tidesnip 均按「现状」和「现有可用状态」提供，不对持续可用性、无故障或特定用途适用性作额外承诺。我们可以视维护和成本情况修改、暂停或停止免费功能，也可以随时更新本条款。更新后，页首会标明新的生效日期。'
     : 'We provide this website, Swash and Tidesnip “as is” and “as available”, without warranties of uninterrupted availability or fitness for a particular purpose. We may modify, pause or discontinue free features, and we may update these terms by posting a new effective date at the top of this page.'}</p>
   <p>{zh
     ? `在适用法律允许的最大范围内，对于因使用或无法使用本网站、Swash 或 Tidesnip（包括 AI 修改建议、浏览器本地数据丢失或服务中断）而引起的任何间接、附带、特殊或后果性损失，${legalName} 不承担赔偿责任。我们对与本服务相关的任何索赔承担的累计责任，以你在索赔发生前 12 个月内为该服务支付的金额为上限；仅使用免费服务的，上限为 0 美元。适用法律不允许上述上限的，以法律允许的最低额度为准。本条不排除或限制依法不能免除的责任，也不影响你依法享有的强制性消费者权益。`

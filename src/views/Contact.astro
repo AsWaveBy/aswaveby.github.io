@@ -5,22 +5,22 @@ const zh = lang === 'zh';
 const mail = subject => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 const topics = zh
   ? [
-      ['Swash 反馈', '哪条讲解没看懂，在哪一步卡住了。不用附上作文。', 'Swash 反馈'],
-      ['Tidesnip 反馈', '写明浏览器版本和操作步骤。请别附上 PDF 或摘录。', 'Tidesnip 反馈'],
-      ['订单与退款', '附上收据里的订单号。', 'Swash 订单'],
-      ['商务与其他', `这也是 ${legalName} 的官方联系邮箱。`, '商务咨询'],
+      ['Swash 反馈', '告诉我哪条讲解没看懂，或者卡在了哪一步。不用附上作文。', 'Swash 反馈'],
+      ['Tidesnip 反馈', '写一下浏览器版本和操作步骤。请不要附上 PDF 或摘录。', 'Tidesnip 反馈'],
+      ['订单与退款', '请附上收据里的订单号，我会在 2 个工作日内回复。', 'Swash 订单'],
+      ['商务与其他', `公司事务、合作或隐私相关问题（同时为 ${legalName} 官方联系邮箱）。`, '商务咨询'],
     ]
   : [
-      ['Swash feedback', 'Which explanation was unclear, or where you got stuck. No need to attach your essay.', 'Swash feedback'],
-      ['Tidesnip feedback', 'Your browser version and the steps you took. Please don’t attach PDFs or snips.', 'Tidesnip feedback'],
-      ['Orders and refunds', 'Include the order number on your receipt.', 'Swash order'],
-      ['Business and other', `This is also the official address of ${legalName}.`, 'Business inquiry'],
+      ['Swash feedback', 'Tell me which explanation was unclear or where you got stuck. No need to attach your essay.', 'Swash feedback'],
+      ['Tidesnip feedback', 'Include your browser version and the steps you took. Please don’t attach PDFs or snips.', 'Tidesnip feedback'],
+      ['Orders and refunds', 'Include the order number on your receipt. I’ll reply within 2 business days.', 'Swash order'],
+      ['Business and other', `Company matters, partnerships or privacy questions. This is also the official contact address of ${legalName}.`, 'Business inquiry'],
     ];
 ---
 <article class="reading">
   <h1>{zh ? '联系我' : 'Get in touch'}</h1>
   <p class="lede"><a href={`mailto:${email}`}>{email}</a></p>
-  <p>{zh ? '我通常会在 24 小时内回复。选一个主题，邮件标题会自动填好。' : 'I usually reply within 24 hours. Pick a topic and the subject line is filled in for you.'}</p>
+  <p>{zh ? '一般问题我通常 24 小时内回复，订单和退款申请 2 个工作日内回复。点一个主题，邮件标题会自动填好。' : 'I usually reply to general questions within 24 hours, and to orders and refund requests within 2 business days. Pick a topic and the subject line is filled in for you.'}</p>
   <ul class="topics">
     {topics.map(([title, text, subject]) => <li><a href={mail(subject)}><strong>{title}</strong><span>{text}</span></a></li>)}
   </ul>

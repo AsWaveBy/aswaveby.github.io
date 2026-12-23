@@ -2,8 +2,8 @@
 import Annotate from '../components/Annotate.astro';
 import Clip from '../components/Clip.astro';
 import Fold from '../components/Fold.astro';
-import { email, founderName, handle, href, swash, tidesnip } from '../site.mjs';
-import { free, onSale, pack, pro } from '../pricing.mjs';
+import { email, founderName, handle, href, projects, swash, tidesnip } from '../site.mjs';
+import { free, onSale, pack, pro, reviewModel } from '../pricing.mjs';
 
 const { lang } = Astro.props;
 const zh = lang === 'zh';
@@ -12,17 +12,29 @@ const snip = tidesnip[lang];
 const prices = zh
   ? [['免费', free.price, `每天 ${free.reviewsPerDay} 篇`], ['Pro', pro.price, `每月 ${pro.reviews} 次`], ['批改包', pack.price, `一次付清，${pack.reviews} 次`]]
   : [['Free', free.price, 'one review a day'], ['Pro', pro.price, `a month, ${pro.reviews} reviews`], ['Review Pack', pack.price, `once, ${pack.reviews} reviews`]];
+const swashPoints = zh ? [reviewModel, '语法纠错 + 地道润色', '错题间隔重练'] : [reviewModel, 'Grammar fixes + natural phrasing', 'Spaced practice'];
+const snipPoints = zh ? ['跨 PDF 拼长图', '点卡片跳回原页', snip.status] : ['One image from several PDFs', 'Click a card, back to the page', snip.status];
+
+// The studio's map: one crest for each project, then a dashed one for whatever comes next.
+const swell = 120;
+const crest = index => (index + 0.5) * swell;
+const rise = index => {
+  const x = index * swell;
+  return `C${x + 24} 92 ${x + 34} 54 ${x + 60} 54S${x + 96} 92 ${x + swell} 92`;
+};
+const sailed = projects.map((_, index) => rise(index)).join('');
+const width = (projects.length + 1) * swell;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-grid">
     <div class="hero-copy">
       <h1 id="hero-title">{zh
-        ? <>Swash 帮你写英文，<span>Tidesnip 帮你读教材</span></>
-        : <>Swash helps you write. <span>Tidesnip helps you read.</span></>}</h1>
+        ? <><span>Swash 专注于<wbr />英文写作的提升</span> <span>Tidesnip 专注于 PDF <wbr />的摘录与处理</span></>
+        : <><span>Swash focuses on improving your English writing.</span> <span>Tidesnip focuses on snipping and organizing PDFs.</span></>}</h1>
       <p class="hero-lede">{zh
-        ? '英文哪里要改、为什么改，用中文讲给你听。'
-        : 'See what to change in your English, and why, in Chinese or English.'}</p>
+        ? <>Swash 用 <span class="model">{reviewModel}</span> 逐句批注，错句还能反复练。Tidesnip 跨几份 PDF 框选拼图，点一下卡片就跳回原页。现在打开就能用。</>
+        : <>Swash marks up your draft with <span class="model">{reviewModel}</span> and lets you practice what you got wrong. Tidesnip joins snips from several PDFs and takes you back to the page. Both are ready to try now.</>}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href={project.beta}>
           {project.try}
@@ -30,7 +42,9 @@ const prices = zh
         </a>
         <a class="btn btn-secondary" href={snip.beta}>{snip.try}</a>
       </div>
-      <p class="hero-note">{zh ? 'Swash 免费版和 Tidesnip 都不用注册，打开就能用。' : 'No sign-up for Tidesnip or the free version of Swash.'}</p>
+      <p class="hero-note">{zh
+        ? `不用注册。Swash 每天免费批改 ${free.reviewsPerDay} 篇（${free.words} 词以内）。Tidesnip 免费，PDF 只在你的电脑上处理。`
+        : `No sign-up needed. Swash gives you one free review a day, up to ${free.words} words. Tidesnip is free and works on your own computer.`}</p>
     </div>
 
     <div class="strata" aria-hidden="true">
@@ -56,10 +70,11 @@ const prices = zh
 <div class="projects" id="projects">
   <section class="wrap show reveal" aria-labelledby="swash-title">
     <div class="show-copy">
-      <h2 id="swash-title">{zh ? '改完，换一句再考考你' : 'Then try the rule on a new sentence'}</h2>
+      <h2 id="swash-title">{zh ? '帮你找出易错的语法，随时可以练习与回顾' : 'Catch tricky grammar mistakes, practice and review anytime'}</h2>
+      <ul class="tags" aria-label={zh ? 'Swash 的重点' : 'Swash highlights'}>{swashPoints.map(point => <li class="tag">{point}</li>)}</ul>
       <p>{zh
-        ? 'Swash 会让你自己动手改。收进错题本的句子，隔几天再拿出来练。'
-        : 'Swash has you do the rewriting yourself, and brings saved sentences back a few days later.'}</p>
+        ? <>Swash 接入了 <span class="model">{reviewModel}</span>，能找出容易错的语法，讲清规则，也会说明中文和英文的习惯差在哪。想记住的句子可以收进错题本，隔 10 分钟、1 天、3 天、7 天再拿出来重写。</>
+        : <>Swash runs on <span class="model">{reviewModel}</span>. It finds the grammar that trips you up, explains the rule and points out where Chinese and English differ. Save a sentence to your practice list and rewrite it after 10 minutes, then 1, 3 and 7 days.</>}</p>
       <p class="show-links">
         <a class="text-link" href={href(swash.page, lang)}>{zh ? '了解 Swash' : 'More about Swash'}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a href={project.example}>{project.sample}</a>
@@ -72,13 +87,13 @@ const prices = zh
 
   <section class="wrap show show-flip reveal" aria-labelledby="tidesnip-title">
     <div class="show-copy">
-      <h2 id="tidesnip-title">{zh ? '公式和数据不在同一份 PDF 里？' : 'Formula in one PDF, data in another?'}</h2>
+      <h2 id="tidesnip-title">{zh ? <>公式和数据<wbr />不在同一份 PDF{'\u00a0'}里？<wbr />用{'\u00a0'}Tidesnip 拼装与定位！</> : 'Formula in one PDF, data in another? Stitch and locate with Tidesnip!'}</h2>
+      <ul class="tags" aria-label={zh ? 'Tidesnip 的重点' : 'Tidesnip highlights'}>{snipPoints.map(point => <li class="tag">{point}</li>)}</ul>
       <p>{zh
-        ? '用 Tidesnip 框一下，换一份接着框，最后一次贴进笔记。出处和页码自动带上。'
-        : 'Box one, switch PDFs, box the next. Tidesnip pastes them as one image, with sources and page numbers.'}</p>
+        ? '打开几份课件和教材，按 S 框出要用的地方，一键拼成一张长图，文件名和页码都标好了。之后点一下卡片，还能直接跳回原 PDF 的那一页，框过的位置会高亮。'
+        : 'Press S and box what you need across slides and textbooks, then copy it all as one long image with file names and page numbers. Click a card later and the original PDF opens at that page, with your box highlighted.'}</p>
       <p class="show-links">
         <a class="text-link" href={href(tidesnip.page, lang)}>{zh ? '了解 Tidesnip' : 'More about Tidesnip'}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <span class="tag">{snip.status}</span>
       </p>
     </div>
     <Clip clip={snip.clip} lang={lang} alt={zh
@@ -89,7 +104,7 @@ const prices = zh
   <section class="wrap price-strip reveal" aria-labelledby="price-title">
     <div>
       <h2 id="price-title">{zh ? 'Swash 价格' : 'Swash pricing'}</h2>
-      {!onSale && <p>{zh ? '付费版还没开售' : 'Paid plans aren’t on sale yet'}</p>}
+      {!onSale && <p>{zh ? 'Pro 和批改包还没开售' : 'Paid plans aren’t on sale yet'}</p>}
     </div>
     <dl>
       {prices.map(([name, price, detail]) => <div><dt>{name}</dt><dd><strong>{price}</strong> {detail}</dd></div>)}
@@ -107,18 +122,38 @@ const prices = zh
 <section class="deep about" id="about" aria-labelledby="about-title">
   <div class="wrap deep-columns">
     <div class="about-head reveal">
-      <svg class="wave-mark" width="124" height="28" viewBox="0 0 124 28" aria-hidden="true">
-        <path d="M2 14a12 12 0 0 1 24 0a12 12 0 0 0 24 0a12 12 0 0 1 24 0a12 12 0 0 0 24 0a12 12 0 0 1 24 0" pathLength="1" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <svg class="wave-map" viewBox={`0 0 ${width} 116`} role="group" aria-label={zh ? '项目海浪图，每道浪是一个项目' : 'Project map: each wave is a project'}>
+        <defs>
+          <linearGradient id="wave-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop class="wave-surface" />
+            <stop class="wave-floor" offset="1" />
+          </linearGradient>
+        </defs>
+        <path class="wave-water" d={`M0 92${sailed}${rise(projects.length)}V116H0Z`} />
+        <path class="wave-line" d={`M0 92${sailed}`} pathLength="1" />
+        <path class="wave-next" d={`M${projects.length * swell} 92${rise(projects.length)}`} />
+        {projects.map((item, index) => (
+          <a href={href(item.page, lang)}>
+            <rect x={crest(index) - 54} y="4" width="108" height="66" rx="12" />
+            <circle cx={crest(index)} cy="54" r="7" />
+            <text x={crest(index)} y="32" text-anchor="middle">{item.name}</text>
+          </a>
+        ))}
+        <g class="wave-soon">
+          <circle cx={crest(projects.length)} cy="54" r="7" />
+          <text x={crest(projects.length)} y="32" text-anchor="middle" lang="en">Next...</text>
+        </g>
       </svg>
       <h2 id="about-title">{zh ? '每个项目，都是一道浪' : 'Every project is a wave'}</h2>
       <p class="about-name" lang="en">as <span class="dot">·</span> wave <span class="dot">·</span> by</p>
     </div>
     <div class="about-text reveal" style="--d:1">
       <p>{zh
-        ? `我是 ${founderName}（${handle}），学化学，也写代码。写英语作文时，我总想问「AI 为什么要改我这句话？」，于是做了 Swash。`
-        : `I’m ${founderName} (${handle}), a chemistry student who codes. I kept wondering, “Why did AI change my sentence?” So I built Swash.`}</p>
-      <p>
-        <a class="text-link" href={href('about', lang)}>{zh ? '读读我的故事' : 'Read my story'}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        ? <>我是 {founderName}（{handle}），目前是一名化学专业的学生，也在学习写代码。Aswaveby 这个名字的灵感来源于 Soulostar 的纯音乐《<cite lang="en">As The Waves Wash Over Me</cite>》。这里记录了我自己搓出来的一些工具，希望能够帮到你。</>
+        : <>I’m {founderName} ({handle}), a chemistry student currently learning and writing code. The name Aswaveby was inspired by Soulostar’s instrumental track “<cite>As The Waves Wash Over Me</cite>”. This is where I keep the tools I build from scratch, and I hope they help you too.</>}</p>
+      <p class="show-links">
+        <a class="text-link" href={href('about', lang)}>{zh ? '关于我与公司信息' : 'About me and the company'}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href={href('contact', lang)}>{zh ? '有需要？联系我！' : 'Need something? Contact me!'}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </p>
     </div>
   </div>
@@ -129,23 +164,23 @@ const prices = zh
     <h2 id="faq-title">{zh ? '常见问题' : 'Common questions'}</h2>
     <div class="folds">
       <Fold title={zh ? 'Swash 会替我写作文吗？' : 'Will Swash write my essay for me?'}>
-        <p>{zh ? '不会。它只看你写好的稿子，指出问题、讲清原因，改不改由你决定。' : 'No. It reads a draft you’ve already written, points out problems and explains them. You decide what to change.'}</p>
+        <p>{zh ? '不会。它只看你自己写好的稿子，标出问题、讲清原因。每条建议都可以采纳、跳过或自己改。' : 'No. It reads a draft you’ve already written, marks the problems and explains them. You can accept, skip or rewrite each suggestion.'}</p>
       </Fold>
       <Fold title={zh ? '我的作文会发到哪里？' : 'Where does my writing go?'}>
         {zh
-          ? <p>草稿存在你的浏览器里。只有点「批改这篇」时，当前这篇才会发给 OpenAI 处理。<a href={href('privacy', lang) + '#swash'}>查看隐私政策</a>。</p>
-          : <p>Drafts stay in your browser. Only when you select “Review this essay” is that essay sent to OpenAI for processing. <a href={href('privacy', lang) + '#swash'}>Read the privacy policy</a>.</p>}
+          ? <p>用免费版时，草稿和错题都存在你的浏览器里。只有点「批改这篇」，当前这篇的全文和写作场景、英语水平、讲解语言，才会经 Aswaveby 的后端服务交给 OpenAI 处理。其他作文不会一起发出去。<a href={href('privacy', lang) + '#swash'}>查看隐私政策</a>。</p>
+          : <p>On the free plan, drafts and saved mistakes stay in your browser. Only when you select “Review this essay” does the full text of that essay go to OpenAI for processing, through Aswaveby’s backend service, along with your writing setting, English level and explanation language. Your other essays aren’t sent. <a href={href('privacy', lang) + '#swash'}>Read the privacy policy</a>.</p>}
       </Fold>
       <Fold title={zh ? 'Tidesnip 会上传我的 PDF 吗？' : 'Does Tidesnip upload my PDFs?'}>
-        <p>{zh ? '不会。PDF 和摘录都留在你的电脑上。' : 'No. Your PDFs and snips stay on your computer.'}</p>
+        <p>{zh ? '不会，也不用 AI。PDF 和摘录都留在你的电脑上。' : 'No, and it doesn’t use AI. Your PDFs and snips stay on your computer.'}</p>
       </Fold>
       <Fold title={zh ? '源码公开吗？' : 'Is the source code public?'}>
         {zh
-          ? <p>公开。<a href={swash.source}>Swash</a> 和 <a href={tidesnip.source}>Tidesnip</a> 都采用 MIT 许可。Swash 源自 ETOLucy 的<a href={swash.upstream}>早期 MIT 版本</a>。</p>
+          ? <p>公开，<a href={swash.source}>Swash</a> 和 <a href={tidesnip.source}>Tidesnip</a> 都用 MIT 许可。Swash 是在 ETOLucy 项目的<a href={swash.upstream}>早期 MIT 版本</a>上改出来的。</p>
           : <p>Yes. <a href={swash.source}>Swash</a> and <a href={tidesnip.source}>Tidesnip</a> are both MIT-licensed. Swash started from an <a href={swash.upstream}>early MIT version</a> of ETOLucy’s project.</p>}
       </Fold>
       <Fold title={zh ? '怎么联系我？' : 'How can I reach you?'}>
-        <p>{zh ? '发邮件到 ' : 'Email '}<a href={`mailto:${email}`}>{email}</a>{zh ? '，我一般 24 小时内回复。' : '. I usually reply within 24 hours.'}</p>
+        <p>{zh ? '发邮件到 ' : 'Email '}<a href={`mailto:${email}`}>{email}</a>{zh ? '。一般问题我通常 24 小时内回复，订单和退款申请 2 个工作日内回复。' : '. I usually reply to general questions within 24 hours, and to orders and refund requests within 2 business days.'}</p>
       </Fold>
     </div>
   </div>

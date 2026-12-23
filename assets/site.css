@@ -224,6 +224,7 @@ p { text-wrap: pretty; }
   letter-spacing: 0;
 }
 .tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
+.model { white-space: nowrap; } /* keeps “GPT-6.2-Sol” from breaking at a hyphen */
 
 /* CJK glyphs are already tightly set: no negative tracking, a little more leading. */
 html:lang(zh) body { line-height: 28px; }
@@ -337,8 +338,12 @@ html:lang(zh) body { line-height: 28px; }
   align-items: center;
 }
 .hero-copy { grid-column: content-start / content-end; }
-.hero h1 { font-size: clamp(1.875rem, 4.4vw, 2.75rem); }
+.hero h1 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
 .hero h1 span { display: block; }
+.hero h1 span + span { margin-top: 0.3em; }
+.hero h1:lang(zh) { font-size: clamp(1.625rem, 2.6vw, 2rem); }
+/* Large Chinese headings break only at punctuation or a <wbr>, so a word never splits across lines. */
+.hero h1:lang(zh), .show h2:lang(zh), .product-head h1:lang(zh), .tiers h2:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
 .hero-lede { margin-top: var(--sp-3); max-width: 24em; color: var(--ink-2); font-size: 20px; line-height: 1.5; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-4); }
 .hero-note { margin-top: var(--sp-3); color: var(--ink-2); font-size: 15px; }
@@ -368,7 +373,8 @@ html:lang(zh) body { line-height: 28px; }
 .margin-note { margin-top: var(--sp-3); padding: 12px var(--sp-3); border: 1px solid var(--note-line); border-radius: var(--r-control); background: var(--note); color: var(--note-ink); }
 .margin-note p { min-height: 28px; }
 .margin-note p[hidden] { display: none; }
-.margin-title { font-weight: 700; }
+.margin-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-1) var(--sp-2); font-weight: 700; }
+.margin-title .tag { min-height: 24px; padding: 0 10px; font-size: 13px; }
 .recall { margin-top: var(--sp-3); font-size: 14px; line-height: 20px; color: var(--ink-2); }
 .ladder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: var(--sp-2) 0 0; padding: 0; list-style: none; font-weight: 600; color: var(--ink); }
 .ladder li { position: relative; padding-top: 22px; }
@@ -524,14 +530,14 @@ html:lang(zh) body { line-height: 28px; }
 
   .observe .reveal:focus-within { translate: none; transition: none; }
 
-  /* Wave marks draw themselves in, left to right */
-  .observe .wave-mark path {
+  /* The project map draws its wave once, left to right, then holds still. Paused: it's simply there. */
+  .observe:not(.motion-paused) .wave-line {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     opacity: 0;
     transition: stroke-dashoffset 1400ms var(--ease-out) 200ms, opacity 200ms linear 200ms;
   }
-  .observe .is-in .wave-mark path { stroke-dashoffset: 0; opacity: 1; }
+  .observe:not(.motion-paused) .is-in .wave-line { stroke-dashoffset: 0; opacity: 1; }
 }
 
 /* ---------- Home: the two tools ---------- */
@@ -573,10 +579,26 @@ html:lang(zh) body { line-height: 28px; }
   .deep-columns, .details { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--sp-6); align-items: start; }
 }
 .about { padding-top: var(--sp-5); }
-.about-head .wave-mark { margin-bottom: var(--sp-4); color: var(--accent); }
+/* The project map: a crest for each project, then a dashed one for the next. */
+.wave-map { width: 100%; max-width: 440px; height: auto; margin-bottom: var(--sp-4); overflow: visible; }
+.wave-map path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.wave-map .wave-water { fill: url(#wave-fade); stroke: none; }
+.wave-surface { stop-color: var(--accent); stop-opacity: 0.32; }
+.wave-floor { stop-color: var(--accent); stop-opacity: 0; }
+.wave-map .wave-next { stroke-dasharray: 1 9; opacity: 0.6; }
+.wave-map text { fill: var(--on-deep); font-size: 17px; font-weight: 600; }
+.wave-map circle { fill: var(--on-deep); stroke: var(--accent); stroke-width: 4; }
+.wave-map a text { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.wave-map rect { fill: transparent; stroke: transparent; stroke-width: 2; }
+.wave-map a:hover text { fill: var(--accent); }
+.wave-map a:focus-visible { outline: none; }
+.wave-map a:focus-visible rect { stroke: var(--accent); }
+.wave-soon text { fill: var(--on-deep-2); font-weight: 500; }
+.wave-soon circle { fill: var(--deep); stroke: var(--on-deep-2); stroke-width: 2; stroke-dasharray: 3 3; }
 .about-name { margin-top: var(--sp-2); color: var(--on-deep-2); font-weight: 500; }
 .about-name .dot { color: var(--accent); }
 .about-text { max-width: 34em; font-size: 20px; line-height: 1.6; }
+.about-text cite { font-style: normal; }
 .about-text p + p { margin-top: var(--sp-3); font-size: 16px; }
 .faq { padding-top: var(--section); }
 
@@ -606,6 +628,7 @@ html:lang(zh) body { line-height: 28px; }
 .product { padding-block: var(--sp-4) clamp(64px, 8vw, 112px); }
 .product > * + * { margin-top: clamp(48px, 7vw, 88px); }
 .product-head { display: grid; gap: var(--sp-5); align-items: center; }
+.product-head .lede { margin-top: var(--sp-3); }
 .product-name { margin-bottom: var(--sp-2); color: var(--link); font-size: 20px; font-weight: 700; }
 @media (min-width: 960px) { .product-head { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-6); } }
 @media (max-width: 540px) { .product-head .clip { width: min(100%, 340px); justify-self: center; } }
@@ -625,6 +648,16 @@ html:lang(zh) body { line-height: 28px; }
 
 .callout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4); border-radius: var(--r-block); background: var(--alt); }
 .callout p { flex: 1 1 20em; font-size: 18px; line-height: 1.6; }
+h3 { font-size: 18px; line-height: 1.4; font-weight: 600; }
+
+/* What the free plan covers, beside what the paid ones add. */
+.tiers { display: grid; justify-items: start; align-items: start; gap: var(--sp-4) var(--sp-5); }
+.tiers h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); min-height: 28px; }
+.tiers p { margin-top: var(--sp-2); font-size: 16px; line-height: 1.65; color: var(--ink-2); }
+@media (min-width: 800px) {
+  .tiers { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); padding: var(--sp-5); }
+  .tiers h2, .tiers .btn { grid-column: 1 / -1; }
+}
 
 /* Two pages in, one labelled image out. */
 .stitch { display: grid; justify-items: center; align-items: center; gap: var(--sp-4); padding: var(--sp-4); border-radius: var(--r-block); background: linear-gradient(to bottom left, var(--s-azure), var(--s-royal)); color: #05206C; }
@@ -644,6 +677,7 @@ html:lang(zh) body { line-height: 28px; }
 /* ---------- Projects ---------- */
 
 .shelf { padding-block: var(--sp-5) clamp(64px, 8vw, 112px); }
+.shelf .lede { margin-top: var(--sp-2); }
 .shelf-grid { display: grid; gap: var(--sp-5); margin-top: var(--sp-5); }
 .shelf-shot { display: grid; grid-template-rows: minmax(0, 1fr); aspect-ratio: 16 / 10; padding: var(--sp-4) var(--sp-4) 0; overflow: hidden; border-radius: var(--r-block); background: linear-gradient(to bottom left, var(--s-cyan), var(--s-azure)); }
 .shelf-card + .shelf-card .shelf-shot { background: linear-gradient(to bottom left, var(--s-azure), var(--s-deep)); }
@@ -659,13 +693,15 @@ html:lang(zh) body { line-height: 28px; }
 /* ---------- Pricing ---------- */
 
 .pricing { padding-block: var(--sp-5) clamp(64px, 8vw, 112px); }
-.pricing-intro .lede { margin-top: var(--sp-2); }
+.pricing-intro .lede { margin-top: var(--sp-2); max-width: 46em; }
 .plan-grid { display: grid; gap: var(--sp-4); margin-top: var(--sp-5); }
 .plan-card { display: flex; flex-direction: column; padding: var(--sp-4); border: 1px solid var(--line-strong); border-radius: var(--r-block); background: var(--card); }
-.plan-card.featured { border: 2px solid var(--brand); box-shadow: var(--lift); }
+.plan-card.featured { padding: calc(var(--sp-4) - 1px); border: 2px solid var(--brand); box-shadow: var(--lift); }
 .plan-card h2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 28px; font-size: 20px; }
 .plan-price { margin-top: var(--sp-3); color: var(--ink-2); }
 .plan-price strong { color: var(--ink); font-size: 44px; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.plan-model { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--sp-2); margin-top: var(--sp-3); padding: 6px 12px; border-radius: var(--r-control); background: var(--tint); color: var(--ink); font-size: 14px; }
+.plan-model strong { font-size: 17px; white-space: nowrap; }
 .plan-for { margin-top: var(--sp-3); font-weight: 500; }
 .plan-list { display: grid; gap: var(--sp-2); margin-block: var(--sp-4); }
 .plan-list li { display: flex; gap: var(--sp-2); }

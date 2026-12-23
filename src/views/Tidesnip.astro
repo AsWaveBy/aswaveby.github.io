@@ -8,8 +8,8 @@ const { lang } = Astro.props;
 const zh = lang === 'zh';
 const copy = tidesnip[lang];
 const steps = zh
-  ? [['拖入 PDF，按 S 框选', '换一份接着框，前面的都还在。'], ['出处和页码自动标好', '每张摘录都记得自己来自哪一页。'], ['一次贴进笔记', '点一下卡片，还能跳回原页。']]
-  : [['Drop a PDF and press S', 'Switch to another and keep going. Your snips stay.'], ['Sources label themselves', 'Every snip remembers its PDF and page.'], ['Paste it all at once', 'Select a snip later to jump back to its page.']];
+  ? [['拖入 PDF，按 S 框选', '换一份接着框，前面框好的都还在。'], ['自动标上文件名和页码', '每张摘录都带着文件名和 PDF 页码，不用自己记。'], ['拼成长图，贴进笔记', '以后点一下卡片，就能跳回原页，框过的位置会高亮。']]
+  : [['Drop in a PDF and press S', 'Switch to another and keep going. Your snips stay put.'], ['File names and pages added for you', 'Each snip carries its file name and PDF page number, so you don’t have to note them down.'], ['Copy one long image into your notes', 'Click a card later to jump back to its page, with your box highlighted.']];
 ---
 <article class="product">
   <header class="wrap product-head">
@@ -17,13 +17,13 @@ const steps = zh
       <p class="product-name">{tidesnip.name}</p>
       <h1>{zh ? '几份 PDF 里的内容，一次贴进笔记' : 'Snip from several PDFs, paste once'}</h1>
       <ul class="tags">
-        {(zh ? ['免费开源', '文件不离开电脑', '中英文界面'] : ['Free and open source', 'Files stay on your computer', 'English and Chinese']).map(item => <li class="tag">{item}</li>)}
+        {(zh ? ['跨 PDF 拼长图', '点卡片跳回原页', '文件不离开电脑', '免费开源'] : ['One image from several PDFs', 'Click a card, back to the page', 'Files stay on your computer', 'Free and open source']).map(item => <li class="tag">{item}</li>)}
       </ul>
       <div class="hero-actions">
         <a class="btn btn-primary" href={copy.beta}>{copy.try}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-secondary" href={tidesnip.source}>GitHub</a>
       </div>
-      <p class="hero-note">{zh ? '用电脑上的 Edge 或 Chrome 打开。' : 'Open it in Edge or Chrome on a computer.'}</p>
+      <p class="hero-note">{zh ? '请用电脑版 Edge 或 Chrome 打开（已在 Windows 测试，macOS 尚未测试）。' : 'Open it in desktop Edge or Chrome (tested on Windows; macOS not yet tested).'}</p>
     </div>
     <Clip clip={copy.clip} lang={lang} eager alt={zh
       ? 'Tidesnip 录屏：打开讲义 A 框出第 2 页的潮差公式，换到讲义 B 框出高低潮记录，勾选两张卡片后复制成一张长图。'
@@ -41,12 +41,12 @@ const steps = zh
     <div class="folds">
       <Fold title={zh ? '支持哪些设备和文件？' : 'Which devices and files work?'}>
         <p>{zh
-          ? '面向电脑版 Edge 和 Chrome，已在 Windows 上测试，macOS 尚未测试，也没有适配手机。只读 PDF，PPT 请先导出成 PDF。'
-          : 'It’s made for desktop Edge and Chrome. I’ve tested it on Windows, not yet on macOS, and it isn’t designed for phones. It opens PDFs only, so export slides to PDF first.'}</p>
+          ? '已在 Windows 电脑版 Edge / Chrome 测试，macOS 尚未测试，手机上没有适配。目前只能打开 PDF，PPT 请先导出成 PDF。界面有中文和英文。'
+          : 'It’s tested in desktop Edge and Chrome on Windows; macOS not yet tested. It isn’t designed for phones. It opens PDFs only, so export slides to PDF first. The interface comes in English and Chinese.'}</p>
       </Fold>
       <Fold title={zh ? '怎么回到原文？' : 'How do I get back to the original page?'}>
         <p>{zh
-          ? '点卡片的缩略图，允许浏览器读取文件，就会回到原页并高亮框过的地方。文件挪了位置，重新拖进来就行。页码从 PDF 第 1 页算起，可能和印刷页码不同。'
+          ? '点卡片的缩略图，允许浏览器读取文件，就会回到原页，框过的地方会高亮。文件要是挪了位置，重新拖进来就行。页码从 PDF 第 1 页算起，可能和书上印的页码不同。'
           : 'Select a snip’s thumbnail and let your browser read the file. The page opens with your box highlighted. If you moved the PDF, drag it in again. Pages count from the start of the file, so they may differ from printed numbers.'}</p>
       </Fold>
       <Fold id="saving" title={zh ? '摘录存在哪里？怎么备份？' : 'Where are my snips saved, and how do I back up?'}>
@@ -72,8 +72,8 @@ const steps = zh
 
   <aside class="wrap callout">
     <p>{zh
-      ? <><strong>也要写英文论文或实验报告？</strong>试试 Swash，它会用中文告诉你每处为什么要改。</>
-      : <><strong>Writing English essays or lab reports too?</strong> Swash explains every edit in Chinese or English.</>}</p>
-    <a class="btn btn-secondary" href={href(swash.page, lang)}>{zh ? '看看 Swash' : 'Meet Swash'}</a>
+      ? <><strong>也要写英文论文或实验报告？</strong>可以试试 Swash，它会用中文或英文讲清每处为什么要改。</>
+      : <><strong>Writing English essays or lab reports too?</strong> Swash marks up your draft and explains each edit in Chinese or English.</>}</p>
+    <a class="btn btn-secondary" href={href(swash.page, lang)}>{zh ? '看看 Swash' : 'See Swash'}</a>
   </aside>
 </article>
