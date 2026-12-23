@@ -1,0 +1,28 @@
+---
+// The built-in Swash sample, marked up on paper. At rest it shows the finished correction,
+// so it reads the same with scripts off, motion reduced or the animation paused.
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const ladder = zh ? ['10 分钟', '1 天', '3 天', '7 天'] : ['10 min', '1 day', '3 days', '7 days'];
+---
+<div class="sheet" data-sheet>
+  <div class="sheet-bar">
+    <span lang="en">My first chemistry experiment</span>
+    <div class="seg" role="group" aria-label={zh ? '讲解语言' : 'Explanation language'} data-explain hidden>
+      <button type="button" value="zh" aria-pressed={String(zh)} lang="zh-Hans">中文</button>
+      <button type="button" value="en" aria-pressed={String(!zh)} lang="en">English</button>
+    </div>
+  </div>
+  <p class="draft" lang="en">Later, our teacher asked how long the color change had taken. I <span class="fix"><del>didn't wrote</del><ins>didn't write</ins></span> down the time.</p>
+  <div class="margin-note">
+    <p class="margin-title">{zh ? '为什么改？' : 'Why?'}</p>
+    <p data-lang="zh" lang="zh-Hans" hidden={!zh}>助动词“didn't”后应使用动词原形“write”。</p>
+    <p data-lang="en" lang="en" hidden={zh}>After “didn’t”, use the base form “write”.</p>
+  </div>
+  <div class="recall">
+    <p>{zh ? '过几天，再自己改一遍' : 'Then rewrite it from memory'}</p>
+    <ol class="ladder">
+      {ladder.map((step, index) => <li style={`--i:${index}`}><span>{step}</span></li>)}
+    </ol>
+  </div>
+</div>

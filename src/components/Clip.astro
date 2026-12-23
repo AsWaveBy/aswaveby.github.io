@@ -1,0 +1,19 @@
+---
+// A looping screen recording. Reduced motion and the pause button both show the still image instead.
+const { clip, alt, lang, eager = false, class: name } = Astro.props;
+const zh = lang === 'zh';
+const { src, still, width, height, phone } = clip;
+---
+<figure class:list={['clip', name]} data-clip>
+  <picture>
+    {phone && <source media="(max-width: 540px) and (prefers-reduced-motion: reduce)" srcset={phone.still} width={phone.width} height={phone.height} />}
+    <source media="(prefers-reduced-motion: reduce)" srcset={still} />
+    {phone && <source media="(max-width: 540px)" srcset={phone.src} data-still={phone.still} width={phone.width} height={phone.height} />}
+    <img src={src} data-still={still} width={width} height={height} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </picture>
+  <button class="round-toggle clip-toggle" type="button" aria-pressed="false" data-clip-toggle hidden>
+    <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+    <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg>
+    <span class="sr-only">{zh ? '暂停录屏' : 'Pause recording'}</span>
+  </button>
+</figure>

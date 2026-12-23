@@ -1,16 +1,17 @@
 ---
-import Demo from '../components/Demo.astro';
-import TidesnipDemo from '../components/TidesnipDemo.astro';
-import { email, href, legalName, swash, tidesnip } from '../site.mjs';
+import Annotate from '../components/Annotate.astro';
+import Clip from '../components/Clip.astro';
+import Fold from '../components/Fold.astro';
+import { email, founderName, handle, href, swash, tidesnip } from '../site.mjs';
+import { free, onSale, pack, pro } from '../pricing.mjs';
 
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 const project = swash[lang];
 const snip = tidesnip[lang];
-// Hero-only copies of the real screenshots, exported at twice their largest display size.
-const shot = name => `/assets/home-hero-${name}-${lang}.webp?v=20261215`;
-// Phones hide the shots to keep the sea edge and Swash in the first screen; an empty image spares them the download.
-const blank = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const prices = zh
+  ? [['免费', free.price, `每天 ${free.reviewsPerDay} 篇`], ['Pro', pro.price, `每月 ${pro.reviews} 次`], ['批改包', pack.price, `一次付清，${pack.reviews} 次`]]
+  : [['Free', free.price, 'one review a day'], ['Pro', pro.price, `a month, ${pro.reviews} reviews`], ['Review Pack', pack.price, `once, ${pack.reviews} reviews`]];
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -20,58 +21,22 @@ const blank = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
         ? <>Swash 帮你写英文，<span>Tidesnip 帮你读教材</span></>
         : <>Swash helps you write. <span>Tidesnip helps you read.</span></>}</h1>
       <p class="hero-lede">{zh
-        ? <>Aswaveby 做小巧开源的学习工具。Swash 用中英文讲解批改<span class="nowrap">英文作文</span>；Tidesnip 在本地摘录教材 PDF，自动带<span class="nowrap">出处和页码</span>。</>
-        : 'Aswaveby builds small, open-source learning tools. Swash gives feedback on your English writing, with explanations in Chinese or English. Tidesnip snips textbook PDFs on your computer, with sources and page numbers.'}</p>
+        ? '英文哪里要改、为什么改，用中文讲给你听。'
+        : 'See what to change in your English, and why, in Chinese or English.'}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href={project.beta}>
           {project.try}
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
-        <a class="btn btn-primary" href={snip.beta}>
-          {zh ? '打开 Tidesnip' : 'Open Tidesnip'}
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
+        <a class="btn btn-secondary" href={snip.beta}>{snip.try}</a>
       </div>
-      <p class="hero-note">{zh
-        ? <>两款都免费，不用注册。Tidesnip 已在 <span class="nowrap">Windows 电脑版</span> <span class="nowrap">Edge / Chrome</span> 测试，macOS 尚未测试。</>
-        : <>Both are free, no sign-up needed. Tidesnip is tested in desktop <span class="nowrap">Edge and Chrome</span> on Windows; macOS isn’t tested yet.</>}</p>
-      <p class="hero-sample">{zh
-        ? <>先<a href={project.example}>试改 Swash 范文</a>，不占批改额度。</>
-        : <><a href={project.example}>Try the Swash sample</a> without using your daily review.</>}</p>
+      <p class="hero-note">{zh ? '不用注册，打开就能用。' : 'No sign-up. Just open and try.'}</p>
     </div>
 
     <div class="strata" aria-hidden="true">
-      <div class="band band-tint" style="--i:0"></div>
-      <div class="band band-cyan" style="--i:1"></div>
-      <div class="band band-sky" style="--i:2"></div>
-      <div class="band band-azure" style="--i:3"></div>
-      <div class="band band-royal" style="--i:4"></div>
-      <div class="band band-deep" style="--i:5"></div>
-      <div class="band band-navy" style="--i:6"></div>
+      {['tint', 'cyan', 'sky', 'azure', 'royal', 'deep', 'navy'].map((name, index) => <div class={`band band-${name}`} style={`--i:${index}`}></div>)}
     </div>
-
-    <div class="hero-shots">
-      <a class="hero-shot hero-shot-swash" href={href(swash.page, lang)}>
-        <span class="sr-only">{zh ? '了解 Swash：' : 'More about Swash: '}</span>
-        <picture>
-          <source media="(max-width: 639px)" srcset={blank} />
-          <img src={shot('swash')} width="980" height="653" fetchpriority="high"
-            alt={zh
-              ? 'Swash 在范文里标出两句，建议把 wrote 改成 write，并用中文讲原因。'
-              : 'Swash marking two sentences in the sample essay and suggesting “write” instead of “wrote”.'} />
-        </picture>
-      </a>
-      <a class="hero-shot hero-shot-tidesnip" href={href(tidesnip.page, lang)}>
-        <span class="sr-only">{zh ? '了解 Tidesnip：' : 'More about Tidesnip: '}</span>
-        <picture>
-          <source media="(max-width: 639px)" srcset={blank} />
-          <img src={shot('tidesnip')} width="860" height="516"
-            alt={zh
-              ? 'Tidesnip 左栏勾着来自两份 PDF 的两张摘录，右边打开着潮位讲义。'
-              : 'Tidesnip with two snips from two PDFs checked in the left column, next to an open tide handout.'} />
-        </picture>
-      </a>
-    </div>
+    <div class="hero-sheet"><Annotate lang={lang} /></div>
   </div>
 </section>
 
@@ -81,57 +46,57 @@ const blank = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
     <svg class="swell swell-mid"><use href="#swell-mid"/></svg>
     <svg class="swell swell-front"><use href="#swell-front"/></svg>
   </div>
-  <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle hidden>
+  <button class="round-toggle motion-toggle" type="button" aria-pressed="false" data-motion-toggle hidden>
     <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg>
     <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg>
     <span class="sr-only">{zh ? '暂停动画' : 'Pause animation'}</span>
   </button>
 </div>
 
-<section class="projects" id="projects" aria-label={zh ? '项目' : 'Projects'}>
-  <div class="wrap project reveal">
-    <div class="project-copy">
-      <div class="project-heading">
-        <h2>{swash.name}</h2>
-        <span class="status">{project.status}</span>
-      </div>
-      <p class="byline">{zh ? '为什么要把 wrote 改成 write？' : 'Why change “wrote” to “write”?'}</p>
-      {zh
-        ? <p>这是 Swash 在化学实验范文里标出的一处问题。你也可以<a href={project.beta}>试改自己的英文邮件或课程短文</a>，把容易写错的句子收进错题本。下次用同一个浏览器打开，试试不看答案，自己改一遍。</p>
-        : <p>That’s one edit Swash suggests in the sample essay. You can <a href={project.beta}>try it on an email or a short essay for class</a> and save a tricky sentence. Come back in the same browser and try correcting it from memory.</p>}
-      <p class="source-links">
-        <a class="text-link" href={href(swash.page, lang)}>
-          {zh ? '了解 Swash' : 'More about Swash'}
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
-        <a href={href(swash.page, lang) + '#updates'}>{zh ? '更新记录' : 'Web app updates'}</a>
-        <a href={swash.source}>{project.code}</a>
+<div class="projects" id="projects">
+  <section class="wrap show reveal" aria-labelledby="swash-title">
+    <div class="show-copy">
+      <h2 id="swash-title">{zh ? '改完，换一句再考考你' : 'Then try the rule on a new sentence'}</h2>
+      <p>{zh
+        ? 'Swash 会让你自己动手改。收进错题本的句子，隔几天再拿出来练。'
+        : 'Swash has you do the rewriting yourself, and brings saved sentences back a few days later.'}</p>
+      <p class="show-links">
+        <a class="text-link" href={href(swash.page, lang)}>{zh ? '了解 Swash' : 'More about Swash'}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href={project.example}>{project.sample}</a>
       </p>
     </div>
-    <Demo lang={lang} />
-  </div>
+    <Clip clip={project.practice} lang={lang} class="clip-narrow" alt={zh
+      ? 'Swash 练习录屏：学习者把 She didn’t went to school 改成 She didn’t go to school，再看讲解。'
+      : 'Recording of practice in Swash: the learner rewrites “She didn’t went to school” as “She didn’t go to school”, then reads why.'} />
+  </section>
 
-  <div class="wrap project reveal">
-    <div class="project-copy">
-      <div class="project-heading">
-        <h2>{tidesnip.name}</h2>
-        <span class="status">{snip.status}</span>
-      </div>
-      <p class="byline">{zh ? '公式和数据不在同一份 PDF 里？' : 'Formula in one PDF, data in another?'}</p>
-      {zh
-        ? <p>在 Tidesnip 里边读边框，换一份 PDF 接着截，最后把几段拼成一张长图，一次贴进笔记。<a href={snip.beta}>用电脑上的 Edge 或 Chrome 打开</a>就能试，不用注册。PDF 不会离开你的电脑，界面可在中英文之间切换。</p>
-        : <p>In Tidesnip, you snip as you read, switch to another PDF and keep going, then paste everything into your notes as one image. <a href={snip.beta}>Open it in desktop Edge or Chrome</a> to try it without signing up. Your PDFs never leave your computer, and you can switch the interface between English and Chinese.</p>}
-      <p class="source-links">
-        <a class="text-link" href={href(tidesnip.page, lang)}>
-          {zh ? '了解 Tidesnip' : 'More about Tidesnip'}
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
-        <a href={tidesnip.source}>{snip.code}</a>
+  <section class="wrap show show-flip reveal" aria-labelledby="tidesnip-title">
+    <div class="show-copy">
+      <h2 id="tidesnip-title">{zh ? '公式和数据不在同一份 PDF 里？' : 'Formula in one PDF, data in another?'}</h2>
+      <p>{zh
+        ? '用 Tidesnip 框一下，换一份接着框，最后一次贴进笔记。出处和页码自动带上。'
+        : 'Box one, switch PDFs, box the next. Tidesnip pastes them as one image, with sources and page numbers.'}</p>
+      <p class="show-links">
+        <a class="text-link" href={href(tidesnip.page, lang)}>{zh ? '了解 Tidesnip' : 'More about Tidesnip'}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <span class="tag">{snip.status}</span>
       </p>
     </div>
-    <TidesnipDemo lang={lang} />
-  </div>
-</section>
+    <Clip clip={snip.clip} lang={lang} alt={zh
+      ? 'Tidesnip 录屏：在两份 PDF 里分别框出公式和观测记录，再复制成一张带页码的长图。'
+      : 'Recording of Tidesnip: a formula and a set of readings are boxed in two PDFs, then copied as one image with page numbers.'} />
+  </section>
+
+  <section class="wrap price-strip reveal" aria-labelledby="price-title">
+    <div>
+      <h2 id="price-title">{zh ? 'Swash 价格' : 'Swash pricing'}</h2>
+      {!onSale && <p>{zh ? '付费版还没开售' : 'Paid plans aren’t on sale yet'}</p>}
+    </div>
+    <dl>
+      {prices.map(([name, price, detail]) => <div><dt>{name}</dt><dd><strong>{price}</strong> {detail}</dd></div>)}
+    </dl>
+    <a class="text-link" href={href('pricing', lang)}>{zh ? '看看区别' : 'Compare plans'}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </section>
+</div>
 
 <div class="sea-edge sea-edge-deep" aria-hidden="true">
   <svg class="swell swell-back"><use href="#swell-back"/></svg>
@@ -145,25 +110,16 @@ const blank = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
       <svg class="wave-mark" width="124" height="28" viewBox="0 0 124 28" aria-hidden="true">
         <path d="M2 14a12 12 0 0 1 24 0a12 12 0 0 0 24 0a12 12 0 0 1 24 0a12 12 0 0 0 24 0a12 12 0 0 1 24 0" pathLength="1" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
       </svg>
-      <h2 id="about-title">{zh ? '关于 Aswaveby' : 'About Aswaveby'}</h2>
+      <h2 id="about-title">{zh ? '每个项目，都是一道浪' : 'Every project is a wave'}</h2>
       <p class="about-name" lang="en">as <span class="dot">·</span> wave <span class="dot">·</span> by</p>
     </div>
     <div class="about-text reveal" style="--d:1">
       <p>{zh
-        ? '我是 Hixz12，Aswaveby 是我一个人的软件工作室。写英语作文时，我总想问「AI 为什么要改我这句话？」这就是我做 Swash 的起点。'
-        : 'I’m Hixz12. I run Aswaveby, a one-person software studio. Whenever I wrote in English, I kept wondering, “Why did AI change my sentence?” That’s how Swash began.'}</p>
-      {zh
-        ? <p>名字取自 Soulostar 的曲子《<cite lang="en">As The Waves Wash Over Me</cite>》，我把每个项目都看作一道浪。</p>
-        : <p>The name comes from Soulostar’s track <cite>As The Waves Wash Over Me</cite>. To me, every project is a wave.</p>}
+        ? `我是 ${founderName}（${handle}），学化学，也写代码。写英语作文时，我总想问「AI 为什么要改我这句话？」，于是做了 Swash。`
+        : `I’m ${founderName} (${handle}), a chemistry student who codes. I kept wondering, “Why did AI change my sentence?” So I built Swash.`}</p>
       <p>
-        <a class="text-link" href={href('about', lang)}>
-          {zh ? '读读我的故事' : 'Read my story'}
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
+        <a class="text-link" href={href('about', lang)}>{zh ? '读读我的故事' : 'Read my story'}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </p>
-      {zh
-        ? <p>用过 Swash 或 Tidesnip？欢迎<a href={href('contact', lang)}>告诉我</a>哪里好用，哪里还不顺手。</p>
-        : <p>Tried Swash or Tidesnip? <a href={href('contact', lang)}>Tell me</a> what worked and what got in your way.</p>}
     </div>
   </div>
 </section>
@@ -171,44 +127,26 @@ const blank = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAA
 <section class="deep faq" id="faq" aria-labelledby="faq-title">
   <div class="wrap deep-columns">
     <h2 id="faq-title">{zh ? '常见问题' : 'Common questions'}</h2>
-    <div class="questions">
-      <details>
-        <summary>{zh ? '怎么试用 Swash？' : 'How do I try Swash?'}</summary>
+    <div class="folds">
+      <Fold title={zh ? 'Swash 会替我写作文吗？' : 'Will Swash write my essay for me?'}>
+        <p>{zh ? '不会。它只看你写好的稿子，指出问题、讲清原因，改不改由你决定。' : 'No. It reads a draft you’ve already written, points out problems and explains them. You decide what to change.'}</p>
+      </Fold>
+      <Fold title={zh ? '我的作文会发到哪里？' : 'Where does my writing go?'}>
         {zh
-          ? <p>打开 <a href={project.beta}>Swash 公测版</a>，贴上不超过 500 词的英语作文，点「批改这篇」。不用注册、安装或填密钥。每个浏览器每天最多成功批改 1 篇，受<a href={href(swash.page, lang) + '#limits'}>全站额度</a>限制。也可以先试不占额度的范文。</p>
-          : <p>Open the <a href={project.beta}>Swash beta</a>, paste an English essay of up to 500 words and select “Review this essay”. No account, installation or API key needed. Each browser gets up to one successful review a day, subject to <a href={href(swash.page, lang) + '#limits'}>sitewide limits</a>. The sample doesn’t use your review.</p>}
-      </details>
-      <details>
-        <summary>{zh ? 'Swash 的源码公开了吗？' : 'Is the Swash source code public?'}</summary>
+          ? <p>草稿存在你的浏览器里。只有点「批改这篇」时，当前这篇才会发给 OpenAI 处理。<a href={href('privacy', lang) + '#swash'}>查看隐私政策</a>。</p>
+          : <p>Drafts stay in your browser. Only when you select “Review this essay” is that essay sent to OpenAI for processing. <a href={href('privacy', lang) + '#swash'}>Read the privacy policy</a>.</p>}
+      </Fold>
+      <Fold title={zh ? 'Tidesnip 会上传我的 PDF 吗？' : 'Does Tidesnip upload my PDFs?'}>
+        <p>{zh ? '不会。PDF 和摘录都留在你的电脑上。' : 'No. Your PDFs and snips stay on your computer.'}</p>
+      </Fold>
+      <Fold title={zh ? '源码公开吗？' : 'Is the source code public?'}>
         {zh
-          ? <p>公开了。我把 <a href={swash.source}>Swash 源码</a>放在 GitHub 上，采用 MIT 许可。</p>
-          : <p>Yes. I’ve published the <a href={swash.source}>Swash source code</a> on GitHub under the MIT License.</p>}
-        {zh
-          ? <p>Swash 是从 ETOLucy 开发的 <a href={swash.upstream}>En-IntelliSense（现名 WriteMelo）</a>早期 MIT 版本分出来的，所以<a href={swash.license}>许可文件</a>里同时保留了 {legalName} 和 ETOLucy 的版权声明。</p>
-          : <p>It started as a fork of an early MIT-licensed version of ETOLucy’s <a href={swash.upstream}>En-IntelliSense (now WriteMelo)</a>, so the <a href={swash.license}>license</a> lists copyright notices for both {legalName} and ETOLucy.</p>}
-      </details>
-      <details>
-        <summary>{project.costQuestion}</summary>
-        {zh
-          ? <p>在线公测和核心功能都免费。本地版可以自己选模型，服务商可能收费。<a href={href('pricing', lang)}>价格页</a>也写了我对未来订阅的打算。</p>
-          : <p>The online beta and core software are free. If you run Swash locally, your chosen model provider may charge you. I’ve outlined my plans for optional subscriptions on the <a href={href('pricing', lang)}>pricing page</a>.</p>}
-      </details>
-      <details>
-        <summary>{zh ? '用 Swash 批改作文时，谁会收到我的文字？' : 'Where does my writing go for AI feedback in Swash?'}</summary>
-        {zh
-          ? <p>草稿、反馈和错题本都存在本机浏览器里。只有你提交批改时，公测版才会把当前作文的全文、写作场景、英语水平和讲解语言，经 Aswaveby 运营的后端服务交给 OpenAI 处理。<a href={href('privacy', lang) + '#swash'}>查看数据处理和清除方法</a>。</p>
-          : <p>The beta keeps drafts, feedback and saved suggestions in this browser. When you request a review, the full essay, writing context, English level and your choice of language for explanations go to OpenAI for processing, through a backend service run by Aswaveby. <a href={href('privacy', lang) + '#swash'}>See how your data is handled and how to clear it</a>.</p>}
-      </details>
-      <details>
-        <summary>{zh ? 'Tidesnip 会上传我的 PDF 吗？' : 'Does Tidesnip upload my PDFs?'}</summary>
-        {zh
-          ? <p>不会。PDF、摘录和备份都留在你的电脑上，网页只从本站取打开页面、离线使用和检查更新要用的文件。<a href={href('privacy', lang) + '#tidesnip'}>看看 Tidesnip 怎么处理你的资料</a>。</p>
-          : <p>No. Your PDFs, snips and backups stay on your computer. The page only fetches its own files to load, work offline and check for updates. <a href={href('privacy', lang) + '#tidesnip'}>Read how Tidesnip handles your files</a>.</p>}
-      </details>
-      <details>
-        <summary>{zh ? '怎么联系我？' : 'How can I reach you?'}</summary>
-        <p>{zh ? '发邮件到 ' : 'Email me at '}<a href={`mailto:${email}`}>{email}</a>{zh ? ' 就行。' : '.'}</p>
-      </details>
+          ? <p>公开。<a href={swash.source}>Swash</a> 和 <a href={tidesnip.source}>Tidesnip</a> 都采用 MIT 许可。Swash 源自 ETOLucy 的<a href={swash.upstream}>早期 MIT 版本</a>。</p>
+          : <p>Yes. <a href={swash.source}>Swash</a> and <a href={tidesnip.source}>Tidesnip</a> are both MIT-licensed. Swash started from an <a href={swash.upstream}>early MIT version</a> of ETOLucy’s project.</p>}
+      </Fold>
+      <Fold title={zh ? '怎么联系我？' : 'How can I reach you?'}>
+        <p>{zh ? '发邮件到 ' : 'Email '}<a href={`mailto:${email}`}>{email}</a>{zh ? '，我一般 24 小时内回复。' : '. I usually reply within 24 hours.'}</p>
+      </Fold>
     </div>
   </div>
 </section>

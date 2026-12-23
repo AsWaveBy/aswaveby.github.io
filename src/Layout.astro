@@ -1,6 +1,6 @@
 ---
 import Icons from './components/Icons.astro';
-import { email, founder, href, languages, legalName, origin, pages, studio, swash, tidesnip } from './site.mjs';
+import { email, founder, founderName, handle, href, languages, legalName, origin, pages, studio, swash, tidesnip } from './site.mjs';
 
 const { id, lang, errorTitle } = Astro.props;
 const zh = lang === 'zh';
@@ -23,8 +23,14 @@ const imageAlt = id === 'swash'
       ? 'Aswaveby 标志和 Tidesnip 复制出的长图：上方是讲义 A 第 2 页的潮差公式，下方是讲义 B 第 1 页的高低潮记录。'
       : 'The Aswaveby logo and an image copied from Tidesnip: a tidal range formula from page 2 of one PDF above high and low tide readings from page 1 of another.')
     : (zh
-      ? 'Aswaveby 标志和两款免费工具：帮你写英文的 Swash，帮你摘录教材 PDF 的 Tidesnip。'
-      : 'The Aswaveby logo with its two free tools: Swash for English writing feedback and Tidesnip for snipping PDFs with page numbers.');
+      ? 'Aswaveby 标志和两款工具：帮你写英文的 Swash，帮你摘录教材 PDF 的 Tidesnip。'
+      : 'The Aswaveby logo with its two tools: Swash for English writing feedback and Tidesnip for snipping PDFs with page numbers.');
+const link = key => [pages[key][lang][0], href(key, lang)];
+const footer = [
+  [zh ? '产品' : 'Products', ['swash', 'tidesnip', 'pricing'].map(link)],
+  [zh ? '工作室' : 'Studio', [link('about'), link('contact'), ['GitHub', studio]]],
+  [zh ? '政策' : 'Policies', ['privacy', 'terms', 'refund'].map(link)],
+];
 const crumbs = !id || home ? [] : ['home', ...(product ? ['projects'] : []), id];
 const schema = id && {
   '@context': 'https://schema.org',
@@ -34,7 +40,7 @@ const schema = id && {
       name: 'Aswaveby', legalName, alternateName: 'AsWaveBy', foundingDate: '2026',
       foundingLocation: { '@type': 'AdministrativeArea', name: 'Missouri, USA' },
       url: origin + '/', logo: origin + '/assets/Aswaveby-icon-color-1024px.png', email, sameAs: [studio],
-      founder: { '@type': 'Person', name: 'Hixz12', url: founder },
+      founder: { '@type': 'Person', name: founderName, alternateName: handle, url: founder },
     },
     {
       '@type': 'WebSite', '@id': origin + '/#website', name: 'Aswaveby',
@@ -100,7 +106,7 @@ const schema = id && {
     <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
     <link rel="icon" href="/assets/Aswaveby-icon-color.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="stylesheet" href="/assets/site.css?v=20261217-anchors" />
+    <link rel="stylesheet" href="/assets/site.css?v=20261223-notes" />
     {home && <script is:inline>
       // Support old bookmarks on static hosts as well as the main site.
       if (location.pathname === '/') {
@@ -153,17 +159,22 @@ const schema = id && {
       <slot />
     </main>
     <footer class="deep site-footer" id="contact" tabindex="-1">
-      <div class="wrap footer-row">
-        <a class="footer-logo" href="#top" aria-label={zh ? 'Aswaveby，返回顶部' : 'Aswaveby, back to top'}>
-          <img src="/assets/Aswaveby-logo-white.svg" alt="Aswaveby" width="111" height="28" />
-        </a>
-        <nav class="footer-links" aria-label={zh ? '联系方式和网站说明' : 'Contact and policies'}>
-          <a href={'mailto:' + email}><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>{email}</a>
-          <a href={studio}><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>{zh ? '工作室 GitHub' : 'Studio GitHub'}</a>
-          <a href={founder}>{zh ? 'Hixz12 的 GitHub' : 'Hixz12 on GitHub'}</a>
-          {['privacy', 'terms', 'contact'].map(key => <a href={href(key, lang)}>{pages[key][lang][0]}</a>)}
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="footer-logo" href="#top" aria-label={zh ? 'Aswaveby，返回顶部' : 'Aswaveby, back to top'}>
+            <img src="/assets/Aswaveby-logo-white.svg" alt="Aswaveby" width="111" height="28" />
+          </a>
+          <p><a href={'mailto:' + email}>{email}</a></p>
+          <p>© 2026 {legalName}<br />{zh ? '美国密苏里州有限责任公司' : 'A Missouri, USA limited liability company'}</p>
+        </div>
+        <nav class="footer-links" aria-label={zh ? '网站导航' : 'Site'}>
+          {footer.map(([heading, links]) => (
+            <div>
+              <h2>{heading}</h2>
+              {links.map(([label, url]) => <a href={url}>{label}</a>)}
+            </div>
+          ))}
         </nav>
-        <p class="copyright">© 2026 {legalName}</p>
       </div>
     </footer>
     <script is:inline>
@@ -178,6 +189,32 @@ const schema = id && {
           menu.focus();
         }
       });
+
+      // Recordings: the button swaps every source for its still image and back.
+      for (const clip of document.querySelectorAll('[data-clip]')) {
+        const button = clip.querySelector('[data-clip-toggle]');
+        const media = [...clip.querySelectorAll('[data-still]')];
+        const moving = media.map(item => item.srcset || item.src);
+        button.hidden = false;
+        button.addEventListener('click', () => {
+          const paused = button.getAttribute('aria-pressed') !== 'true';
+          button.setAttribute('aria-pressed', String(paused));
+          media.forEach((item, index) => {
+            item[item.srcset ? 'srcset' : 'src'] = paused ? item.dataset.still : moving[index];
+          });
+        });
+      }
+
+      // A link to a collapsed question opens it.
+      function openTarget() {
+        const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target instanceof HTMLDetailsElement) {
+          target.open = true;
+          target.scrollIntoView();
+        }
+      }
+      openTarget();
+      window.addEventListener('hashchange', openTarget);
 
       const language = document.querySelector('[data-language]');
       function pairLink() {
@@ -207,6 +244,22 @@ const schema = id && {
         const paused = root.classList.toggle('motion-paused');
         motion.setAttribute('aria-pressed', String(paused));
         try { localStorage.setItem('aswaveby-motion', paused ? 'paused' : 'playing'); } catch {}
+      });
+      // The note alternates between the two explanation languages until the visitor picks one.
+      const sheet = document.querySelector('[data-sheet]');
+      const explain = sheet.querySelector('[data-explain]');
+      const choices = [...explain.querySelectorAll('button')];
+      function show(lang) {
+        for (const button of choices) button.setAttribute('aria-pressed', String(button.value === lang));
+        for (const text of sheet.querySelectorAll('[data-lang]')) text.hidden = text.dataset.lang !== lang;
+      }
+      explain.hidden = false;
+      for (const button of choices) button.addEventListener('click', () => {
+        sheet.classList.add('held');
+        show(button.value);
+      });
+      sheet.querySelector('.margin-note').addEventListener('animationiteration', () => {
+        show(choices.find(button => button.getAttribute('aria-pressed') === 'false').value);
       });
       root.classList.add('js');
       if ('IntersectionObserver' in window) {

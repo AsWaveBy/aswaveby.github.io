@@ -1,0 +1,8 @@
+---
+// One collapsed question. Links to its id open it (see the script in Layout).
+const { id, title } = Astro.props;
+---
+<details id={id}>
+  <summary>{title}</summary>
+  <div class="fold-body"><slot /></div>
+</details>

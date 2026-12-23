@@ -1,35 +1,27 @@
 ---
-import { href, projects, swash } from '../site.mjs';
+import { href, projects } from '../site.mjs';
 
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 ---
-<article class="reading">
-  <h1>{zh ? '项目一览' : 'Projects'}</h1>
-  {projects.map(project => (
-    <section>
-      <h2>{project.name} <span class="status">{project[lang].status}</span></h2>
-      <p class="lede">{project[lang].description}</p>
-      <p>{project[lang].note}</p>
-      {project === swash ? (
-        <p>{zh
-          ? '想先看看批改是什么样的？试改范文不用注册，也不会用掉你当天批改自己作文的机会。'
-          : 'Curious about the feedback? You can try the sample without signing up or using your daily review.'}</p>
-      ) : (
-        <p>{zh
-          ? '界面有中英文，资料都留在你自己的电脑上。公测版已在 Windows 电脑版 Edge / Chrome 测试，macOS 尚未测试。'
-          : 'The interface comes in English and Chinese, and your files stay on your own computer. I’ve tested it in desktop Edge and Chrome on Windows, but not yet on macOS.'}</p>
-      )}
-      <p class="source-links">
-        <a class="text-link" href={project[lang].beta}>{project[lang].try}</a>
-        {project[lang].example && <a class="text-link" href={project[lang].example}>{project[lang].sample}</a>}
-        <a class="text-link" href={href(project.page, lang)}>
-          {zh ? `了解 ${project.name}` : `About ${project.name}`}
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+<article class="wrap shelf">
+  <h1>{zh ? '项目' : 'Projects'}</h1>
+  <div class="shelf-grid">
+    {projects.map(project => (
+      <section class="shelf-card" aria-labelledby={`p-${project.page}`}>
+        <a class="shelf-shot" href={href(project.page, lang)} tabindex="-1" aria-hidden="true">
+          <img src={project[lang].card} alt="" width={project.page === 'swash' ? 980 : 860} height={project.page === 'swash' ? 653 : 516} />
         </a>
-        <a href={project.source}>{project[lang].code}</a>
-        <a href={href('contact', lang)}>{zh ? '反馈使用体验' : 'Send feedback'}</a>
-      </p>
-    </section>
-  ))}
+        <h2 id={`p-${project.page}`}><a href={href(project.page, lang)}>{project.name}</a></h2>
+        <p>{project[lang].description}</p>
+        <p class="show-links">
+          <a class="text-link" href={project[lang].beta}>{project[lang].try}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href={project.source}>GitHub</a>
+        </p>
+      </section>
+    ))}
+  </div>
+  <p class="shelf-next">{zh
+    ? <>下一个项目也许和化学有关。有想法就<a href={href('contact', lang)}>写信给我</a>。</>
+    : <>The next one might be about chemistry. Got an idea? <a href={href('contact', lang)}>Write to me</a>.</>}</p>
 </article>

@@ -1,128 +1,99 @@
 ---
-import Demo from '../components/Demo.astro';
+import Clip from '../components/Clip.astro';
+import Fold from '../components/Fold.astro';
 import { href, legalName, swash } from '../site.mjs';
+import { free, onSale, pack, pro } from '../pricing.mjs';
 
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 const copy = swash[lang];
+const steps = zh
+  ? [['贴上你的稿子', '选好场景和英语水平。'], ['看清为什么改', '每处修改都有讲解，中文英文任选。'], ['过几天再改一遍', '隔 10 分钟、1 天、3 天、7 天，凭记忆重写。']]
+  : [['Paste your draft', 'Pick a setting and your English level.'], ['See why it changes', 'Every edit comes with a reason, in Chinese or English.'], ['Rewrite it later', 'From memory, after 10 minutes, then 1, 3 and 7 days.']];
+const uses = zh ? ['课程论文', '实验报告', '工作邮件', '日常英文'] : ['University essays', 'Lab reports', 'Work emails', 'Everyday English'];
 ---
-<article class="reading">
-  <h1>{swash.name}</h1>
-  <span class="status">{copy.status}</span>
-  <p class="lede">{zh
-    ? '我做 Swash，是想帮世界各地用英文上课、工作或日常写作的中文学习者读懂每处修改建议，也包括在美国等地留学和生活的同学。你可以看中文或英文讲解，再决定怎么改。'
-    : 'I built Swash for Chinese speakers around the world who write in English for classes, work or daily life, including international students in the US and elsewhere. Read the reasons for suggested edits in Chinese or English, then decide what to change.'}</p>
-  <p>{zh
-    ? '不用注册、安装或填密钥。可以先试改一篇化学实验范文。两条建议里，一条指出语法错误，另一条只是换个说法。范文不占批改额度，也不会覆盖你的草稿。'
-    : 'No account, installation or API key needed. Try the sample essay about a chemistry experiment. One edit fixes a grammar mistake. The other offers different wording. The sample leaves your draft and your daily review untouched.'}</p>
-  <div class="hero-actions">
-    <a class="btn btn-primary" href={copy.example}>
-      {copy.sample}
-      <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-    </a>
-    <a class="btn btn-secondary" href={copy.beta}>{zh ? '改自己的作文' : 'Use my own essay'}</a>
-  </div>
+<article class="product">
+  <header class="wrap product-head">
+    <div>
+      <p class="product-name">{swash.name}</p>
+      <h1>{zh ? '不只改你的英文，还讲清为什么' : 'It tells you why your English should change'}</h1>
+      <ul class="tags" aria-label={zh ? '适合写' : 'Good for'}>{uses.map(use => <li class="tag">{use}</li>)}</ul>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={copy.beta}>{copy.try}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-secondary" href={copy.example}>{copy.sample}</a>
+      </div>
+    </div>
+    <Clip clip={copy.clip} lang={lang} eager alt={zh
+      ? 'Swash 批改录屏：采纳一处语法修改，跳过一处可选表达，再打开新句子练同一条规则。'
+      : 'Recording of a Swash review: one grammar fix is accepted, one optional edit is skipped, and a new sentence opens to practice the same rule.'} />
+  </header>
 
-  <Demo lang={lang} />
+  <ol class="wrap steps">
+    {steps.map(([title, text]) => <li><h2>{title}</h2><p>{text}</p></li>)}
+  </ol>
 
-  <h2>{zh ? '能用英文界面看中文讲解吗？' : 'Can I use Swash in English and get explanations in Chinese?'}</h2>
-  <p>{zh
-    ? '可以。界面和讲解都能在中文、英文之间单独切换。比如你可以用英文界面写作，把讲解设为中文。下次批改就能看到中文讲解，以前的反馈和错题会保留原来的语言。'
-    : 'Yes. Choose English for the interface and Chinese for explanations, or the other way around. You can also use the same language for both. Your choice of explanation language applies to your next review. Saved feedback stays in its original language.'}</p>
-  <p>{zh
-    ? '首次直接打开 Swash 时，界面会跟随浏览器语言。从本页进入，看到的就是中文界面。浏览器会记住你手动选择的语言。'
-    : 'The first time you open Swash directly, it uses your browser language to choose the interface. Links on this page open it in English. Your browser remembers the languages you choose.'}</p>
+  <aside class="wrap callout">
+    <p>{zh
+      ? <><strong>每天免费批改 {free.reviewsPerDay} 篇。</strong>要改长文或多改几稿，{onSale ? '可以选' : '以后可以选'} Pro（{pro.price}/月）或批改包（{pack.price}，一次付清）{onSale ? '。' : '，目前还没开售。'}</>
+      : <><strong>One review a day is free.</strong> For longer or more frequent drafts, {onSale ? 'there’s' : 'we’re building'} Pro at {pro.price} a month and a Review Pack at {pack.price} once.</>}</p>
+    <a class="btn btn-secondary" href={href('pricing', lang)}>{zh ? '查看价格' : 'View pricing'}</a>
+  </aside>
 
-  <h2>{zh ? '怎么批改自己的作文？' : 'How do I get feedback on my writing?'}</h2>
-  <p>{zh
-    ? '每篇作文都能选写作场景和英语水平。场景包括通用英语、四级、六级、雅思写作、学术英语、商务邮件和日常交流。Swash 会根据场景调整批改重点，按初级、中级或高级提供讲解。考试练习不打分。'
-    : 'Choose a setting for each draft to guide the review. Options include general English, CET-4, CET-6, IELTS writing, academic English, business email and everyday conversation. Choose beginner, intermediate or advanced to adjust the explanations. Exam practice doesn’t include a score.'}</p>
-  <p>{zh
-    ? '贴一篇不超过 500 词的英语短文，点「批改这篇」。Swash 会通读全文，标出最多 5 处建议。你可以逐条采纳、跳过或自己改，也可以撤销刚才的采纳或跳过。'
-    : 'Paste an English essay of up to 500 words and select “Review this essay”. Swash reads the whole essay and marks up to five passages. You can accept a suggestion, skip it or write your own revision. If you just accepted or skipped an edit, you can undo that choice.'}</p>
-
-  <h2>{zh ? '改完一篇，怎么回头复习？' : 'How do I practice the edits?'}</h2>
-  <p>{zh
-    ? '「我的作文」可以保存多篇短文。下次在同一个浏览器里打开其中一篇，点「对照原稿」，就能把当前稿和最近一次成功批改时的原文放在一起看，重读当时的讲解。'
-    : 'Keep several drafts in “My essays”. Return in the same browser, open an essay and select “Compare with original” to see your current draft alongside the version from its last successful review.'}</p>
-  <p>{zh
-    ? '把容易再写错的句子收藏到「错题本」。开始复习后，先自己改写，再对照参考改法和讲解。还没记住的句子，10 分钟后再练。连续选「记住了」，复习间隔会从 1 天延长到 3 天、7 天。选「已掌握」就不再安排复习。'
-    : 'Select “Save” on a suggestion, then open “Practice”. Try rewriting the sentence from memory before you read the suggested edit and explanation. If you forgot it, try again in 10 minutes. As you remember it, Swash spaces out practice sessions by one day, then three, then seven. Mark it as mastered to stop scheduling it.'}</p>
-  <p>{zh
-    ? '在支持离线访问的浏览器里，先联网打开 Swash，等页面资源保存好。断网后仍能写作、回看反馈和练习错题。AI 批改需要联网。'
-    : 'Open Swash online first. Once a supported browser has saved the app files, you can write, read feedback and practice offline. AI reviews require an internet connection.'}</p>
-
-  <h2>{zh ? '怎么交稿或换设备接着写？' : 'How do I export a draft or switch devices?'}</h2>
-  <p>{zh
-    ? '点「导出」可以下载 Markdown 文件或 Word 能打开的 RTF 文档。当前稿和批改报告都可以打印，也可以在打印窗口中另存为 PDF。'
-    : 'Select “Export” to download your draft as Markdown or a Word-compatible RTF file. You can print the draft or review report, or save either as a PDF from the print dialog.'}</p>
-  <p>{zh
-    ? '换设备时，在「我的作文」里下载 JSON 备份，再到新设备上导入。Swash 会合并学习记录，跳过重复内容。两边都改过的作文会保留两个版本，已有错题保留导入设备上的复习进度。'
-    : 'Download a JSON backup from “My essays” and import it on the new device. Swash skips duplicates and keeps both versions of a draft if they differ. For sentences already on the new device, Swash keeps that device’s practice progress.'}</p>
-
-  <h2 id="limits">{zh ? '批改有哪些限制？' : 'What are the review limits?'}</h2>
-  <p>{zh
-    ? '每篇最多 500 个英文单词，正文按 UTF-8 编码后不能超过 6,000 字节。即使词数没超，正文过大也需要缩短。'
-    : 'Each essay must fit both limits of 500 English words and 6,000 UTF-8 bytes. You may need to shorten a draft that exceeds the byte limit even if it’s under 500 words.'}</p>
-  <p>{zh
-    ? '每个浏览器每天最多成功批改 1 篇。失败不扣你的次数，额度允许时可以手动重试。'
-    : 'Each browser can get one successful review per day. Failed attempts don’t count against your personal limit. You can try again if the site still has capacity.'}</p>
-  <p>{zh
-    ? '全站每天最多调用模型 50 次，失败和重试都算。全站还另设费用上限。两项中任何一项用完，批改就会暂停。'
-    : 'All users share a daily limit of 50 model requests, including failures and retries. There’s also a sitewide spending cap. Reviews pause as soon as either limit is reached.'}</p>
-  <p>{zh
-    ? '日额度每天 UTC 00:00 恢复，费用上限没有固定的恢复日期。额度用完后，Swash 会按你设备所在的时区显示恢复时间。等候时仍能编辑、复制、复习错题和试改范文。'
-    : 'Daily limits reset at 00:00 UTC. The spending cap has no fixed reset date. If you run out of reviews, Swash shows the next reset in your local time. You can still edit or copy your work, revisit saved suggestions and try the sample.'}</p>
-
-  <h2>{zh ? '谁能看到我的作文？' : 'Where does my writing go?'}</h2>
-  {zh ? (
-    <p>只有你点「批改这篇」，公测版才会把当前作文的全文、写作场景、英语水平和讲解语言，经 Aswaveby 运营的后端服务交给 OpenAI 处理。共用浏览器的人也可能看到你存在本机的内容。离开前请先复制想保留的文字，再按<a href={href('privacy', lang) + '#swash'}>隐私说明</a>清除学习数据。</p>
-  ) : (
-    <p>Only when you select “Review this essay” does the beta send your full essay, writing context, English level and chosen explanation language to OpenAI for processing, through a backend service run by Aswaveby. Anyone sharing your browser may see your saved work. Before you leave a shared device, copy what you want to keep and <a href={href('privacy', lang) + '#swash'}>clear your learning data</a>.</p>
-  )}
-
-  <section aria-labelledby="updates">
-    <h2 id="updates" tabindex="-1">{zh ? '网页版更新记录' : 'Web app updates'}</h2>
-    <p><time datetime="2026-12-14">{zh ? '2026 年 12 月 14 日' : 'December 14, 2026'}</time></p>
-    <dl class="releases">
-      {swash.releases.map(release => (
-        <>
-          <dt>
-            <a href={`${swash.source}/commit/${release.commit}`}>
-              {swash.name} {release.version}<span class="sr-only">{zh ? ' 的 GitHub 提交' : ' on GitHub'}</span>
-            </a>
-          </dt>
-          <dd>{release[lang]}</dd>
-        </>
-      ))}
-    </dl>
+  <section class="wrap details" aria-labelledby="details-title">
+    <h2 id="details-title">{zh ? '更多细节' : 'The details'}</h2>
+    <div class="folds">
+      <Fold title={zh ? '界面和讲解可以用不同的语言吗？' : 'Can the interface and explanations use different languages?'}>
+        <p>{zh
+          ? '可以，两者分开设置。比如界面用英文，讲解看中文。新设置从下一次批改开始生效，已存的反馈保留原来的语言。'
+          : 'Yes, you set them separately, such as an English interface with Chinese explanations. A new setting applies from your next review. Saved feedback keeps its language.'}</p>
+      </Fold>
+      <Fold title={zh ? '有哪些写作场景？' : 'Which writing settings are there?'}>
+        <p>{zh
+          ? '通用英语、学术英语、商务邮件、日常交流，以及四级、六级和雅思写作。场景只影响批改重点，Swash 不打分，也不预测成绩。'
+          : 'General, academic, business email and everyday English, plus CET-4, CET-6 and IELTS writing. The setting only changes what the review focuses on. Swash doesn’t score your work or predict results.'}</p>
+      </Fold>
+      <Fold title={zh ? 'Swash 会代写吗？' : 'Does Swash write for me?'}>
+        <p>{zh
+          ? '不会。每次最多标出 5 处建议，你可以逐条采纳、跳过或自己改，也能撤销。'
+          : 'No. It marks up to five passages per review. You accept, skip or rewrite each one yourself, and you can undo it.'}</p>
+      </Fold>
+      <Fold title={zh ? '怎么导出，或换设备接着写？' : 'How do I export or switch devices?'}>
+        <p>{zh
+          ? '可以导出 Markdown 或 Word 能打开的 RTF，也能打印成 PDF。换设备时，在「我的作文」下载 JSON 备份，再到新设备导入。'
+          : 'Export as Markdown or a Word-compatible RTF, or print to PDF. To switch devices, download a JSON backup from “My essays” and import it on the new one.'}</p>
+      </Fold>
+      <Fold title={zh ? '断网能用吗？' : 'Does it work offline?'}>
+        <p>{zh ? '联网打开过一次后，断网也能写作、看反馈和练错题。批改需要联网。' : 'After your first visit you can write, read feedback and practice offline. Reviews need a connection.'}</p>
+      </Fold>
+      <Fold id="limits" title={zh ? '免费版有哪些限制？' : 'What are the free limits?'}>
+        <p>{zh
+          ? `每个浏览器每天成功批改 ${free.reviewsPerDay} 篇，每篇最多 ${free.words} 个英文单词，且不超过 6,000 个 UTF-8 字节。批改失败不扣次数。额度在 UTC 00:00（北京时间 08:00）恢复。`
+          : `Each browser gets ${free.reviewsPerDay} successful review a day, up to ${free.words} English words and 6,000 UTF-8 bytes. Failed reviews don’t count. Your allowance resets at 00:00 UTC.`}</p>
+        <p>{zh
+          ? '为防止滥用，同一网络短时间内提交过多，或总用量异常时，批改可能暂停。这时仍能写作、练习和试改范文。'
+          : 'To prevent abuse, reviews may pause if one network sends too many or overall use spikes. You can still write, practice and try the sample.'}</p>
+      </Fold>
+      <Fold title={zh ? '谁能看到我的作文？' : 'Who can see my writing?'}>
+        {zh
+          ? <p>只有点「批改这篇」时，这篇的全文、场景、水平和讲解语言才会经 Aswaveby 的后端服务交给 OpenAI 处理。其他内容只存在你的浏览器里，用公共电脑时记得<a href={href('privacy', lang) + '#swash'}>清除数据</a>。</p>
+          : <p>Only when you select “Review this essay” do its full text, setting, level and explanation language go to OpenAI for processing, through Aswaveby’s backend. Everything else stays in your browser, so <a href={href('privacy', lang) + '#swash'}>clear your data</a> on a shared computer.</p>}
+      </Fold>
+      <Fold title={zh ? '源码与来源' : 'Source code and origins'}>
+        {zh
+          ? <p><a href={swash.source}>Swash 源码</a>采用 MIT 许可，也可以在自己电脑上运行、接自己的模型。它源自 ETOLucy 的 <a href={swash.upstream}>En-IntelliSense（现名 WriteMelo）</a>早期 MIT 版本，那时已经能审阅全文并用中文讲解。<a href={swash.license}>许可文件</a>保留了 {legalName} 和 ETOLucy 的版权声明。</p>
+          : <p>The <a href={swash.source}>Swash source</a> is MIT-licensed, and you can run it on your own computer with your own model. It’s a fork of an early MIT version of ETOLucy’s <a href={swash.upstream}>En-IntelliSense (now WriteMelo)</a>, which already reviewed whole essays with Chinese explanations. The <a href={swash.license}>license</a> keeps the copyright notices of {legalName} and ETOLucy.</p>}
+      </Fold>
+      <Fold id="updates" title={zh ? '更新记录' : 'Updates'}>
+        <p><time datetime="2026-12-14">{zh ? '2026 年 12 月 14 日' : 'December 14, 2026'}</time></p>
+        <dl class="releases">
+          {swash.releases.map(release => (
+            <>
+              <dt><a href={`${swash.source}/commit/${release.commit}`}>{swash.name} {release.version}<span class="sr-only">{zh ? ' 的 GitHub 提交' : ' on GitHub'}</span></a></dt>
+              <dd>{release[lang]}</dd>
+            </>
+          ))}
+        </dl>
+      </Fold>
+    </div>
   </section>
-
-  <h2>{zh ? 'Swash 从哪里来？' : 'Where did Swash come from?'}</h2>
-  {zh ? (
-    <p>Swash 源自 ETOLucy 开发的 <a href={swash.upstream}>En-IntelliSense（现名 WriteMelo）</a>，是该项目早期 MIT 版本（134c9f9）的一个分支。这个版本已经能审阅全文、用中文讲解修改。</p>
-  ) : (
-    <p>Swash is a fork of an early MIT-licensed version (134c9f9) of ETOLucy’s <a href={swash.upstream}>En-IntelliSense (now WriteMelo)</a>. Most of the review itself, Chinese explanations included, already worked in that version.</p>
-  )}
-  <p>{zh
-    ? '我重新设计了 Swash 的界面。在本地版里，切换写作格式时，已写的正文会保留。如果新建草稿会覆盖正文，Swash 会先请你确认。'
-    : 'I redesigned the interface. In the local version, switching writing formats keeps your text, and if a new draft would overwrite your work, Swash asks first.'}</p>
-  <p>{zh
-    ? '本地版的「Writing flow」还会根据审阅结果显示有多少处问题待修改。'
-    : 'In the local version, “Writing flow” also shows how many issues from the review still need attention.'}</p>
-
-  <h2>{zh ? '源码与许可' : 'Source code and license'}</h2>
-  {zh ? (
-    <p>我按 MIT 许可公开了 <a href={swash.source}>Swash 源码</a>。仓库里也有在本机运行、自行配置模型的说明。</p>
-  ) : (
-    <p>I’ve released the <a href={swash.source}>Swash source code</a> under the MIT License. The repository includes instructions for running Swash locally with your own model.</p>
-  )}
-  <p><a href={swash.license}>{zh ? `Swash 的 MIT 许可及 ${legalName} 和 ETOLucy 的版权声明` : `Swash MIT License and copyright notices for ${legalName} and ETOLucy`}</a></p>
-
-  <h2>{zh ? '要花钱吗？' : 'What does it cost?'}</h2>
-  {zh ? (
-    <p>公测和开源核心免费。本地版使用你选择的模型，服务商可能收费。Plus 和 Pro 两档可选的托管方案还在计划中，尚未开售，详见<a href={href('pricing', lang)}>价格页</a>。</p>
-  ) : (
-    <p>The beta and open-source core are free. Your model provider may charge you for local use. Two optional hosted plans, Plus and Pro, are in the works but not on sale. The <a href={href('pricing', lang)}>pricing page</a> has the details.</p>
-  )}
 </article>

@@ -1,21 +1,21 @@
 ---
-import { email, href, legalName, swash, tidesnip } from '../site.mjs';
+import { email, founderName, handle, href, legalName, swash, tidesnip } from '../site.mjs';
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 ---
 <article class="reading">
-  <h1>{zh ? '官网、Swash 与 Tidesnip 公测版隐私说明' : 'Privacy on this site and in the Swash and Tidesnip betas'}</h1>
-  <p class="lede">
-    <time datetime="2026-12-17">{zh ? '2026 年 12 月 17 日生效' : 'Effective December 17, 2026'}</time>
+  <h1>{zh ? '隐私政策' : 'Privacy Policy'}</h1>
+  <p class="effective">
+    <time datetime="2026-12-23">{zh ? '2026 年 12 月 23 日生效' : 'Effective December 23, 2026'}</time>
   </p>
   <p>{zh
-    ? `本说明中的「我们」指 ${legalName}，一家由 Hixz12 创办的美国密苏里州有限责任公司。我们运营官网 aswaveby.com、Swash 在线公测版 swash.aswaveby.com 和 Tidesnip 公测版 tidesnip.aswaveby.com。官网本身不接收作文或文件。`
-    : `In this policy, “we” means ${legalName}, a Missouri limited liability company founded by Hixz12. We operate aswaveby.com, the Swash beta at swash.aswaveby.com and the Tidesnip beta at tidesnip.aswaveby.com. The main website doesn’t accept essays or files.`}</p>
+    ? `本政策中的「我们」指 ${legalName}，一家由 ${founderName}（${handle}）创办的美国密苏里州有限责任公司。我们运营官网 aswaveby.com、Swash（swash.aswaveby.com）和 Tidesnip（tidesnip.aswaveby.com）。官网本身不接收作文或文件。`
+    : `In this policy, “we” means ${legalName}, a Missouri limited liability company founded by ${founderName} (${handle}). We operate aswaveby.com, Swash (swash.aswaveby.com) and Tidesnip (tidesnip.aswaveby.com). The main website doesn’t accept essays or files.`}</p>
 
   <h2 id="swash">{zh ? 'Swash 草稿与批改' : 'Swash drafts and reviews'}</h2>
   <p>{zh
-    ? '公测版在当前浏览器里保存每篇作文的当前稿、写作场景和英语水平，以及最近一次成功批改时的原文、建议、讲解和处理进度。错题本只收录你主动收藏的建议，并记录来源、掌握情况和下次复习时间。'
-    : 'For each essay, the beta saves your draft, writing context and English level in this browser. It also keeps the original text and feedback from the last successful review and your progress on the suggestions. Your practice list contains only suggestions you save, along with their source, your progress and the next practice date.'}</p>
+    ? 'Swash 在当前浏览器里保存每篇作文的当前稿、写作场景和英语水平，以及最近一次成功批改时的原文、建议、讲解和处理进度。错题本只收录你主动收藏的建议，并记录来源、掌握情况和下次复习时间。'
+    : 'For each essay, Swash saves your draft, writing context and English level in this browser. It also keeps the original text and feedback from the last successful review and your progress on the suggestions. Your practice list contains only suggestions you save, along with their source, your progress and the next practice date.'}</p>
   <p>{zh
     ? 'Swash 在浏览器里记住你选择的界面语言和讲解语言。官网链接会指定这次打开的界面语言，保留你选好的讲解语言。切换语言不会重新提交作文或翻译已保存的反馈。'
     : 'Your browser remembers the languages you choose for the Swash interface and explanations. Links from this site set the interface language for that visit and leave your saved explanation preference intact. Switching languages doesn’t resubmit essays or translate past feedback.'}</p>
@@ -23,8 +23,8 @@ const zh = lang === 'zh';
     ? '输入、切换或恢复作文、处理建议和复习错题都不会上传正文。范文和配套建议也在本机运行，不会发给模型或写入你的作文列表和错题本。'
     : 'Typing, switching or reopening essays, working through suggestions and practicing saved edits don’t upload your writing. The sample and its feedback run locally. They stay out of your essay and practice lists and never go to the model.'}</p>
   <p>{zh
-    ? '只有你点「批改这篇」时，我们才会把当前作文的全文、写作场景、英语水平和讲解语言，经我们运营的后端服务交给 OpenAI 处理。公测版托管在 Cloudflare 上，这些内容会先经过 Cloudflare 的网络。每次批改 Swash 只提交一次，不会自动重试，也不会附上其他作文或错题本。请避免提交敏感信息。'
-    : 'We send your writing only when you select “Review this essay”. The full text of the current essay, writing context, English level and chosen explanation language go to OpenAI for processing, through a backend service we operate. The beta runs on Cloudflare, so these details pass through Cloudflare’s network first. Swash submits each review once, doesn’t retry automatically and never includes other essays or your practice list. Please leave out sensitive information.'}</p>
+    ? '只有你点「批改这篇」时，我们才会把当前作文的全文、写作场景、英语水平和讲解语言，经我们运营的后端服务交给 OpenAI 处理。Swash 托管在 Cloudflare 上，这些内容会先经过 Cloudflare 的网络。每次批改 Swash 只提交一次，不会自动重试，也不会附上其他作文或错题本。请避免提交敏感信息。'
+    : 'We send your writing only when you select “Review this essay”. The full text of the current essay, writing context, English level and chosen explanation language go to OpenAI for processing, through a backend service we operate. Swash runs on Cloudflare, so these details pass through Cloudflare’s network first. Swash submits each review once, doesn’t retry automatically and never includes other essays or your practice list. Please leave out sensitive information.'}</p>
   {zh ? (
     <p>该后端服务会记下每次调用的时间、所用模型和用量，用于计费和排查故障，这些记录不含作文正文和批改结果。调用出错时，错误记录可能留下出错时的少量返回内容，其中可能有部分批改结果，这类记录会定期删除。除此之外，我们不会把作文、批改结果或收藏的建议存入服务端数据库、应用日志或用量统计。OpenAI 按<a href="https://openai.com/policies/">自己的政策</a>处理收到的内容，包括保存多久、是否用于改进模型。</p>
   ) : (
@@ -57,9 +57,9 @@ const zh = lang === 'zh';
     ? '在 swash.aswaveby.com 上，Cloudflare 可能会加载性能监测脚本，收集所访问的页面路径、加载时间和浏览器性能指标。Swash 不会把作文、批改结果或错题作为性能数据发送。'
     : 'On swash.aswaveby.com, Cloudflare may load a performance monitoring script that collects the page path, loading times and browser performance metrics. Swash does not send essays, feedback or saved suggestions as performance data.'}</p>
   {zh ? (
-    <p>为执行<a href={href(swash.page, lang) + '#limits'}>每日限额</a>，公测版用短期第一方 Cookie 匿名识别当前浏览器。Swash 在服务端只保存短期匿名用量记录和必要的汇总计数，后端服务的调用记录见上文。我们不使用设备指纹。</p>
+    <p>为执行<a href={href(swash.page, lang) + '#limits'}>每日限额</a>，Swash 用短期第一方 Cookie 匿名识别当前浏览器。为防止滥用，提交批改时，我们会把你的 IP 地址加入每天更换的随机值后转成一段不可直接还原的代码，用来统计同一网络当天的提交次数。我们不保存 IP 地址原文，这些记录在当天（UTC）结束后删除。后端服务的调用记录见上文。我们不使用设备指纹。</p>
   ) : (
-    <p>To apply <a href={href(swash.page, lang) + '#limits'}>daily limits</a>, the beta uses a short-lived first-party cookie to identify this browser anonymously. Swash keeps only short-term anonymous usage records and necessary totals on the server. See above for our backend request records. We don’t fingerprint devices.</p>
+    <p>To apply <a href={href(swash.page, lang) + '#limits'}>daily limits</a>, Swash uses a short-lived first-party cookie to identify this browser anonymously. To prevent abuse, when you request a review we combine your IP address with a random value that changes daily and turn it into a code that can’t be directly reversed, to count that network’s requests for the day. We don’t store the IP address itself, and these records are deleted after the UTC day ends. See above for our backend request records. We don’t fingerprint devices.</p>
   )}
   <p>{zh
     ? '如果还要移除 Cookie 和语言偏好，可以在浏览器设置中清除 swash.aswaveby.com 的网站数据。这也会删除该浏览器里的学习数据，服务端已有的用量记录会保留。'
@@ -67,11 +67,11 @@ const zh = lang === 'zh';
 
   <h2 id="tidesnip">{zh ? 'Tidesnip 的 PDF 与摘录' : 'PDFs and snips in Tidesnip'}</h2>
   <p>{zh
-    ? 'Tidesnip 在你的浏览器里打开和处理 PDF。PDF 原件、摘录图片、出处信息和备份都不会上传给我们，也不会发给任何 AI 模型。公测网页只向 tidesnip.aswaveby.com 请求网页文件，用来打开页面、准备离线使用和检查更新。我们没有在 Tidesnip 里加入访问统计、诊断上报或广告。'
-    : 'Tidesnip opens and processes PDFs in your browser. Your PDFs, snip images, source details and backups are never uploaded to us or sent to any AI model. The beta requests only its own files from tidesnip.aswaveby.com, to open the page, prepare for offline use and check for updates. We haven’t added analytics, diagnostic reporting or ads to Tidesnip.'}</p>
+    ? 'Tidesnip 在你的浏览器里打开和处理 PDF。PDF 原件、摘录图片、出处信息和备份都不会上传给我们，也不会发给任何 AI 模型。网页只向 tidesnip.aswaveby.com 请求网页文件，用来打开页面、准备离线使用和检查更新。我们没有在 Tidesnip 里加入访问统计、诊断上报或广告。'
+    : 'Tidesnip opens and processes PDFs in your browser. Your PDFs, snip images, source details and backups are never uploaded to us or sent to any AI model. It requests only its own files from tidesnip.aswaveby.com, to open the page, prepare for offline use and check for updates. We haven’t added analytics, diagnostic reporting or ads to Tidesnip.'}</p>
   <p>{zh
-    ? '公测版托管在 Cloudflare 上。为提供网页和保护网站，Cloudflare 可能处理你请求的网址、IP 地址等访问信息。'
-    : 'The beta is hosted on Cloudflare. To deliver pages and protect the site, Cloudflare may process the URLs you request, your IP address and similar details about your visit.'}</p>
+    ? 'Tidesnip 托管在 Cloudflare 上。为提供网页和保护网站，Cloudflare 可能处理你请求的网址、IP 地址等访问信息。'
+    : 'Tidesnip is hosted on Cloudflare. To deliver pages and protect the site, Cloudflare may process the URLs you request, your IP address and similar details about your visit.'}</p>
   <p>{zh
     ? '摘录图片、来源文件名、文档指纹、页码和框选位置保存在当前浏览器的本地数据库里。为了让你点卡片就能回到原页，浏览器可能记住每份 PDF 在电脑上的位置，Tidesnip 只有在你允许后才会重新读取原件。离线使用时，浏览器还会缓存网页、字体和图标等应用文件，这部分不含你的资料。Tidesnip 也会在当前浏览器里记住你选择的界面语言，清除 tidesnip.aswaveby.com 的网站数据即可重置。'
     : 'Snip images, source file names, document fingerprints, page numbers and box positions are saved in a local database in this browser. So that a card can take you back to its page, your browser may remember where each PDF is on your computer, and Tidesnip reads the original again only after you allow it. For offline use, your browser also caches app files such as pages, fonts and icons, separately from your snips. Tidesnip also remembers your interface language in this browser. Clearing site data for tidesnip.aswaveby.com resets it.'}</p>
@@ -109,8 +109,8 @@ const zh = lang === 'zh';
 
   <h2>{zh ? '跨境数据传输' : 'International data transfers'}</h2>
   <p>{zh
-    ? `${legalName} 是在美国成立的公司。当你访问本网站、加载公测网页，或在 Swash 中提交在线批改时，相关访问信息以及你主动提交的作文和批改设置会传输至美国等地的服务器进行处理，包括我们的服务器、Cloudflare 网络以及 OpenAI 的服务。这些地区的数据保护法律可能与你所在地区不同。`
-    : `${legalName} is a US company. When you visit this site, load the betas or submit a draft for online review in Swash, your request details and any essay text or review settings you send may be transferred to and processed on servers in the United States and other locations, including our server, Cloudflare’s network and OpenAI’s services. Data protection laws in those places may differ from the laws where you live.`}</p>
+    ? `${legalName} 是在美国成立的公司。当你访问本网站、打开 Swash 或 Tidesnip，或在 Swash 中提交在线批改时，相关访问信息以及你主动提交的作文和批改设置会传输至美国等地的服务器进行处理，包括我们的服务器、Cloudflare 网络以及 OpenAI 的服务。这些地区的数据保护法律可能与你所在地区不同。`
+    : `${legalName} is a US company. When you visit this site, open Swash or Tidesnip or submit a draft for online review in Swash, your request details and any essay text or review settings you send may be transferred to and processed on servers in the United States and other locations, including our server, Cloudflare’s network and OpenAI’s services. Data protection laws in those places may differ from the laws where you live.`}</p>
 
   <h2>{zh ? '外部链接' : 'Links to other sites'}</h2>
   <p>{zh

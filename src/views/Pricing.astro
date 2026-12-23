@@ -1,217 +1,103 @@
 ---
+import Fold from '../components/Fold.astro';
 import { email, href, swash, tidesnip } from '../site.mjs';
+import { checkout, free, merchant, onSale, pack, pro, refundDays } from '../pricing.mjs';
 
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 const mail = subject => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
-// Keep “UTF-8” on one line; browsers otherwise break after the hyphen.
-const keep = text => text
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  .replace(/UTF-8/g, '<span class="nowrap">UTF-8</span>');
+const seller = merchant || (zh ? '第三方销售商（merchant of record）' : 'our merchant of record');
 
-const freeItems = zh
-  ? [
-      '每个浏览器每天最多成功批改 1 次，前提是全站还有余量。',
-      '每篇不超过 500 个英文单词，按 UTF-8 计不超过 6,000 字节。',
-      '每次最多给出 5 处修改建议，讲解可选中文或英文。',
-      '作文存在这个浏览器里，可以对比前后几稿，复习收进错题本的句子。',
-    ]
-  : [
-      'Get up to one successful review per browser each day, subject to shared capacity.',
-      'Submit up to 500 English words and 6,000 UTF-8 bytes per draft.',
-      'See up to five suggested edits and choose explanations in Chinese or English.',
-      'Keep drafts in this browser, compare revisions and practice saved corrections.',
-    ];
-
-const planned = [
+const plans = [
   {
-    name: 'Plus',
-    forText: zh
-      ? '适合想在一个晚上把同一篇作文多改几轮的时候。'
-      : 'For the evening you want to revise a draft more than once.',
-    desc: zh
-      ? '我在考虑按月提供一份额度，同一天可以分几次批改改过的稿子，篇幅也可以更长。模型用量会包含在内，你不用自己配置模型。'
-      : 'I’m exploring a monthly allowance you could use across several revisions on the same day, with room for longer drafts. I’d include model usage so you wouldn’t need to set up a model yourself.',
-    cta: zh ? '告诉我你希望 Plus 能做什么' : 'Share what you’d need from Plus',
-    href: mail('Swash Plus interest'),
+    name: zh ? '免费版' : 'Free', price: free.price, unit: '',
+    tagline: zh ? '改一篇短文，看看合不合用' : 'For a short piece, or to see if it suits you',
+    items: zh
+      ? [`每天批改 ${free.reviewsPerDay} 篇`, `每篇最多 ${free.words} 词`, '中文或英文讲解', '错题本，隔几天复习', '不用注册，存在浏览器里']
+      : [`${free.reviewsPerDay} review a day`, `Up to ${free.words} words`, 'Explanations in Chinese or English', 'Practice list with spaced reviews', 'No sign-up, saved in your browser'],
+    action: zh ? '免费试用' : 'Try it free', url: swash[lang].beta,
   },
   {
-    name: 'Pro',
-    forText: zh
-      ? '适合较长的文章，想看看各部分的观点能不能连成一体。'
-      : 'For longer essays where you want to check how your ideas fit together.',
-    desc: zh
-      ? '我在考虑比 Plus 更多的批改次数、更长的篇幅，以及各段是否支撑中心论点的结构反馈。具体提供哪些功能、用哪个模型，我都还没定。'
-      : 'I’m exploring more reviews than Plus, longer drafts and feedback on how your paragraphs support your main point. I haven’t decided which features or models I could offer.',
-    cta: zh ? '告诉我你希望 Pro 能做什么' : 'Share what you’d need from Pro',
-    href: mail('Swash Pro interest'),
+    name: 'Swash Pro', price: pro.price, unit: zh ? '/月' : '/month', featured: true,
+    tagline: zh ? '经常写长文，要反复改几稿' : 'For longer writing you revise more than once',
+    items: zh
+      ? [`每月 ${pro.reviews} 次批改`, `每篇最多 ${pro.words} 词`, '除了语法，还看结构和语气', '草稿和错题本多设备同步', '随时取消']
+      : [`${pro.reviews} reviews a month`, `Up to ${pro.words} words`, 'Feedback on structure and tone too', 'Drafts and practice synced across devices', 'Cancel any time'],
+    action: checkout.pro ? (zh ? '订阅 Pro' : 'Get Pro') : (zh ? '开售时通知我' : 'Notify me'),
+    url: checkout.pro || mail(zh ? '开售时通知我：Swash Pro' : 'Notify me: Swash Pro'),
+  },
+  {
+    name: zh ? '批改包' : 'Review Pack', price: pack.price, unit: zh ? '一次付清' : 'one time',
+    tagline: zh ? '只在这阵子要用，不想订阅' : 'For a busy stretch, without a subscription',
+    items: zh
+      ? [`${pack.reviews} 次批改`, `每篇最多 ${pro.words} 词`, '反馈内容和 Pro 一样', `${pack.months} 个月内用完即可`, '不会自动续费']
+      : [`${pack.reviews} reviews`, `Up to ${pro.words} words`, 'Same feedback as Pro', `Use them within ${pack.months} months`, 'Never renews'],
+    action: checkout.pack ? (zh ? '购买批改包' : 'Buy the pack') : (zh ? '开售时通知我' : 'Notify me'),
+    url: checkout.pack || mail(zh ? '开售时通知我：批改包' : 'Notify me: Review Pack'),
   },
 ];
-
-const rows = zh
-  ? [
-      ['托管批改', '每个浏览器每天最多 1 次', '同一天可以改几轮', '比 Plus 更多'],
-      ['每篇长度', '最多 500 个英文单词、6,000 UTF-8 字节', '考虑放宽', '考虑比 Plus 更长'],
-      ['反馈', '最多 5 处修改建议，附讲解', '改完可以再看一遍', '可能加上结构反馈'],
-      ['模型用量', '公测期间包含', '我会包含在内', '我会包含在内'],
-      ['状态', '现在就能用', '尚未开售，额度和模型未定', '尚未开售，额度和模型未定'],
-    ]
-  : [
-      ['Hosted reviews', 'Up to one per browser per day', 'Several revisions in a day', 'More reviews than Plus'],
-      ['Draft length', 'Up to 500 English words and 6,000 UTF-8 bytes', 'Longer drafts under consideration', 'Longer than Plus under consideration'],
-      ['Feedback', 'Up to five suggested edits with explanations', 'Another look after you revise', 'Possible feedback on structure'],
-      ['Model use', 'Included during the beta', 'I’d include it', 'I’d include it'],
-      ['Status', 'Available now', 'Not for sale; limits and model undecided', 'Not for sale; limits and model undecided'],
-    ];
 ---
 <article class="pricing">
-  <div class="reading pricing-intro">
-    <h1>{zh ? 'Swash 与 Tidesnip 的价格' : 'Pricing for Swash and Tidesnip'}</h1>
-    <p class="lede">{zh
-      ? 'Swash 和 Tidesnip 都在免费公测。我做 Swash，是想帮你弄懂每处修改为什么这样改，再自己决定怎么改。我在考虑为 Swash 的托管 AI 批改推出两档可选方案，目前都没开售。'
-      : 'Swash and Tidesnip are both in free public beta. I built Swash to help you understand why an edit makes sense and decide how to revise your own writing. I’m exploring two optional plans for hosted AI reviews in Swash. Neither is on sale.'}</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href={swash[lang].beta}>
-        {zh ? '免费试用 Swash' : 'Try Swash free'}
-        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-      </a>
-      <a class="btn btn-secondary" href={swash[lang].example}>
-        {zh ? '试改范文（不占额度）' : 'Try the sample without using a review'}
-      </a>
-    </div>
-  </div>
+  <header class="wrap pricing-intro">
+    <h1>{zh ? '先免费用，够用就不用付' : 'Start free. Pay only if you need more.'}</h1>
+    <p class="lede">{zh ? 'Swash 的三种用法，价格以美元计。' : 'Three ways to use Swash. Prices in US dollars.'}</p>
+  </header>
 
-  <section class="pricing-wide pricing-plans" aria-labelledby="plans-title">
-    <h2 id="plans-title" class="sr-only">{zh ? '方案' : 'Plans'}</h2>
-    <div class="plan-grid">
-      <div class="plan-card plan-card-live">
-        <h3>{zh ? <>免费<span class="status">公测</span></> : <>Free <span class="status">Public beta</span></>}</h3>
-        <p class="plan-price">
-          <span class="plan-amount">$0</span>{' '}<span>· {zh ? '现在就能用' : 'Available now'}</span>
-        </p>
-        <p class="plan-for">{zh ? '适合一篇短文或一封日常邮件。' : 'For a short essay or an everyday email.'}</p>
+  <div class="wrap plan-grid">
+    {plans.map(plan => (
+      <section class:list={['plan-card', { featured: plan.featured }]} aria-label={plan.name}>
+        <h2>{plan.name}{plan.featured && <span class="tag">{zh ? '推荐' : 'Recommended'}</span>}</h2>
+        <p class="plan-price"><strong>{plan.price}</strong> {plan.unit}</p>
+        <p class="plan-for">{plan.tagline}</p>
         <ul class="plan-list">
-          {freeItems.map(item => <li set:html={keep(item)} />)}
+          {plan.items.map(item => <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{item}</li>)}
         </ul>
-        <div class="plan-action">
-          <a class="btn btn-secondary" href={swash[lang].beta}>{zh ? '批改我的作文' : 'Review my draft'}</a>
-        </div>
-      </div>
-
-      {planned.map(plan => (
-        <div class="plan-card plan-card-planned">
-          <h3>{plan.name} <span class="status status-planned">{zh ? '计划中' : 'Planned'}</span></h3>
-          <p class="plan-price">{zh ? '价格待公布 · 尚未开售' : 'Price to be announced · Not for sale'}</p>
-          <p class="plan-for">{plan.forText}</p>
-          <p class="plan-desc">{plan.desc}</p>
-          <div class="plan-action">
-            <a class="text-link" href={plan.href}>
-              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
-              {plan.cta}
-            </a>
-          </div>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="pricing-wide pricing-compare" aria-labelledby="compare-title">
-    <h2 id="compare-title">{zh ? '三种方案对比' : 'Compare the options'}</h2>
-    <div class="table-scroll" role="region" tabindex="0" aria-labelledby="compare-title">
-      <table class="compare-table" aria-labelledby="compare-title">
-        <thead>
-          <tr>
-            <th scope="col"><span class="sr-only">{zh ? '项目' : 'Feature'}</span></th>
-            <th scope="col">{zh ? '免费公测' : 'Free beta'}</th>
-            <th scope="col">{zh ? 'Plus 设想' : 'Plus idea'}</th>
-            <th scope="col">{zh ? 'Pro 设想' : 'Pro idea'}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([label, free, plus, pro]) => (
-            <tr>
-              <th scope="row">{label}</th>
-              <td set:html={keep(free)} />
-              <td class="idea">{plus}</td>
-              <td class="idea">{pro}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <div class="reading pricing-more">
-    <section aria-labelledby="local-title">
-      <h2 id="local-title">{zh ? '在自己电脑上运行' : 'Run Swash on your own computer'}</h2>
-      {zh ? (
-        <p>我也提供<a href={swash.source}>免费的 Swash 开源版</a>，可以在你自己的电脑上运行。批改时接你自己选的模型，服务商可能直接向你收费。用这个版本不需要订阅 Swash。</p>
-      ) : (
-        <p>I also offer a <a href={swash.source}>free, open-source version of Swash</a> you can run locally. You connect your own model for reviews. Your provider may charge you directly. You don’t need a Swash subscription to use this version.</p>
-      )}
-    </section>
-
-    <section aria-labelledby="faq-title">
-      <h2 id="faq-title">{zh ? '价格常见问题' : 'Frequently asked questions'}</h2>
-      {zh ? (
-        <>
-          <h3 id="sample">不想交自己的作文，怎么先试试？</h3>
-          <p><a href={swash[lang].example}>打开范文</a>就行。它在浏览器里运行，不会动你的草稿，也不占批改额度。界面语言和讲解语言可以分开选。</p>
-
-          <h3 id="allowance">什么情况会用掉免费额度？</h3>
-          <p>自己的作文批改成功一次，就用掉当天的额度。服务提示批改失败时，不扣你的额度。如果结果还没出来就断网了，可以在 Swash 里点「刷新额度」，看今天这次有没有用掉。服务端不保存作文和批改结果，没收到的结果没法补发，已经记为成功的仍算一次。全站每天共用 50 次模型请求，失败和重试也算，另外还有费用上限，所以你的次数还在时批改也可能暂停。日额度在每天 UTC 00:00 重置，费用上限则没有固定的重置时间。<a href={href(swash.page, lang) + '#limits'}>查看完整的批改限制</a>。</p>
-
-          <h3 id="free-tier">以后还有免费的用法吗？</h3>
-          <p>我打算保留免费的用法。公测期间，回看批改结果、对比前后几稿、复习错题都不用再占一次批改。以后的额度还没最终定。</p>
-
-          <h3 id="data">我的作文会发到哪里？</h3>
-          <p>草稿和批改结果都存在你的浏览器里。你点了「批改这篇」，我才会把这篇作文的全文连同写作场景、英语水平和讲解语言，经我运营的后端服务交给 OpenAI 处理。请不要在作文里写敏感信息。<a href={href('privacy', lang) + '#swash'}>看看我怎么处理你的文字</a>。</p>
-
-          <h3 id="launch">什么时候能订阅？要多少钱？</h3>
-          <p>价格和开售时间都还没定。如果开放订阅，我会在任何人付款之前公布美元价格，并说明额度和可以使用的地区。</p>
-
-          <h3 id="payment-tax">付款和税费怎么处理？</h3>
-          <p>我打算请第三方销售商（merchant of record）代为收款，并处理适用的销售税或增值税。具体用哪家还没选。结账时能用的币种和付款方式，可能因你所在的地区而不同。</p>
-
-          <h3 id="refunds">能取消或退款吗？</h3>
-          <p>取消和退款规则还没定。开放订阅前，我会写清楚怎么续订、怎么取消、什么时候停止使用，以及怎么申请退款。你依法享有的权利不受影响。</p>
-
-          <h3 id="tidesnip-free">Tidesnip 算在订阅里吗？</h3>
-          <p>不算。<a href={tidesnip[lang].beta}>Tidesnip</a> 和它的<a href={tidesnip.source}>源码</a>都免费。它在浏览器里处理 PDF，不用 AI 模型。Tidesnip 没有任何收费计划。</p>
-
-          <h3 id="feedback">怎么告诉你我的需求？</h3>
-          <p>发邮件到 <a href={mail('Swash pricing feedback')}>{email}</a>。我想知道你的作文一般多长、通常改几遍。不用附上作文或个人信息。发邮件不会下单，也不会开始订阅。</p>
-        </>
-      ) : (
-        <>
-          <h3 id="sample">How do I try Swash without sharing a draft?</h3>
-          <p><a href={swash[lang].example}>Open the sample essay</a>. It runs in your browser, leaves your draft alone and uses none of your review allowance. You can choose the interface and explanation languages separately.</p>
-
-          <h3 id="allowance">What counts toward the free limit?</h3>
-          <p>A successful review of your own draft uses your daily allowance. If the service reports a failed review, it won’t use your personal allowance. If your connection drops before you see the result, select “Refresh quota” in Swash to see whether today’s review was used. The server doesn’t keep your essay or the result, so a result you didn’t receive can’t be sent again, and a review already recorded as successful still counts. The whole site shares 50 model requests a day, including failures and retries, plus a spending cap. Reviews may pause before you’ve used yours. Your allowance comes back at 00:00 UTC each day, while the spending cap doesn’t reset on a set date. <a href={href(swash.page, lang) + '#limits'}>See all review limits</a>.</p>
-
-          <h3 id="free-tier">Will there still be a free option?</h3>
-          <p>I plan to keep a free option. During the beta you can revisit feedback, compare drafts and practice saved edits without using another review. I haven’t finalized future limits.</p>
-
-          <h3 id="data">What happens to my essay?</h3>
-          <p>Swash keeps drafts and feedback in this browser. Only when you select “Review this essay” do I send the full text of the current essay, its writing context, your English level and explanation language to OpenAI, through a backend service I operate. Please keep sensitive details out of your draft. <a href={href('privacy', lang) + '#swash'}>Read how I handle your writing</a>.</p>
-
-          <h3 id="launch">When can I subscribe, and what will it cost?</h3>
-          <p>I haven’t set prices or a launch date. If I open subscriptions, I’ll publish the prices in US dollars and explain the limits and where the service is available before anyone pays.</p>
-
-          <h3 id="payment-tax">How would payment and taxes work?</h3>
-          <p>I plan to use a third-party merchant of record to handle payments and applicable sales tax or VAT. I haven’t chosen one. The currency and payment methods available at checkout could depend on your location.</p>
-
-          <h3 id="refunds">Could I cancel or get a refund?</h3>
-          <p>I haven’t set cancellation or refund terms. I’ll explain renewals, how to cancel, when access ends and how to request a refund before subscriptions open. Your rights under applicable law will still apply.</p>
-
-          <h3 id="tidesnip-free">Is Tidesnip part of a subscription?</h3>
-          <p>No. <a href={tidesnip[lang].beta}>Tidesnip</a> and its <a href={tidesnip.source}>source code</a> are free. It processes PDFs in your browser without an AI model. I have no paid plan for Tidesnip.</p>
-
-          <h3 id="feedback">Can I tell you what I’d use?</h3>
-          <p>Email <a href={mail('Swash pricing feedback')}>{email}</a>. I’d like to know how long your drafts are and how many times you usually revise them. No need to include your essay or personal details. Your message won’t place an order or start a subscription.</p>
-        </>
-      )}
-    </section>
+        <a class:list={['btn', plan.featured ? 'btn-primary' : 'btn-secondary']} href={plan.url}>{plan.action}</a>
+      </section>
+    ))}
   </div>
+  {!onSale && <p class="wrap plan-note">{zh
+    ? 'Pro 和批改包还没开放购买。上面写的功能全部做好之后，我才会开始收款。'
+    : 'Pro and the Review Pack can’t be bought yet. I’ll open checkout once everything listed above works.'}</p>}
+
+  <aside class="wrap callout">
+    <p>{zh
+      ? <><strong>Tidesnip 完全免费，而且开源。</strong>没有付费版，也不用注册。</>
+      : <><strong>Tidesnip is completely free and open source.</strong> No paid version, no sign-up.</>}</p>
+    <a class="btn btn-secondary" href={tidesnip[lang].beta}>{tidesnip[lang].try}</a>
+  </aside>
+
+  <section class="wrap details" aria-labelledby="faq-title">
+    <h2 id="faq-title">{zh ? '付款与使用' : 'Billing questions'}</h2>
+    <div class="folds">
+      <Fold id="allowance" title={zh ? '次数怎么算？' : 'How are reviews counted?'}>
+        <p>{zh
+          ? `批改成功才算一次。${pro.single} 词以内算 1 次，超过 ${pro.single} 词算 2 次，单篇最多 ${pro.words} 词。Pro 的次数每月重新计算，不累积到下个月。`
+          : `Only successful reviews count. A piece of up to ${pro.single} words uses one review, and a longer one, up to ${pro.words} words, uses two. Pro reviews reset each month and don’t roll over.`}</p>
+      </Fold>
+      <Fold id="payment-tax" title={zh ? '怎么付款？要另外交税吗？' : 'How do payment and tax work?'}>
+        <p>{zh
+          ? `付款由${seller}处理，它会出现在你的收据上，并代收适用的销售税或增值税。结账页会先显示总价，再让你确认。我看不到你的卡号。`
+          : `Payment is handled by ${seller}, which appears on your receipt and collects any sales tax or VAT that applies. You’ll see the total before you confirm. I never see your card number.`}</p>
+      </Fold>
+      <Fold id="cancel" title={zh ? '怎么取消订阅？' : 'How do I cancel?'}>
+        <p>{zh
+          ? <>随时可以取消，用收据里的链接，或者<a href={mail('取消 Swash Pro')}>发邮件给我</a>。取消后不再扣款，Pro 可以用到当期结束。</>
+          : <>Any time, from the link in your receipt or by <a href={mail('Cancel Swash Pro')}>emailing me</a>. You won’t be charged again, and Pro keeps working until the period ends.</>}</p>
+      </Fold>
+      <Fold id="refunds" title={zh ? '可以退款吗？' : 'Can I get a refund?'}>
+        <p>{zh
+          ? <>付款或续费后 {refundDays} 天内可以全额退款，不用说明理由。<a href={href('refund', lang)}>查看退款政策</a>。</>
+          : <>Yes, in full, within {refundDays} days of a purchase or renewal. You don’t have to give a reason. <a href={href('refund', lang)}>Read the refund policy</a>.</>}</p>
+      </Fold>
+      <Fold id="free-tier" title={zh ? '免费版会一直有吗？' : 'Will the free plan stay?'}>
+        <p>{zh ? '我打算一直保留免费版。额度以后可能调整，会写在这一页。' : 'I plan to keep it. If the allowance changes, I’ll update this page.'}</p>
+      </Fold>
+      <Fold id="local" title={zh ? '可以在自己电脑上运行吗？' : 'Can I run Swash myself?'}>
+        <p>{zh
+          ? <>可以，<a href={swash.source}>开源版</a>免费，接你自己的模型。模型服务商可能向你收费。</>
+          : <>Yes. The <a href={swash.source}>open-source version</a> is free and connects to your own model. Your model provider may charge you.</>}</p>
+      </Fold>
+    </div>
+  </section>
 </article>

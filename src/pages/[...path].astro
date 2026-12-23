@@ -10,6 +10,7 @@ import About from '../views/About.astro';
 import Contact from '../views/Contact.astro';
 import Privacy from '../views/Privacy.astro';
 import Terms from '../views/Terms.astro';
+import Refund from '../views/Refund.astro';
 
 export function getStaticPaths() {
   return routes.map(({ id, lang, path }) => ({
@@ -21,7 +22,7 @@ export function getStaticPaths() {
 const { id, lang } = Astro.props;
 const View = {
   home: Home, projects: Projects, swash: Swash, tidesnip: Tidesnip, pricing: Pricing,
-  about: About, contact: Contact, privacy: Privacy, terms: Terms,
+  about: About, contact: Contact, privacy: Privacy, terms: Terms, refund: Refund,
 }[id];
 ---
 <Layout id={id} lang={lang}>

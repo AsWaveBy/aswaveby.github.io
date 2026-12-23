@@ -1,0 +1,62 @@
+---
+import { email, href, legalName } from '../site.mjs';
+import { merchant, refundDays } from '../pricing.mjs';
+
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const request = `mailto:${email}?subject=${encodeURIComponent(zh ? 'Swash 退款申请' : 'Swash refund request')}`;
+const seller = merchant || (zh ? '我们的销售商（merchant of record）' : 'our merchant of record');
+---
+<article class="reading">
+  <h1>{zh ? '退款政策' : 'Refund Policy'}</h1>
+  <p class="lede">{zh
+    ? `付款或续费后 ${refundDays} 天内，可以全额退款，不用说明理由。`
+    : `Ask within ${refundDays} days of a purchase or renewal and you’ll get a full refund. You don’t have to give a reason.`}</p>
+  <p class="effective"><time datetime="2026-12-23">{zh ? '2026 年 12 月 23 日生效' : 'Effective December 23, 2026'}</time></p>
+  <p><a class="btn btn-primary" href={request}>{zh ? '发邮件申请退款' : 'Email a refund request'}</a></p>
+  {zh ? (
+    <>
+      <h2>适用范围</h2>
+      <p>本政策适用于 Swash 的所有付费项目，包括 Swash Pro 订阅和批改包。Swash 由美国密苏里州的 {legalName}（下称「我们」）运营。Swash 免费版和 Tidesnip 不收费，不涉及退款。</p>
+      <h2>怎么申请</h2>
+      <ol>
+        <li>用付款时的邮箱写信到 <a href={request}>{email}</a>。</li>
+        <li>附上收据里的订单号。找不到的话，写明付款日期和金额。</li>
+        <li>我们会在 2 个工作日内回复。</li>
+      </ol>
+      <h2>多久到账</h2>
+      <p>付款由{seller}处理，退款会原路退回，已付的税款一并退还。我们确认后，银行或发卡机构通常需要 5–10 个工作日入账。</p>
+      <h2>退款之后</h2>
+      <p>退款完成后，对应的 Pro 权益或剩余批改次数随即失效。你仍可使用免费版，存在浏览器里的草稿和错题本不受影响。</p>
+      <h2>取消订阅</h2>
+      <p>你可以随时用收据里的链接或发邮件取消 Swash Pro。取消后不再扣款，Pro 可以用到当期结束。批改包是一次性购买，不会自动续费。</p>
+      <h2>超过 {refundDays} 天</h2>
+      <p>超过期限的付款一般不退。如果是重复扣款、误扣，或服务长时间无法使用，请照样写信给我们，我们会核实处理。对于反复购买再退款等明显滥用的情况，我们可能拒绝申请。</p>
+      <p>你所在地法律赋予消费者的权利不受本政策影响。</p>
+      <h2>联系我们</h2>
+      <p>{legalName}，<a href={`mailto:${email}`}>{email}</a>。另见<a href={href('terms', lang)}>使用条款</a>和<a href={href('privacy', lang)}>隐私政策</a>。</p>
+    </>
+  ) : (
+    <>
+      <h2>What this covers</h2>
+      <p>This policy covers everything you can pay for in Swash: the Swash Pro subscription and the Review Pack. Swash is operated by {legalName} (“we”), a Missouri, USA company. The free version of Swash and Tidesnip cost nothing, so there’s nothing to refund.</p>
+      <h2>How to ask</h2>
+      <ol>
+        <li>Write to <a href={request}>{email}</a> from the email address you paid with.</li>
+        <li>Include the order number on your receipt. If you can’t find it, tell us the payment date and amount.</li>
+        <li>We’ll reply within 2 business days.</li>
+      </ol>
+      <h2>When the money arrives</h2>
+      <p>Payments are handled by {seller}. Refunds go back to your original payment method, including any tax you paid. Once we confirm, banks and card issuers usually take 5–10 business days to post it.</p>
+      <h2>After a refund</h2>
+      <p>Your Pro features or remaining pack reviews stop working when the refund goes through. You can keep using the free version, and drafts and practice saved in your browser aren’t affected.</p>
+      <h2>Canceling a subscription</h2>
+      <p>You can cancel Swash Pro any time from the link in your receipt or by emailing us. You won’t be charged again, and Pro keeps working until the end of the period you’ve paid for. The Review Pack is a one-time purchase and never renews.</p>
+      <h2>After {refundDays} days</h2>
+      <p>We generally don’t refund payments after this window. If you were charged twice or by mistake, or the service was down for a long time, write to us anyway and we’ll look into it. We may decline requests that clearly abuse this policy, such as repeatedly buying and refunding.</p>
+      <p>Nothing here limits the consumer rights you have under the law where you live.</p>
+      <h2>Contact</h2>
+      <p>{legalName}, <a href={`mailto:${email}`}>{email}</a>. See also our <a href={href('terms', lang)}>Terms of Service</a> and <a href={href('privacy', lang)}>Privacy Policy</a>.</p>
+    </>
+  )}
+</article>

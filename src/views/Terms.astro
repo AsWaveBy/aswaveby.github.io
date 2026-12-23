@@ -1,32 +1,34 @@
 ---
-import { email, href, legalName, swash, tidesnip } from '../site.mjs';
+import { email, founderName, handle, href, legalName, swash, tidesnip } from '../site.mjs';
+import { free, merchant, pack, refundDays } from '../pricing.mjs';
 const { lang } = Astro.props;
 const zh = lang === 'zh';
+const seller = merchant || (zh ? '第三方销售商（merchant of record）' : 'our merchant of record');
 ---
 <article class="reading">
-  <h1>{zh ? '官网、Swash 与 Tidesnip 公测版使用条款' : 'Terms for this site and the Swash and Tidesnip betas'}</h1>
-  <p class="lede">
-    <time datetime="2026-12-17">{zh ? '2026 年 12 月 17 日生效' : 'Effective December 17, 2026'}</time>
+  <h1>{zh ? '使用条款' : 'Terms of Service'}</h1>
+  <p class="effective">
+    <time datetime="2026-12-23">{zh ? '2026 年 12 月 23 日生效' : 'Effective December 23, 2026'}</time>
   </p>
   <p>{zh
-    ? `本条款适用于官网 aswaveby.com、Swash 在线公测版 swash.aswaveby.com 和 Tidesnip 公测版 tidesnip.aswaveby.com。三者均由 ${legalName} 运营。这是一家由 Hixz12 创办并经营的美国密苏里州有限责任公司。`
-    : `These terms cover aswaveby.com, the Swash beta at swash.aswaveby.com and the Tidesnip beta at tidesnip.aswaveby.com. ${legalName}, a Missouri limited liability company founded and run by Hixz12, operates all three services.`}</p>
+    ? `本条款适用于官网 aswaveby.com、Swash（swash.aswaveby.com）和 Tidesnip（tidesnip.aswaveby.com）。三者均由 ${legalName}（下称「我们」）运营。这是一家由 ${founderName}（${handle}）创办并经营的美国密苏里州有限责任公司。`
+    : `These terms cover aswaveby.com, Swash (swash.aswaveby.com) and Tidesnip (tidesnip.aswaveby.com). All three are operated by ${legalName} (“we”), a Missouri limited liability company founded and run by ${founderName} (${handle}).`}</p>
 
-  <h2 id="swash">{zh ? 'Swash 免费公测的使用范围' : 'Using the free Swash beta'}</h2>
+  <h2 id="swash">{zh ? '使用 Swash' : 'Using Swash'}</h2>
   {zh ? (
-    <p><a href={swash[lang].beta}>Swash 公测版</a>供你免费练习英语写作。每个浏览器每天最多成功批改 1 篇，每篇最多 500 个英文单词且不超过 6,000 个 UTF-8 字节，最多提供 5 处建议。详见<a href={href(swash.page, lang) + '#limits'}>批改限制</a>。</p>
+    <p><a href={swash[lang].beta}>Swash</a> 批改你写好的英文，并讲解每处建议。免费版每个浏览器每天最多成功批改 {free.reviewsPerDay} 篇，每篇最多 {free.words} 个英文单词且不超过 6,000 个 UTF-8 字节，最多提供 5 处建议。详见<a href={href(swash.page, lang) + '#limits'}>批改限制</a>。</p>
   ) : (
-    <p>The <a href={swash[lang].beta}>Swash beta</a> is free to use for English writing practice. Each browser can get one successful review per day with up to five suggestions. Each essay is limited to 500 English words and 6,000 UTF-8 bytes. See the <a href={href(swash.page, lang) + '#limits'}>review limits</a> for details.</p>
+    <p><a href={swash[lang].beta}>Swash</a> reviews English you’ve already written and explains each suggestion. On the free plan, each browser gets up to {free.reviewsPerDay} successful review a day with up to five suggestions, for up to {free.words} English words and 6,000 UTF-8 bytes. See the <a href={href(swash.page, lang) + '#limits'}>review limits</a> for details.</p>
   )}
   <p>{zh
     ? '在线批改面向 13 岁及以上的用户。未满 18 岁或在当地仍属未成年的用户，请先征得家长或监护人同意再使用。'
     : 'Online reviews are for people aged 13 and older. If you’re under 18 or still a minor where you live, get permission from a parent or guardian before using them.'}</p>
   <p>{zh
-    ? '全站每天最多调用模型 50 次（含失败和重试），另设费用上限。达到任一上限即暂停批改。日额度每天 UTC 00:00（北京时间 08:00）恢复，费用上限没有固定的恢复日期。'
-    : 'Across the site, reviews pause when we reach either 50 model requests in a day (including failures and retries) or our spending cap. The daily limit resets at 00:00 UTC (08:00 Beijing time). The spending cap has no fixed reset date.'}</p>
+    ? '为防止滥用并控制成本，我们会限制同一网络的提交次数，并在总用量异常或达到费用上限时暂停免费批改。免费额度每天 UTC 00:00（北京时间 08:00）恢复。'
+    : 'To prevent abuse and control costs, we limit how many reviews one network can request, and we may pause free reviews if overall use spikes or our spending cap is reached. The free allowance resets at 00:00 UTC (08:00 Beijing time).'}</p>
   <p>{zh
-    ? '试改范文、对照原稿和复习错题不占批改额度。学习记录保存在当前浏览器里，不会跨设备同步。清除网站数据前，请自行备份想保留的内容。'
-    : 'Trying the sample, comparing drafts and studying saved suggestions don’t use your review allowance. Swash saves your work in this browser and doesn’t sync it across devices. Back up anything you want to keep before clearing site data.'}</p>
+    ? '试改范文、对照原稿和复习错题不占批改额度。免费版的学习记录保存在当前浏览器里，不会跨设备同步。清除网站数据前，请自行备份想保留的内容。'
+    : 'Trying the sample, comparing drafts and studying saved suggestions don’t use your review allowance. The free plan saves your work in this browser and doesn’t sync it across devices. Back up anything you want to keep before clearing site data.'}</p>
   {zh ? (
     <p>AI 可能漏掉错误，也可能误解原意。请对照原文自行判断是否采纳每条建议。提交前，请查看<a href={href('privacy', lang) + '#swash'}>草稿保存与批改说明</a>。</p>
   ) : (
@@ -36,14 +38,14 @@ const zh = lang === 'zh';
     ? '请只提交你有权使用的本人草稿，并遵守所在学校、课程或机构的学术诚信规定；Swash 只对已有文稿提供修改建议与讲解，不提供代写或考试评分。请勿提交违法、侵权或他人的保密内容，也不要用自动化脚本批量调用或绕过批改限额。'
     : 'Submit only your own writing or text you have the right to use, and follow your school’s or institution’s academic integrity rules. Swash explains suggested edits on an existing draft; it does not write essays for you or score exams. Do not submit unlawful, infringing or confidential third-party content, and do not use automated scripts to call the service or bypass usage limits.'}</p>
 
-  <h2 id="tidesnip">{zh ? '使用 Tidesnip 公测版' : 'Using the Tidesnip beta'}</h2>
+  <h2 id="tidesnip">{zh ? '使用 Tidesnip' : 'Using Tidesnip'}</h2>
   {zh ? (
-    <p><a href={tidesnip[lang].beta}>Tidesnip 公测版</a>免费提供，用于在电脑浏览器里阅读和摘录 PDF。界面支持简体中文和英文，已在 Windows 电脑版 Edge / Chrome 测试，macOS 尚未测试。</p>
+    <p><a href={tidesnip[lang].beta}>Tidesnip</a> 免费提供，用于在电脑浏览器里阅读和摘录 PDF。界面支持简体中文和英文，已在 Windows 电脑版 Edge / Chrome 测试，macOS 尚未测试。</p>
   ) : (
-    <p>The <a href={tidesnip[lang].beta}>Tidesnip beta</a> is free to use for reading and snipping PDFs in a desktop browser. Its interface is available in English and Simplified Chinese. We’ve tested it in desktop Edge and Chrome on Windows; macOS has not yet been tested.</p>
+    <p><a href={tidesnip[lang].beta}>Tidesnip</a> is free to use for reading and snipping PDFs in a desktop browser. Its interface is available in English and Simplified Chinese. We’ve tested it in desktop Edge and Chrome on Windows; macOS has not yet been tested.</p>
   )}
   {zh ? (
-    <p>PDF 和摘录只保存在你的浏览器里，我们没有副本，也无法替你找回。清除网站数据或浏览器回收存储空间，都可能让摘录丢失，请定期备份。备份和导出文件包含文件名等信息，详见<a href={href('privacy', lang) + '#tidesnip'}>隐私说明</a>。</p>
+    <p>PDF 和摘录只保存在你的浏览器里，我们没有副本，也无法替你找回。清除网站数据或浏览器回收存储空间，都可能让摘录丢失，请定期备份。备份和导出文件包含文件名等信息，详见<a href={href('privacy', lang) + '#tidesnip'}>隐私政策</a>。</p>
   ) : (
     <p>Your PDFs and snips stay in your browser. We don’t have a copy and can’t recover them for you. Clearing site data, or your browser reclaiming storage, can delete your snips, so back them up regularly. Backups and exports include file names and other details described in the <a href={href('privacy', lang) + '#tidesnip'}>privacy policy</a>.</p>
   )}
@@ -54,11 +56,21 @@ const zh = lang === 'zh';
     ? '长图里的页码从 PDF 文件第 1 页算起，可能与印刷页码不同。引用前请对照原件核实。'
     : 'Page numbers in copied images count from the first page of the PDF file and may differ from printed page numbers. Check them against the original before citing.'}</p>
 
-  <h2>{zh ? '项目与订阅计划' : 'Projects and subscriptions'}</h2>
+  <h2 id="paid">{zh ? '付费方案' : 'Paid plans'}</h2>
   {zh ? (
-    <p>官网和两个公测版都不接受注册、订单或付款。使用 Swash 本地版时，你选择的模型服务商可能收费。未来可选的订阅计划见<a href={href('pricing', lang)}>价格页</a>。</p>
+    <>
+      <p>Swash Pro（按月订阅）和批改包（一次性购买）都是可选的。价格、次数和字数以付款时<a href={href('pricing', lang)}>价格页</a>显示的为准。只有价格页开放购买后，你才能下单。</p>
+      <p>付款由{seller}处理。它是你的交易对方，会出现在收据上，并代收适用的销售税或增值税，付款同时适用它的买家条款。付款成功后，对应权益会立即开通，全部通过网络提供，不寄送实物。</p>
+      <p>Swash Pro 每月自动续费，直到你取消。你可以随时取消，权益保留到当期结束，每月未用完的次数不累积。批改包在购买后 {pack.months} 个月内有效，不自动续费。付款或续费后 {refundDays} 天内可申请全额退款，详见<a href={href('refund', lang)}>退款政策</a>。</p>
+      <p>如果价格或额度有变，我们会提前通知订阅者，变动从下一个计费周期开始生效。在本机运行开源版时，你选择的模型服务商可能向你收费。</p>
+    </>
   ) : (
-    <p>Neither the main site nor the betas accept registrations, orders or payments. If you run Swash locally, your model provider may charge you. See the <a href={href('pricing', lang)}>pricing page</a> for planned optional subscriptions.</p>
+    <>
+      <p>Swash Pro (a monthly subscription) and the Review Pack (a one-time purchase) are optional. The prices, review counts and word limits shown on the <a href={href('pricing', lang)}>pricing page</a> when you pay are the ones that apply. You can buy only once checkout is open on that page.</p>
+      <p>Payments are handled by {seller}. It is the seller on your receipt, collects any sales tax or VAT that applies, and its buyer terms also apply to your purchase. Access opens as soon as payment succeeds. Everything is delivered online and nothing is shipped.</p>
+      <p>Swash Pro renews every month until you cancel. You can cancel any time and keep access until the end of the period. Unused monthly reviews don’t roll over. A Review Pack is valid for {pack.months} months from purchase and never renews. You can ask for a full refund within {refundDays} days of a purchase or renewal under our <a href={href('refund', lang)}>Refund Policy</a>.</p>
+      <p>If prices or allowances change, we’ll tell subscribers in advance and the change will start with the next billing period. If you run the open-source version yourself, your model provider may charge you.</p>
+    </>
   )}
 
   <h2>{zh ? '品牌、网站内容与截图' : 'Brand, site content and screenshots'}</h2>
@@ -66,8 +78,8 @@ const zh = lang === 'zh';
     ? `Aswaveby、Swash 和 Tidesnip 的名称、品牌标识与本站原创内容归 ${legalName} 所有，并由其负责运营和商业化。两款工具的开源代码按各自的 MIT 许可提供，不含商标授权。`
     : `The Aswaveby, Swash and Tidesnip names, brand marks and original content on this site belong to ${legalName}, which holds the rights to operate and commercialize these brands. Each tool’s open-source code is released under its own MIT License, which doesn’t grant trademark rights.`}</p>
   <p>{zh
-    ? 'Swash 的截图展示了公测版对虚构范文的修改建议，Tidesnip 的截图使用虚构的示例讲义。第三方素材的权利仍归各自权利人所有。转载或改编本站内容时，请遵守相应的许可条件，必要时先向我们或相关权利人取得授权。'
-    : 'Swash screenshots show feedback on a fictional essay in the beta, and Tidesnip screenshots use fictional sample handouts. Any third-party materials remain the property of their respective rights holders. If you republish or adapt content from this site, follow the applicable license and ask us or the relevant rights holder for permission when required.'}</p>
+    ? 'Swash 的截图和录屏展示了它对虚构范文的修改建议，Tidesnip 的截图和录屏使用虚构的示例讲义。第三方素材的权利仍归各自权利人所有。转载或改编本站内容时，请遵守相应的许可条件，必要时先向我们或相关权利人取得授权。'
+    : 'Swash screenshots and recordings show feedback on a fictional essay, and those of Tidesnip use fictional sample handouts. Any third-party materials remain the property of their respective rights holders. If you republish or adapt content from this site, follow the applicable license and ask us or the relevant rights holder for permission when required.'}</p>
 
   <h2>{zh ? '开源许可' : 'Open-source licenses'}</h2>
   {zh ? (
@@ -93,11 +105,11 @@ const zh = lang === 'zh';
 
   <h2>{zh ? '服务提供、责任限制与适用法律' : 'Service availability, liability and governing law'}</h2>
   <p>{zh
-    ? '本网站及 Swash、Tidesnip 两项免费公测均按「现状」和「现有可用状态」提供，不对持续可用性、无故障或特定用途适用性作额外承诺。我们可以根据运营情况修改、暂停或停止免费公测功能，并随时更新本条款（更新后会在页首标明新的生效日期）。'
-    : 'We provide this website and the free Swash and Tidesnip betas “as is” and “as available”, without warranties of uninterrupted availability or fitness for a particular purpose. We may modify, pause or discontinue free beta features, and we may update these terms by posting a new effective date at the top of this page.'}</p>
+    ? '本网站、Swash 和 Tidesnip 均按「现状」和「现有可用状态」提供，不对持续可用性、无故障或特定用途适用性作额外承诺。我们可以根据运营情况修改、暂停或停止免费功能，并随时更新本条款（更新后会在页首标明新的生效日期）。'
+    : 'We provide this website, Swash and Tidesnip “as is” and “as available”, without warranties of uninterrupted availability or fitness for a particular purpose. We may modify, pause or discontinue free features, and we may update these terms by posting a new effective date at the top of this page.'}</p>
   <p>{zh
-    ? `在适用法律允许的最大范围内，对于因使用或无法使用本网站或免费公测版（包括 AI 修改建议、浏览器本地数据丢失或服务中断）而引起的任何间接、附带、特殊或后果性损失，${legalName} 不承担赔偿责任。由于本网站和两项公测版均免费提供，我们对与本服务相关的任何索赔承担的累计责任上限为 0 美元，或在适用法律不允许该上限时以法律允许的最低额度为准。本条不排除或限制依法不能免除的责任，也不影响你依法享有的强制性消费者权益。`
-    : `To the fullest extent permitted by law, ${legalName} isn’t liable for any indirect, incidental, special or consequential damages arising from your use of, or inability to use, this site or the free betas, including AI suggestions, loss of data stored in your browser or service interruptions. Because this site and both betas are provided free of charge, our total liability for any claim related to them is capped at $0, or the minimum amount required where applicable law doesn’t allow a zero cap. Nothing in these terms limits liability that can’t be excluded under applicable law or overrides your statutory consumer protections.`}</p>
+    ? `在适用法律允许的最大范围内，对于因使用或无法使用本网站、Swash 或 Tidesnip（包括 AI 修改建议、浏览器本地数据丢失或服务中断）而引起的任何间接、附带、特殊或后果性损失，${legalName} 不承担赔偿责任。我们对与本服务相关的任何索赔承担的累计责任，以你在索赔发生前 12 个月内为该服务支付的金额为上限；仅使用免费服务的，上限为 0 美元。适用法律不允许上述上限的，以法律允许的最低额度为准。本条不排除或限制依法不能免除的责任，也不影响你依法享有的强制性消费者权益。`
+    : `To the fullest extent permitted by law, ${legalName} isn’t liable for any indirect, incidental, special or consequential damages arising from your use of, or inability to use, this site, Swash or Tidesnip, including AI suggestions, loss of data stored in your browser or service interruptions. Our total liability for any claim is capped at the amount you paid for the service in the 12 months before the claim, which is $0 if you only used free services, or the minimum amount the law requires where it doesn’t allow that cap. Nothing in these terms limits liability that can’t be excluded under applicable law or overrides your statutory consumer protections.`}</p>
   <p>{zh
     ? '在适用法律允许的范围内，本条款受美国密苏里州法律管辖并据其解释（不含冲突法规则），但不影响你居住地强制性消费者保护法律赋予你的法定权利。'
     : 'To the extent permitted by law, these terms are governed by the laws of the State of Missouri, USA, without regard to conflict-of-law rules, while preserving any mandatory consumer rights that apply where you live.'}</p>

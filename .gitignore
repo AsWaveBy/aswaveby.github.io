@@ -28,6 +28,18 @@
 !/assets/swash/
 /assets/swash/*
 !/assets/swash/LICENSE.txt
+!/assets/swash/demo-mobile.gif
+!/assets/swash/demo-mobile.png
+!/assets/swash/demo-mobile-en.gif
+!/assets/swash/demo-mobile-en.png
+!/assets/swash/demo-practice.gif
+!/assets/swash/demo-practice.png
+!/assets/swash/demo-practice-en.gif
+!/assets/swash/demo-practice-en.png
+!/assets/swash/demo-review.gif
+!/assets/swash/demo-review.png
+!/assets/swash/demo-review-en.gif
+!/assets/swash/demo-review-en.png
 !/assets/swash/review.png
 !/assets/swash/review-en.png
 !/assets/swash/share-en.png
@@ -36,6 +48,8 @@
 !/assets/swash/suggestion-en.png
 !/assets/tidesnip/
 /assets/tidesnip/*
+!/assets/tidesnip/demo.gif
+!/assets/tidesnip/demo-en.gif
 !/assets/tidesnip/result.png
 !/assets/tidesnip/result-en.png
 !/assets/tidesnip/share-en.png
@@ -68,6 +82,9 @@
 !/projects/tidesnip/
 /projects/tidesnip/*
 !/projects/tidesnip/index.html
+!/refund/
+/refund/*
+!/refund/index.html
 !/robots.txt
 !/scripts/
 /scripts/*
@@ -78,9 +95,11 @@
 !/src/Layout.astro
 !/src/components/
 /src/components/*
-!/src/components/Demo.astro
+!/src/components/Annotate.astro
+!/src/components/Clip.astro
+!/src/components/Fold.astro
 !/src/components/Icons.astro
-!/src/components/TidesnipDemo.astro
+!/src/components/Stitch.astro
 !/src/pages/
 /src/pages/*
 !/src/pages/404.astro
@@ -89,6 +108,7 @@
 !/src/pages/zh/
 /src/pages/zh/*
 !/src/pages/zh/404.astro
+!/src/pricing.mjs
 !/src/site.mjs
 !/src/views/
 /src/views/*
@@ -99,6 +119,7 @@
 !/src/views/Pricing.astro
 !/src/views/Privacy.astro
 !/src/views/Projects.astro
+!/src/views/Refund.astro
 !/src/views/Swash.astro
 !/src/views/Terms.astro
 !/src/views/Tidesnip.astro
@@ -132,6 +153,9 @@
 !/zh/projects/tidesnip/
 /zh/projects/tidesnip/*
 !/zh/projects/tidesnip/index.html
+!/zh/refund/
+/zh/refund/*
+!/zh/refund/index.html
 !/zh/terms/
 /zh/terms/*
 !/zh/terms/index.html

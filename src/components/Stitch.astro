@@ -1,0 +1,28 @@
+---
+// Two PDF pages, each with one boxed passage, stitched into one image with source labels.
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const page = n => zh ? `PDF 第 ${n} 页` : `PDF p. ${n}`;
+---
+<div class="stitch" role="img" aria-label={zh
+  ? '从讲义 A 第 2 页框出潮差公式，从讲义 B 第 1 页框出高低潮记录，拼成一张图，每段都标着来源和页码。'
+  : 'A tidal range formula boxed on page 2 of handout A and tide readings boxed on page 1 of handout B, combined into one image with a source and page label on each part.'}>
+  <div class="pages" aria-hidden="true">
+    <div class="pdf" style="--i:0">
+      <b>A</b><i></i><i class="short"></i>
+      <span class="box">high − low</span>
+      <i></i><i class="short"></i>
+    </div>
+    <div class="pdf" style="--i:1">
+      <b>B</b>
+      <svg viewBox="0 0 120 34" class="tide"><path d="M0 26C20 26 26 5 44 5s26 22 44 22 22-16 32-18"/></svg>
+      <span class="box">4.8 m&ensp;1.2 m</span>
+      <i></i><i class="short"></i>
+    </div>
+  </div>
+  <svg class="icon stitch-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+  <div class="stitched" aria-hidden="true">
+    <div style="--i:0"><small>A · {page(2)}</small><p>{zh ? '潮差 = 高潮 − 低潮' : 'Tidal range = high tide − low tide'}</p></div>
+    <div style="--i:1"><small>B · {page(1)}</small><p>{zh ? '高潮 4.8 m　低潮 1.2 m' : 'High 4.8 m · Low 1.2 m'}</p></div>
+  </div>
+</div>

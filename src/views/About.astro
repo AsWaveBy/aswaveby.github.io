@@ -1,42 +1,35 @@
 ---
-import { href, legalName, swash, tidesnip } from '../site.mjs';
+import { email, founder, founderName, handle, href, legalName, studio, swash, tidesnip } from '../site.mjs';
 const { lang } = Astro.props;
 const zh = lang === 'zh';
 ---
 <article class="reading">
   <h1>{zh ? '关于 Aswaveby' : 'About Aswaveby'}</h1>
+  <p class="lede">{zh
+    ? <>我是 {founderName}（{handle}），一个学化学、也写代码的学生。Aswaveby 是我一个人的软件工作室，由我成立的 {legalName} 运营。</>
+    : <>I’m {founderName} ({handle}), a chemistry student who writes code. Aswaveby is my one-person software studio, operated by my company, {legalName}.</>}</p>
+
+  <h2>{zh ? '为什么做这些' : 'Why I make these'}</h2>
   {zh ? (
     <>
-      <p class="lede">我是 Hixz12，创办了 Aswaveby 这间软件工作室。现在我一个人运营工作室，开发和维护英语写作工具 <a href={href(swash.page, lang)}>{swash.name}</a> 和 PDF 摘录工具 <a href={href(tidesnip.page, lang)}>{tidesnip.name}</a>，也亲自回复大家的使用问题。</p>
-      <p>{legalName} 是我于 2026 年在美国密苏里州成立的有限责任公司，面向包括在美留学生在内的全球学生和英语学习者开发开源学习工具与未来的可选托管服务，目前负责运营 Aswaveby 官网以及 Swash、Tidesnip 的在线公测版。</p>
-      <p>你可以<a href={swash[lang].beta}>免费试用 Swash</a>。如果哪条修改建议没讲明白，欢迎<a href={href('contact', lang)}>给我写信</a>。</p>
+      <p>写英语作文时，我总想弄明白 AI 为什么建议我换个说法，也想下次能自己写对。<a href={href(swash.page, lang)}>Swash</a> 就是这么来的。后来做题时，公式在课件里，数据在教材另几页，我又做了 <a href={href(tidesnip.page, lang)}>Tidesnip</a>。</p>
+      <p>Aswaveby 的名字来自 Soulostar 的曲子《<cite lang="en">As The Waves Wash Over Me</cite>》。听这首曲子时，我会想到阳光下的海浪，涌上来，拂过，又退回去。对我来说，一个项目就是一道浪。</p>
+      <p>我在 GitHub 上找到过不少别人做的好工具，所以也把自己的<a href={studio}>放了上去</a>。以后我想继续学化学，试着用机器学习做预测。也许下一个项目就和化学有关。</p>
     </>
   ) : (
     <>
-      <p class="lede">I’m Hixz12. I founded and run Aswaveby, a one-person software studio. I develop and maintain <a href={href(swash.page, lang)}>{swash.name}</a>, an English writing coach, and <a href={href(tidesnip.page, lang)}>{tidesnip.name}</a>, a PDF snipping tool, and I answer your questions about using them.</p>
-      <p>I formed {legalName} in Missouri in 2026 to develop open-source learning tools and future optional hosted services for students and English learners worldwide, including international students in the US. The company operates this website and the public betas of Swash and Tidesnip.</p>
-      <p>You can <a href={swash[lang].beta}>try Swash for free</a>. If an edit leaves you wondering why your sentence needs to change, <a href={href('contact', lang)}>write to me</a>.</p>
+      <p>When I wrote essays in English, I wanted to know why AI suggested changing a sentence, and to get it right myself next time. That became <a href={href(swash.page, lang)}>Swash</a>. Later I kept hitting problems with the formula in the slides and the data in a textbook, so I made <a href={href(tidesnip.page, lang)}>Tidesnip</a>.</p>
+      <p>The name comes from <cite>As The Waves Wash Over Me</cite> by Soulostar. When I listen to it, I picture waves in the sunlight, rolling in, washing over me and receding. To me, every project is a wave.</p>
+      <p>I’ve found plenty of good tools other people shared on GitHub, so I <a href={studio}>share mine</a> too. I want to keep studying chemistry and try machine learning for predictions. Maybe the next project will be about that.</p>
     </>
   )}
 
-  <h2>{zh ? '我的故事' : 'My story'}</h2>
-  {zh ? (
-    <>
-      <p>我学的是化学，也在学写代码。Swash 是我做的第一个工具，Tidesnip 是第二个。两者的源码（<a href={swash.source}>Swash</a>、<a href={tidesnip.source}>Tidesnip</a>）都放在了 GitHub 上。</p>
-      <p>Aswaveby 的名字来自 Soulostar 的曲子《<cite lang="en">As The Waves Wash Over Me</cite>》。对我来说，一个项目就是一道浪。</p>
-      <p>听这首曲子时，我会想到阳光下的海浪，涌上来，拂过，又退回去，像时间一样。我想在这里记下自己一路学了什么、做了什么。</p>
-      <p>我在 GitHub 上找到过不少正好用得上的工具，其中有一套邮件管理系统。看到别人把自己的想法做成工具，帮到了我，我也想把自己的想法分享出来。</p>
-      <p>我开始做 Swash，是因为写英语作文时，我总想弄明白 AI 为什么建议我换个说法。等到下次动笔，我还想翻出当时的草稿，对照修改建议，看看这次能不能自己写好。</p>
-      <p>以后我想继续学化学，试着用机器学习和深度学习做预测。也许下一个项目就和化学有关。</p>
-    </>
-  ) : (
-    <>
-      <p>I’m a chemistry student learning to code. Swash is the first tool I’ve built, and Tidesnip is the second. I’ve shared the source code for both (<a href={swash.source}>Swash</a>, <a href={tidesnip.source}>Tidesnip</a>) on GitHub.</p>
-      <p>Aswaveby takes its name from <cite>As The Waves Wash Over Me</cite> by Soulostar. I think of each project as a wave.</p>
-      <p>When I listen to that track, I picture waves in the sunlight, rolling in, washing over me and receding. They remind me of time passing. I want to keep a record here of what I learn and make along the way.</p>
-      <p>I’ve found plenty of useful tools on GitHub, including an email management system. Seeing how someone else’s idea could help me made me want to share my own.</p>
-      <p>I started building Swash because I wanted to understand why AI suggested changes to my English essays. The next time I sit down to write, I’d like to pull up my old draft alongside the feedback and see if I can get it right on my own.</p>
-      <p>I want to keep studying chemistry and explore how to use machine learning and deep learning to make predictions. Maybe my next project will be about chemistry.</p>
-    </>
-  )}
+  <h2>{zh ? '公司信息' : 'Company'}</h2>
+  <dl class="facts">
+    <div><dt>{zh ? '运营主体' : 'Operator'}</dt><dd>{legalName}</dd></div>
+    <div><dt>{zh ? '创始人' : 'Founder'}</dt><dd>{founderName}{zh ? '（' : ' ('}<a href={founder}>{handle}</a>{zh ? '）' : ')'}</dd></div>
+    <div><dt>{zh ? '成立' : 'Formed'}</dt><dd>{zh ? '2026 年，美国密苏里州' : '2026, Missouri, USA'}</dd></div>
+    <div><dt>{zh ? '业务' : 'Business'}</dt><dd>{zh ? '面向学生和英语写作者的软件，也包括在美国留学的人' : 'Software for students and people who write in English, including international students in the US'}</dd></div>
+    <div><dt>{zh ? '联系' : 'Contact'}</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>
+  </dl>
 </article>

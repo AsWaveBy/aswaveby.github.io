@@ -1,8 +1,12 @@
+import { pack, pro, refundDays } from './pricing.mjs';
+
 export const origin = 'https://aswaveby.com';
 export const legalName = 'ASWAVEBY LLC';
 export const email = 'hello@aswaveby.com';
 export const studio = 'https://github.com/AsWaveBy';
 export const founder = 'https://github.com/Hixz12-ASW';
+export const founderName = 'Xujin Ren';
+export const handle = 'Hixz12';
 
 function swashLinks(lang) {
   const url = 'https://swash.aswaveby.com/';
@@ -10,7 +14,12 @@ function swashLinks(lang) {
   return {
     beta: `${url}?lang=${lang}`, example: `${url}?example=1&lang=${lang}`,
     image: `/assets/swash/review${suffix}.png?v=20261214-bilingual`,
-    preview: `/assets/swash/suggestion${suffix}.png?v=20261214-bilingual`,
+    clip: {
+      src: `/assets/swash/demo-review${suffix}.gif`, still: `/assets/swash/demo-review${suffix}.png`, width: 1160, height: 884,
+      phone: { src: `/assets/swash/demo-mobile${suffix}.gif`, still: `/assets/swash/demo-mobile${suffix}.png`, width: 390, height: 810 },
+    },
+    practice: { src: `/assets/swash/demo-practice${suffix}.gif`, still: `/assets/swash/demo-practice${suffix}.png`, width: 590, height: 570 },
+    card: `/assets/home-hero-swash-${lang}.webp?v=20261215`,
   };
 }
 
@@ -40,23 +49,19 @@ export const swash = {
   ],
   en: {
     ...swashLinks('en'),
-    status: 'Free public beta',
+    status: 'Free to use',
     try: 'Try Swash free',
     sample: 'Try the sample',
     code: 'View source on GitHub',
-    description: 'An English writing coach with explanations in Chinese or English',
-    note: 'When I sat down to write a new essay, I wanted to remember what I’d learned from the last one. I built Swash so you can save a tricky sentence in your browser and try rewriting it later.',
-    costQuestion: 'Is Swash free?',
+    description: 'Feedback on your English writing that explains each edit in Chinese or English, then helps you practice it.',
   },
   zh: {
     ...swashLinks('zh'),
-    status: '免费公测',
+    status: '免费使用',
     try: '免费试用 Swash',
     sample: '试改范文',
     code: '在 GitHub 查看源码',
-    description: '英语写作教练，讲解可选中文或英文',
-    note: '我希望下次写作文时，还记得上次那句话为什么要改。在 Swash 里，你可以把容易写错的句子收进浏览器里的错题本，过几天自己再改一遍。',
-    costQuestion: 'Swash 免费吗？',
+    description: '批改英文，用中文或英文讲清每处为什么改，再帮你隔几天复习一遍。',
   },
 };
 // The beta reads ?lang= once, remembers it and returns the address to /.
@@ -65,6 +70,8 @@ function tidesnipLinks(lang) {
   const version = en ? '20261215-bilingual' : '20261215';
   return {
     beta: `https://tidesnip.aswaveby.com/?lang=${lang}`,
+    clip: { src: `/assets/tidesnip/demo${en ? '-en' : ''}.gif`, still: `/assets/tidesnip/workspace${en ? '-en' : ''}.png?v=${version}`, width: 1060, height: 596 },
+    card: `/assets/home-hero-tidesnip-${lang}.webp?v=20261215`,
     workspace: { src: `/assets/tidesnip/workspace${en ? '-en' : ''}.png?v=${version}`, width: 1280, height: 768 },
     result: { src: `/assets/tidesnip/result${en ? '-en' : ''}.png?v=${version}`, width: en ? 1397 : 2088, height: en ? 892 : 1109 },
   };
@@ -80,19 +87,17 @@ export const tidesnip = {
   notices: 'https://github.com/AsWaveBy/Tidesnip/blob/main/THIRD_PARTY_NOTICES.md',
   en: {
     ...tidesnipLinks('en'),
-    status: 'Free public beta',
-    try: 'Try Tidesnip free',
+    status: 'Free and open source',
+    try: 'Open Tidesnip',
     code: 'View source on GitHub',
-    description: 'Snip from several PDFs and paste one image with sources and page numbers',
-    note: 'Some problems need a formula from the lecture slides and a table from a textbook. I built Tidesnip so you can snip each piece as you read and paste them all into your notes at once, each labeled with its PDF and page.',
+    description: 'Snip from several PDFs and paste it all as one image, with sources and page numbers.',
   },
   zh: {
     ...tidesnipLinks('zh'),
-    status: '免费公测',
-    try: '免费试用 Tidesnip',
+    status: '免费开源',
+    try: '打开 Tidesnip',
     code: '在 GitHub 查看源码',
-    description: '从几份 PDF 里框选摘录，带出处和页码拼成一张长图',
-    note: '有的题，公式在课件里，条件在教材另几页。我做 Tidesnip，是想让你边读边框，最后把几段一起贴进笔记，每段都标着出自哪份 PDF、第几页。',
+    description: '从几份 PDF 里框选，拼成一张长图，出处和页码自动带上。',
   },
 };
 
@@ -104,33 +109,36 @@ function page(path, lastmod, en, zh) {
 
 // Update the date of a page pair only when its content changes.
 export const pages = {
-  home: page('', '2026-12-17',
-    ['Home', 'Swash and Tidesnip · Open-source tools for writing and reading · Aswaveby', 'Two free, open-source tools from Aswaveby. Swash gives English writing feedback in Chinese or English; Tidesnip snips PDFs on your computer with sources and page numbers. No sign-up.'],
-    ['首页', 'Swash 与 Tidesnip · 写英文和读教材的开源学习工具 · Aswaveby', 'Swash 批改英语作文，用中文或英文讲清为什么改；Tidesnip 在电脑上摘录教材 PDF，自动带出处和页码。两款都开源免费，不用注册。']),
-  projects: page('projects/', '2026-12-15',
-    ['Projects', 'Projects · Swash and Tidesnip, free and open source · Aswaveby', 'Explore Swash, an English writing coach for Chinese speakers, and Tidesnip, a PDF snipping tool that keeps sources and page numbers. Try either for free or read the source code.'],
-    ['项目', '开源项目与免费试用 · Aswaveby', '了解 Aswaveby 的两款开源工具：英语写作教练 Swash，以及带出处和页码的 PDF 摘录工具 Tidesnip。都能免费试用，也能查看源码。']),
-  swash: page('projects/swash/', '2026-12-17',
-    ['Swash', 'Swash · English writing feedback in Chinese or English · Aswaveby', 'See how Swash marks passages in an English draft and explains each edit. Try the free beta without an account, check review limits and browse web app updates.'],
-    ['Swash', 'Swash 英语作文批改与中英文讲解 · Aswaveby', '在英语作文原文里逐条查看修改建议和中英文讲解。免费公测无需注册，可试改范文、复习错题，查看批改限额和网页版更新记录。']),
-  tidesnip: page('projects/tidesnip/', '2026-12-15',
-    ['Tidesnip', 'Tidesnip · Snip PDFs with sources and page numbers · Aswaveby', 'Snip passages from several PDFs and paste them into your notes as one image, each labeled with its source and page. Free beta in English or Chinese, tested in desktop Edge and Chrome on Windows. Your files stay on your device.'],
-    ['Tidesnip', 'Tidesnip 带页码的 PDF 摘录工具 · Aswaveby', '从几份 PDF 里框选需要的内容，拼成一张带出处和页码的长图，一次贴进笔记。免费公测有中英文界面，已在 Windows 电脑版 Edge / Chrome 测试，不用注册，PDF 和摘录都留在你的电脑上。']),
-  pricing: page('pricing/', '2026-12-17',
-    ['Pricing', 'Pricing · Free beta and future subscriptions · Aswaveby', 'Swash and Tidesnip are in free public beta, and Swash includes a free daily review allowance. Swash Plus and Pro subscriptions are in the works, with prices to be announced and nothing on sale yet. The local open-source version is free.'],
-    ['价格', '价格 · 免费公测与未来订阅 · Aswaveby', 'Swash 和 Tidesnip 都在免费公测，Swash 每天有免费批改额度。Swash 的 Plus、Pro 两档方案还在计划中，价格待公布，尚未开售。本地运行的开源版免费。']),
-  about: page('about/', '2026-12-17',
-    ['About', `About ${legalName} and founder Hixz12 · Aswaveby`, `${legalName} was formed in Missouri in 2026. Meet Hixz12, the founder who develops Swash and Tidesnip and answers questions from the people who use them.`],
-    ['关于', `关于 ${legalName} 与创始人 Hixz12 · Aswaveby`, `${legalName} 于 2026 年在美国密苏里州成立。了解创始人 Hixz12 开发和维护 Swash、Tidesnip，亲自回复使用问题的经历。`]),
-  contact: page('contact/', '2026-12-17',
-    ['Contact', `Contact ${legalName} · Swash and Tidesnip feedback · Aswaveby`, `Email Hixz12 at ${legalName} about Swash, Tidesnip, pricing plans, business inquiries or privacy. Find Aswaveby and the founder on GitHub.`],
-    ['联系', `联系 ${legalName} · Swash 与 Tidesnip 反馈 · Aswaveby`, `通过邮箱联系 ${legalName} 与创始人 Hixz12，反馈 Swash 或 Tidesnip 的使用体验，咨询订阅计划、商务或隐私问题，也可以查看 Aswaveby 和创始人各自的 GitHub 主页。`]),
-  privacy: page('privacy/', '2026-12-17',
-    ['Privacy', 'Privacy on this site and in the Swash and Tidesnip betas · Aswaveby', `Learn how ${legalName} handles site visits, what Swash sends for review, how Tidesnip keeps your PDFs on your device and how to clear local data.`],
-    ['隐私说明', '官网、Swash 与 Tidesnip 公测版隐私说明 · Aswaveby', `了解 ${legalName} 如何处理网站访问、Swash 批改时发送哪些内容、Tidesnip 怎样把 PDF 和摘录留在本机，以及如何清除浏览器里的数据。`]),
-  terms: page('terms/', '2026-12-17',
-    ['Terms', 'Terms for this site and the Swash and Tidesnip betas · Aswaveby', `Read the terms from ${legalName} for the free Swash and Tidesnip betas, including review limits, AI feedback, the PDFs you snip and the scope of the MIT License.`],
-    ['使用条款', '官网、Swash 与 Tidesnip 公测版使用条款 · Aswaveby', `查看 ${legalName} 的官网和免费公测使用条款，了解 Swash 的批改限制、如何看待 AI 建议、用 Tidesnip 摘录资料的权利边界，以及 MIT 许可的适用范围。`]),
+  home: page('', '2026-12-23',
+    ['Home', 'Swash and Tidesnip · Tools for writing and reading · Aswaveby', 'Swash explains the edits to your English in Chinese or English and helps you practice them. Tidesnip snips PDFs with sources and page numbers. Try both without signing up.'],
+    ['首页', 'Swash 与 Tidesnip · 写英文和读教材的学习工具 · Aswaveby', 'Swash 批改英文，用中文或英文讲清为什么改，再帮你复习。Tidesnip 摘录教材 PDF，自动带上出处和页码。不用注册就能试。']),
+  projects: page('projects/', '2026-12-23',
+    ['Projects', 'Projects · Swash and Tidesnip · Aswaveby', 'Two tools from Aswaveby: Swash for feedback on your English writing, and Tidesnip for snipping PDFs with sources and page numbers.'],
+    ['项目', '项目 · Swash 与 Tidesnip · Aswaveby', 'Aswaveby 的两款工具：帮你改英文、讲清原因的 Swash，摘录 PDF 自动带出处和页码的 Tidesnip。']),
+  swash: page('projects/swash/', '2026-12-23',
+    ['Swash', 'Swash · English writing feedback that explains why · Aswaveby', 'Swash marks what to change in your English, explains why in Chinese or English, and brings the sentence back for practice after 10 minutes, 1, 3 and 7 days.'],
+    ['Swash', 'Swash 英文批改 · 讲清为什么改 · Aswaveby', 'Swash 标出英文里该改的地方，用中文或英文讲清原因，再隔 10 分钟、1 天、3 天、7 天让你重新改一遍。']),
+  tidesnip: page('projects/tidesnip/', '2026-12-23',
+    ['Tidesnip', 'Tidesnip · Snip PDFs with sources and page numbers · Aswaveby', 'Box what you need in several PDFs and paste it into your notes as one image, each part labeled with its source and page. Free, open source, and your files stay on your computer.'],
+    ['Tidesnip', 'Tidesnip 带页码的 PDF 摘录工具 · Aswaveby', '在几份 PDF 里框出要用的内容，拼成一张长图贴进笔记，每段都标着出处和页码。免费开源，文件不离开你的电脑。']),
+  pricing: page('pricing/', '2026-12-23',
+    ['Pricing', 'Pricing · Swash Free, Pro and Review Pack · Aswaveby', `Swash is free for one review a day. Swash Pro is ${pro.price} a month for ${pro.reviews} longer reviews, and the Review Pack is ${pack.price} once for ${pack.reviews}. Tidesnip is free and open source.`],
+    ['价格', '价格 · Swash 免费版、Pro 与批改包 · Aswaveby', `Swash 每天可免费批改 1 篇。Pro 每月 ${pro.price}，含 ${pro.reviews} 次长文批改；批改包一次付 ${pack.price}，含 ${pack.reviews} 次。Tidesnip 免费开源。`]),
+  about: page('about/', '2026-12-23',
+    ['About', `About ${legalName} and founder ${founderName} · Aswaveby`, `Aswaveby is a one-person software studio founded by ${founderName} (${handle}) and operated by ${legalName}, a Missouri company formed in 2026.`],
+    ['关于', `关于 ${legalName} 与创始人 ${founderName} · Aswaveby`, `Aswaveby 是 ${founderName}（${handle}）创办的一人软件工作室，由 2026 年在美国密苏里州成立的 ${legalName} 运营。`]),
+  contact: page('contact/', '2026-12-23',
+    ['Contact', `Contact ${legalName} · Aswaveby`, `Email ${email} about Swash, Tidesnip, orders and refunds, business or privacy.`],
+    ['联系', `联系 ${legalName} · Aswaveby`, `有关 Swash、Tidesnip、订单与退款、商务或隐私的问题，请发邮件到 ${email}。`]),
+  privacy: page('privacy/', '2026-12-23',
+    ['Privacy Policy', 'Privacy Policy · Aswaveby, Swash and Tidesnip', `Learn how ${legalName} handles site visits, what Swash sends for review, how Tidesnip keeps your PDFs on your device and how to clear local data.`],
+    ['隐私政策', '隐私政策 · Aswaveby、Swash 与 Tidesnip', `了解 ${legalName} 如何处理网站访问、Swash 批改时发送哪些内容、Tidesnip 怎样把 PDF 和摘录留在本机，以及如何清除浏览器里的数据。`]),
+  terms: page('terms/', '2026-12-23',
+    ['Terms of Service', 'Terms of Service · Aswaveby, Swash and Tidesnip', `The terms for using Swash and Tidesnip from ${legalName}, including review limits, paid plans, AI feedback and open-source licenses.`],
+    ['使用条款', '使用条款 · Aswaveby、Swash 与 Tidesnip', `${legalName} 的 Swash 与 Tidesnip 使用条款，包括批改限额、付费方案、AI 建议的使用和开源许可。`]),
+  refund: page('refund/', '2026-12-23',
+    ['Refund Policy', 'Refund Policy · Aswaveby', `Get a full refund on Swash Pro or a Review Pack within ${refundDays} days. How to ask for one, how long it takes and how to cancel a subscription.`],
+    ['退款政策', '退款政策 · Aswaveby', `Swash Pro 和批改包在 ${refundDays} 天内可全额退款。这里写明怎么申请、多久到账，以及怎么取消订阅。`]),
 };
 
 export const languages = { en: 'en', zh: 'zh-Hans' };
