@@ -13,7 +13,7 @@ const image = id === 'swash'
   ? `${origin}/assets/swash/share-${lang}.png?v=${zh ? '20261214-coach' : '20261214-bilingual'}`
   : id === 'tidesnip'
     ? `${origin}/assets/tidesnip/share-${lang}.png?v=20261215-bilingual`
-    : `${origin}/assets/home-share-${lang}.png?v=20261215-dual`;
+    : `${origin}/assets/home-share-${lang}.png?v=20261223-voice`;
 const imageAlt = id === 'swash'
   ? (zh
     ? 'Aswaveby 标志和 Swash 的英语作文修改建议，附中文解释。'
@@ -23,8 +23,8 @@ const imageAlt = id === 'swash'
       ? 'Aswaveby 标志和 Tidesnip 复制出的长图：上方是讲义 A 第 2 页的潮差公式，下方是讲义 B 第 1 页的高低潮记录。'
       : 'The Aswaveby logo and an image copied from Tidesnip: a tidal range formula from page 2 of one PDF above high and low tide readings from page 1 of another.')
     : (zh
-      ? 'Aswaveby 标志和两款工具：帮你写英文的 Swash，帮你摘录教材 PDF 的 Tidesnip。'
-      : 'The Aswaveby logo with its two tools: Swash for English writing feedback and Tidesnip for snipping PDFs with page numbers.');
+      ? 'Aswaveby 标志和两款工具：Swash 专注于英文写作的提升，Tidesnip 专注于 PDF 的摘录与处理。'
+      : 'The Aswaveby logo with its two tools: Swash for improving your English writing and Tidesnip for snipping and organizing PDFs.');
 const link = key => [pages[key][lang][0], href(key, lang)];
 const footer = [
   [zh ? '产品' : 'Products', ['swash', 'tidesnip', 'pricing'].map(link)],
