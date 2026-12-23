@@ -20,8 +20,8 @@ const zh = lang === 'zh';
     ? 'Swash 在浏览器里记住你选择的界面语言和讲解语言。官网链接会指定这次打开的界面语言，保留你选好的讲解语言。切换语言不会重新提交作文或翻译已保存的反馈。'
     : 'Your browser remembers the languages you choose for the Swash interface and explanations. Links from this site set the interface language for that visit and leave your saved explanation preference intact. Switching languages doesn’t resubmit essays or translate past feedback.'}</p>
   <p>{zh
-    ? '输入、切换或恢复作文、处理建议和复习错题都不会上传正文。范文和配套建议也在本机运行，不会发给模型或写入你的作文列表和错题本。'
-    : 'Typing, switching or reopening essays, working through suggestions and practicing saved edits don’t upload your writing. The sample and its feedback run locally. They stay out of your essay and practice lists and never go to the model.'}</p>
+    ? '没有开启跨设备同步时，输入、切换或恢复作文、处理建议和复习错题都不会上传正文。范文和配套建议也在本机运行，不会发给模型或写入你的作文列表和错题本。'
+    : 'Unless you turn on sync across devices, typing, switching or reopening essays, working through suggestions and practicing saved edits don’t upload your writing. The sample and its feedback run locally. They stay out of your essay and practice lists and never go to the model.'}</p>
   <p>{zh
     ? '只有你点「批改这篇」时，我们才会把当前作文的全文、写作场景、英语水平和讲解语言，经我们运营的后端服务交给 OpenAI 处理。Swash 托管在 Cloudflare 上，这些内容会先经过 Cloudflare 的网络。每次免费批改只提交一次，不会自动重试。任何批改都不会附上其他作文或错题本。请避免提交敏感信息。'
     : 'We send your writing only when you select “Review this essay”. The full text of the current essay, writing context, English level and chosen explanation language go to OpenAI for processing, through a backend service we operate. Swash runs on Cloudflare, so these details pass through Cloudflare’s network first. Each free review is submitted once and isn’t retried automatically. No review ever includes other essays or your practice list. Please leave out sensitive information.'}</p>
@@ -79,8 +79,22 @@ const zh = lang === 'zh';
     ? '使用批改次数时，批改在服务器后台进行。长文会分成几段提交，没有成功的部分可能再试一次。为了让你离开页面后仍能取回结果，原文和批改结果会暂存在服务器，页面取回结果后删除，最多保留 1 小时。'
     : 'Reviews that use credits run in the background on our server. Longer essays are submitted in several parts, and a part that fails may be tried once more. So that you can leave the page and come back, your essay and the feedback are kept on the server until the page collects them, for one hour at most, and then deleted.'}</p>
   <p>{zh
-    ? '你可以在 Swash 的「账号」窗口里删除账号。邮箱、登录状态、剩余次数和使用记录会立即一起删除，浏览器里的作文不受影响。为了在故障后恢复服务，Cloudflare 会为数据库保留最多 30 天的历史版本，已删除的内容在这段时间后才会从中彻底消失。'
-    : 'You can delete your account from the “Account” window in Swash. This immediately removes your email address, sign-ins, remaining credits and usage records, and leaves the essays in your browser untouched. So that service can be restored after a failure, Cloudflare keeps a history of our databases for up to 30 days. Deleted content disappears from that history once the period has passed.'}</p>
+    ? '你可以在 Swash 的「账号」窗口里删除账号。邮箱、登录状态、剩余次数、使用记录和云端作文会立即一起删除，浏览器里的作文不受影响。为了在故障后恢复服务，Cloudflare 会为数据库保留最多 30 天的历史版本，已删除的内容在这段时间后才会从中彻底消失。'
+    : 'You can delete your account from the “Account” window in Swash. This immediately removes your email address, sign-ins, remaining credits, usage records and cloud copies of essays, and leaves the essays in your browser untouched. So that service can be restored after a failure, Cloudflare keeps a history of our databases for up to 30 days. Deleted content disappears from that history once the period has passed.'}</p>
+
+  <h2 id="sync">{zh ? 'Swash 跨设备同步' : 'Sync across devices in Swash'}</h2>
+  <p>{zh
+    ? '同步面向 Pro 账号，目前只有受邀测试者能用。它默认关闭，每个浏览器都要由你自己开启，开启前会告诉你将上传多少内容。没有开启时，作文只保存在浏览器里。'
+    : 'Sync is for Pro accounts and is currently available to invited testers only. It’s off by default. You turn it on in each browser yourself, after seeing how much will be uploaded. Until then, your essays stay in your browser.'}</p>
+  <p>{zh
+    ? '开启后，我们会在 Cloudflare 的数据库里保存你的作文、批改和错题，包括标题、正文、写作场景、英语水平、批改时的原文、建议和处理进度，以及错题的复习进度，用来让你的设备保持一致。这些内容在传输和存储时都会加密，但不是端到端加密，我们在技术上能够读取。我们只会为了排查故障或应你的要求提供帮助而查看，不会出售，也不会用来训练模型。'
+    : 'When sync is on, we store your essays, feedback and practice cards in a Cloudflare database so your devices stay in step. That includes titles, text, writing context, English level, the original text and suggestions of each saved review, your progress on them and your practice schedule. This content is encrypted in transit and at rest, but not end to end, so we are technically able to read it. We look at it only to fix a problem or when you ask us for help. We don’t sell it or use it to train models.'}</p>
+  <p>{zh
+    ? '删除一篇作文后，云端会再保留 30 天，你可以在「账号」里恢复，到期后删除。你也可以随时在「账号」里关闭某个浏览器的同步，或立即删除全部云端副本。Pro 结束后，云端副本保留 30 天，这段时间可以取回或导出，之后删除。数据库的历史版本在此之后最多再保留 30 天。'
+    : 'After you delete an essay, the cloud keeps it for 30 days so you can recover it under “Account”, then deletes it. There you can also turn sync off in a browser or delete the whole cloud copy at once. When Pro ends, the cloud copy stays for 30 days so you can retrieve or export it, and is then deleted. Our database history may hold it for up to 30 more days after that.'}</p>
+  <p>{zh
+    ? '「账号」里的「导出账号数据」会下载一份文件，包含你的邮箱、批改次数、使用记录和云端作文。'
+    : '“Export account data” under “Account” downloads a file with your email address, review credits, usage records and the essays in the cloud.'}</p>
 
   <h2 id="tidesnip">{zh ? 'Tidesnip 的 PDF 与摘录' : 'PDFs and snips in Tidesnip'}</h2>
   <p>{zh
@@ -126,8 +140,8 @@ const zh = lang === 'zh';
 
   <h2>{zh ? '跨境数据传输' : 'International data transfers'}</h2>
   <p>{zh
-    ? `${legalName} 是在美国成立的公司。当你访问本网站、打开 Swash 或 Tidesnip，或在 Swash 中提交在线批改时，相关访问信息、你主动提交的作文和批改设置，以及登录后的账号信息会传输至美国等地的服务器进行处理，包括我们的服务器、Cloudflare 网络以及 OpenAI 的服务。这些地区的数据保护法律可能与你所在地区不同。`
-    : `${legalName} is a US company. When you visit this site, open Swash or Tidesnip or submit a draft for online review in Swash, your request details, any essay text or review settings you send and, if you sign in, your account information may be transferred to and processed on servers in the United States and other locations, including our server, Cloudflare’s network and OpenAI’s services. Data protection laws in those places may differ from the laws where you live.`}</p>
+    ? `${legalName} 是在美国成立的公司。当你访问本网站、打开 Swash 或 Tidesnip，或在 Swash 中提交在线批改时，相关访问信息、你主动提交的作文和批改设置，以及登录后的账号信息和同步内容会传输至美国等地的服务器进行处理，包括我们的服务器、Cloudflare 网络以及 OpenAI 的服务。这些地区的数据保护法律可能与你所在地区不同。`
+    : `${legalName} is a US company. When you visit this site, open Swash or Tidesnip or submit a draft for online review in Swash, your request details, any essay text or review settings you send and, if you sign in, your account information and synced content may be transferred to and processed on servers in the United States and other locations, including our server, Cloudflare’s network and OpenAI’s services. Data protection laws in those places may differ from the laws where you live.`}</p>
 
   <h2>{zh ? '外部链接' : 'Links to other sites'}</h2>
   <p>{zh
