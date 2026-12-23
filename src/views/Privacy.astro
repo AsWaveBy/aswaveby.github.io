@@ -23,12 +23,12 @@ const zh = lang === 'zh';
     ? '输入、切换或恢复作文、处理建议和复习错题都不会上传正文。范文和配套建议也在本机运行，不会发给模型或写入你的作文列表和错题本。'
     : 'Typing, switching or reopening essays, working through suggestions and practicing saved edits don’t upload your writing. The sample and its feedback run locally. They stay out of your essay and practice lists and never go to the model.'}</p>
   <p>{zh
-    ? '只有你点「批改这篇」时，我们才会把当前作文的全文、写作场景、英语水平和讲解语言，经我们运营的后端服务交给 OpenAI 处理。Swash 托管在 Cloudflare 上，这些内容会先经过 Cloudflare 的网络。每次批改 Swash 只提交一次，不会自动重试，也不会附上其他作文或错题本。请避免提交敏感信息。'
-    : 'We send your writing only when you select “Review this essay”. The full text of the current essay, writing context, English level and chosen explanation language go to OpenAI for processing, through a backend service we operate. Swash runs on Cloudflare, so these details pass through Cloudflare’s network first. Swash submits each review once, doesn’t retry automatically and never includes other essays or your practice list. Please leave out sensitive information.'}</p>
+    ? '只有你点「批改这篇」时，我们才会把当前作文的全文、写作场景、英语水平和讲解语言，经我们运营的后端服务交给 OpenAI 处理。Swash 托管在 Cloudflare 上，这些内容会先经过 Cloudflare 的网络。每次免费批改只提交一次，不会自动重试。任何批改都不会附上其他作文或错题本。请避免提交敏感信息。'
+    : 'We send your writing only when you select “Review this essay”. The full text of the current essay, writing context, English level and chosen explanation language go to OpenAI for processing, through a backend service we operate. Swash runs on Cloudflare, so these details pass through Cloudflare’s network first. Each free review is submitted once and isn’t retried automatically. No review ever includes other essays or your practice list. Please leave out sensitive information.'}</p>
   {zh ? (
-    <p>该后端服务会记下每次调用的时间、所用模型和用量，用于计费和排查故障，这些记录不含作文正文和批改结果。调用出错时，错误记录可能留下出错时的少量返回内容，其中可能有部分批改结果，这类记录会定期删除。除此之外，我们不会把作文、批改结果或收藏的建议存入服务端数据库、应用日志或用量统计。OpenAI 按<a href="https://openai.com/policies/">自己的政策</a>处理收到的内容，包括保存多久、是否用于改进模型。</p>
+    <p>该后端服务会记下每次调用的时间、所用模型和用量，用于计费和排查故障，这些记录不含作文正文和批改结果。调用出错时，错误记录可能留下出错时的少量返回内容，其中可能有部分批改结果，这类记录会定期删除。除此之外，免费批改不会把作文、批改结果或收藏的建议存入服务端数据库、应用日志或用量统计。使用账号批改次数时会短暂保存，见<a href="#account">下文</a>。OpenAI 按<a href="https://openai.com/policies/">自己的政策</a>处理收到的内容，包括保存多久、是否用于改进模型。</p>
   ) : (
-    <p>Our backend service records the time, model and usage of each request for billing and troubleshooting. These records don’t include your essay or the feedback. If a request fails, the error record may keep a small part of what came back, possibly including part of the feedback, and is deleted periodically. Beyond that, we don’t store essays, feedback or saved suggestions in server databases, application logs or usage statistics. OpenAI handles what it receives under <a href="https://openai.com/policies/">its own policies</a>, including how long it keeps the content and whether it uses it to improve its models.</p>
+    <p>Our backend service records the time, model and usage of each request for billing and troubleshooting. These records don’t include your essay or the feedback. If a request fails, the error record may keep a small part of what came back, possibly including part of the feedback, and is deleted periodically. Beyond that, free reviews don’t store essays, feedback or saved suggestions in server databases, application logs or usage statistics. Reviews that use account credits are kept briefly, as described <a href="#account">below</a>. OpenAI handles what it receives under <a href="https://openai.com/policies/">its own policies</a>, including how long it keeps the content and whether it uses it to improve its models.</p>
   )}
   {zh ? (
     <p>如果你在本机运行 <a href={swash.source}>Swash 源码</a>，AI 批改所需的文字会发给你自己配置的模型。使用第三方服务时，适用该服务商的数据处理政策。</p>
@@ -64,6 +64,23 @@ const zh = lang === 'zh';
   <p>{zh
     ? '如果还要移除 Cookie 和语言偏好，可以在浏览器设置中清除 swash.aswaveby.com 的网站数据。这也会删除该浏览器里的学习数据，服务端已有的用量记录会保留。'
     : 'To remove the cookie and language preferences as well, clear site data for swash.aswaveby.com in your browser settings. This also removes local learning data. Existing server-side usage records remain in place.'}</p>
+
+  <h2 id="account">{zh ? 'Swash 账号与批改次数' : 'Swash accounts and review credits'}</h2>
+  <p>{zh
+    ? '账号目前只对受邀测试者开放，付费方案尚未开售。不登录也能使用免费批改，本节只适用于登录后的使用。'
+    : 'Accounts are currently open to invited testers only, and paid plans aren’t on sale yet. Free reviews work without an account. This section applies only when you sign in.'}</p>
+  <p>{zh
+    ? '登录时，我们保存你的邮箱地址，并通过 Cloudflare 向它发送 6 位验证码。验证码 10 分钟内有效。登录后，浏览器里会有一个登录 Cookie，最长 90 天，你可以随时退出当前设备或所有设备。数据库只保存验证码和登录凭证的哈希值，不保存原文。为防止滥用，我们统计每个邮箱和网络当天的登录尝试次数，IP 地址只以不可直接还原的代码参与统计。过期的验证码、登录和统计记录会定期清除。'
+    : 'When you sign in, we store your email address and send it a 6-digit code through Cloudflare. The code works for 10 minutes. After that, a sign-in cookie stays in your browser for up to 90 days, and you can sign out of this device or all devices at any time. Our database holds only hashes of codes and sign-in tokens, not the originals. To prevent abuse, we count each day’s sign-in attempts per address and per network, using a code that can’t be directly reversed in place of the IP address. Expired codes, sign-ins and counters are cleared regularly.'}</p>
+  <p>{zh
+    ? '账号还会记录批改次数的来源、数量和有效期，以及每次使用的时间、词数、结果状态和扣除的次数。这些记录不含作文和批改内容。'
+    : 'Your account also records where your review credits came from, how many there are and when they expire. For each review that uses them, it records the time, word count, outcome and credits used. These records don’t include your essay or the feedback.'}</p>
+  <p>{zh
+    ? '使用批改次数时，批改在服务器后台进行。长文会分成几段提交，没有成功的部分可能再试一次。为了让你离开页面后仍能取回结果，原文和批改结果会暂存在服务器，页面取回结果后删除，最多保留 1 小时。'
+    : 'Reviews that use credits run in the background on our server. Longer essays are submitted in several parts, and a part that fails may be tried once more. So that you can leave the page and come back, your essay and the feedback are kept on the server until the page collects them, for one hour at most, and then deleted.'}</p>
+  <p>{zh
+    ? '你可以在 Swash 的「账号」窗口里删除账号。邮箱、登录状态、剩余次数和使用记录会立即一起删除，浏览器里的作文不受影响。为了在故障后恢复服务，Cloudflare 会为数据库保留最多 30 天的历史版本，已删除的内容在这段时间后才会从中彻底消失。'
+    : 'You can delete your account from the “Account” window in Swash. This immediately removes your email address, sign-ins, remaining credits and usage records, and leaves the essays in your browser untouched. So that service can be restored after a failure, Cloudflare keeps a history of our databases for up to 30 days. Deleted content disappears from that history once the period has passed.'}</p>
 
   <h2 id="tidesnip">{zh ? 'Tidesnip 的 PDF 与摘录' : 'PDFs and snips in Tidesnip'}</h2>
   <p>{zh
@@ -109,8 +126,8 @@ const zh = lang === 'zh';
 
   <h2>{zh ? '跨境数据传输' : 'International data transfers'}</h2>
   <p>{zh
-    ? `${legalName} 是在美国成立的公司。当你访问本网站、打开 Swash 或 Tidesnip，或在 Swash 中提交在线批改时，相关访问信息以及你主动提交的作文和批改设置会传输至美国等地的服务器进行处理，包括我们的服务器、Cloudflare 网络以及 OpenAI 的服务。这些地区的数据保护法律可能与你所在地区不同。`
-    : `${legalName} is a US company. When you visit this site, open Swash or Tidesnip or submit a draft for online review in Swash, your request details and any essay text or review settings you send may be transferred to and processed on servers in the United States and other locations, including our server, Cloudflare’s network and OpenAI’s services. Data protection laws in those places may differ from the laws where you live.`}</p>
+    ? `${legalName} 是在美国成立的公司。当你访问本网站、打开 Swash 或 Tidesnip，或在 Swash 中提交在线批改时，相关访问信息、你主动提交的作文和批改设置，以及登录后的账号信息会传输至美国等地的服务器进行处理，包括我们的服务器、Cloudflare 网络以及 OpenAI 的服务。这些地区的数据保护法律可能与你所在地区不同。`
+    : `${legalName} is a US company. When you visit this site, open Swash or Tidesnip or submit a draft for online review in Swash, your request details, any essay text or review settings you send and, if you sign in, your account information may be transferred to and processed on servers in the United States and other locations, including our server, Cloudflare’s network and OpenAI’s services. Data protection laws in those places may differ from the laws where you live.`}</p>
 
   <h2>{zh ? '外部链接' : 'Links to other sites'}</h2>
   <p>{zh
