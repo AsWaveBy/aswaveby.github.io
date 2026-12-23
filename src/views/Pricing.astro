@@ -113,8 +113,8 @@ const plans = [
       </Fold>
       <Fold id="refunds" title={zh ? '买了觉得不合适，能退吗？' : 'Can I get my money back if it isn’t for me?'}>
         <p>{zh
-          ? <>能。付款或续费后 {refundDays} 天内可以全额退款，已付的税款也一起退，不用说明理由。发邮件申请后，我会在 2 个工作日内回复。退款完成后，对应的 Pro 权益或批改次数会停用。<a href={href('refund', lang)}>查看退款政策</a>。</>
-          : <>Yes. Within {refundDays} days of a purchase or renewal you can get a full refund, including any tax you paid, and you don’t have to give a reason. Email me and I’ll reply within 2 business days. Once the refund goes through, the Pro features or pack reviews it covered stop working. <a href={href('refund', lang)}>Read the refund policy</a>.</>}</p>
+          ? <>能。付款或续费后 {refundDays} 天内可以全额退款，已付的税款也一起退，不用说明理由。发邮件申请后，我会在 2 个工作日内回复。我提交退款后，对应的 Pro 权益或批改次数会立即停用。<a href={href('refund', lang)}>查看退款政策</a>。</>
+          : <>Yes. Within {refundDays} days of a purchase or renewal you can get a full refund, including any tax you paid, and you don’t have to give a reason. Email me and I’ll reply within 2 business days. Once I submit the refund, the Pro features or pack reviews it covers stop working. <a href={href('refund', lang)}>Read the refund policy</a>.</>}</p>
       </Fold>
       <Fold id="free-tier" title={zh ? '免费版以后会取消吗？' : 'Will the free plan go away later?'}>
         <p>{zh ? '我打算一直留着。额度以后可能会调整，有变动我会写在这一页。' : 'I plan to keep it. If the allowance changes, I’ll update this page.'}</p>
