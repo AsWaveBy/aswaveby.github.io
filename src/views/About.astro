@@ -1,4 +1,5 @@
 ---
+import { onSale } from '../pricing.mjs';
 import { email, founder, founderName, handle, href, legalName, studio, swash, tidesnip } from '../site.mjs';
 const { lang } = Astro.props;
 const zh = lang === 'zh';
@@ -30,6 +31,9 @@ const zh = lang === 'zh';
     <div><dt>{zh ? '创始人' : 'Founder'}</dt><dd>{founderName}{zh ? '（' : ' ('}<a href={founder}>{handle}</a>{zh ? '）' : ')'}</dd></div>
     <div><dt>{zh ? '成立' : 'Formed'}</dt><dd>{zh ? '2026 年，美国密苏里州' : '2026, Missouri, USA'}</dd></div>
     <div><dt>{zh ? '业务' : 'Business'}</dt><dd>{zh ? '面向学生和英语写作者的软件，也包括在美国留学的人' : 'Software for students and people who write in English, including international students in the US'}</dd></div>
+    <div><dt>{zh ? '产品状态' : 'Status'}</dt><dd>{onSale
+      ? (zh ? 'Swash 和 Tidesnip 免费开放，Swash 另有付费方案' : 'Swash and Tidesnip are free to use. Swash also has paid plans')
+      : (zh ? 'Swash 和 Tidesnip 现在免费开放，Swash Pro 和批改包尚未开售' : 'Swash and Tidesnip are open and free to use. Swash Pro and the Review Pack aren’t on sale yet')}</dd></div>
     <div><dt>{zh ? '联系' : 'Contact'}</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>
   </dl>
 </article>

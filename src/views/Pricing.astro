@@ -13,16 +13,16 @@ const plans = [
     name: zh ? '免费版' : 'Free', price: free.price, unit: '',
     tagline: zh ? '改一篇短文，看看合不合用' : 'For a short piece, or to see if it suits you',
     items: zh
-      ? [`每天批改 ${free.reviewsPerDay} 篇`, `每篇最多 ${free.words} 词`, '中文或英文讲解', '错题本，隔几天复习', '不用注册，存在浏览器里']
-      : [`${free.reviewsPerDay} review a day`, `Up to ${free.words} words`, 'Explanations in Chinese or English', 'Practice list with spaced reviews', 'No sign-up, saved in your browser'],
+      ? [`每天批改 ${free.reviewsPerDay} 篇`, `每篇最多 ${free.words} 词，5 处建议`, '中文或英文讲解', '错题本，隔几天复习', '不用注册，存在浏览器里']
+      : [`${free.reviewsPerDay} review a day`, `Up to ${free.words} words and 5 suggestions each`, 'Explanations in Chinese or English', 'Practice list with spaced reviews', 'No sign-up, saved in your browser'],
     action: zh ? '免费试用' : 'Try it free', url: swash[lang].beta,
   },
   {
     name: 'Swash Pro', price: pro.price, unit: zh ? '/月' : '/month', featured: true,
     tagline: zh ? '经常写长文，要反复改几稿' : 'For longer writing you revise more than once',
     items: zh
-      ? [`每月 ${pro.reviews} 次批改`, `每篇最多 ${pro.words} 词`, '除了语法，还看结构和语气', '草稿和错题本多设备同步', '随时取消']
-      : [`${pro.reviews} reviews a month`, `Up to ${pro.words} words`, 'Feedback on structure and tone too', 'Drafts and practice synced across devices', 'Cancel any time'],
+      ? [`每月 ${pro.reviews} 次批改`, `每篇最多 ${pro.words} 词`, '建议更多，还看结构和语气', '草稿和错题本多设备同步', '随时取消']
+      : [`${pro.reviews} reviews a month`, `Up to ${pro.words} words`, 'More suggestions, plus structure and tone', 'Drafts and practice synced across devices', 'Cancel any time'],
     action: checkout.pro ? (zh ? '订阅 Pro' : 'Get Pro') : (zh ? '开售时通知我' : 'Notify me'),
     url: checkout.pro || mail(zh ? '开售时通知我：Swash Pro' : 'Notify me: Swash Pro'),
   },
@@ -40,7 +40,7 @@ const plans = [
 <article class="pricing">
   <header class="wrap pricing-intro">
     <h1>{zh ? '先免费用，够用就不用付' : 'Start free. Pay only if you need more.'}</h1>
-    <p class="lede">{zh ? 'Swash 的三种用法，价格以美元计。' : 'Three ways to use Swash. Prices in US dollars.'}</p>
+    <p class="lede">{zh ? 'Swash 的三种用法。价格以美元计，结账时可能另加税费。' : 'Three ways to use Swash. Prices are in US dollars, and tax may be added at checkout.'}</p>
   </header>
 
   <div class="wrap plan-grid">
@@ -57,8 +57,8 @@ const plans = [
     ))}
   </div>
   {!onSale && <p class="wrap plan-note">{zh
-    ? 'Pro 和批改包还没开放购买。上面写的功能全部做好之后，我才会开始收款。'
-    : 'Pro and the Review Pack can’t be bought yet. I’ll open checkout once everything listed above works.'}</p>}
+    ? 'Pro 和批改包还没开售，现在只有免费版可用。上面写的功能全部做好之后，我才会开始收款。'
+    : 'Pro and the Review Pack aren’t on sale yet. Only the free plan is available now. I’ll open checkout once everything listed above works.'}</p>}
 
   <aside class="wrap callout">
     <p>{zh
@@ -72,13 +72,24 @@ const plans = [
     <div class="folds">
       <Fold id="allowance" title={zh ? '次数怎么算？' : 'How are reviews counted?'}>
         <p>{zh
-          ? `批改成功才算一次。${pro.single} 词以内算 1 次，超过 ${pro.single} 词算 2 次，单篇最多 ${pro.words} 词。Pro 的次数每月重新计算，不累积到下个月。`
-          : `Only successful reviews count. A piece of up to ${pro.single} words uses one review, and a longer one, up to ${pro.words} words, uses two. Pro reviews reset each month and don’t roll over.`}</p>
+          ? `批改成功才扣次数，失败不扣。${pro.single} 词以内算 1 次，超过算 2 次，单篇最多 ${pro.words} 词。`
+          : `Only successful reviews count. Failed ones don’t. A piece of up to ${pro.single} words uses one review, and a longer one, up to ${pro.words} words, uses two.`}</p>
+        <p>{zh
+          ? `Pro 的次数在每个计费周期开始时重置，不累积。批改包从购买日起 ${pack.months} 个月内有效，取消 Pro 也能继续用。两样都有时，先用 Pro 当期的次数，再用最早到期的批改包。`
+          : `Pro reviews reset at the start of each billing period and don’t roll over. A Review Pack lasts ${pack.months} months from the day you buy it, even if you cancel Pro. If you have both, your Pro reviews are used first, then the pack that expires soonest.`}</p>
       </Fold>
       <Fold id="payment-tax" title={zh ? '怎么付款？要另外交税吗？' : 'How do payment and tax work?'}>
         <p>{zh
-          ? `付款由${seller}处理，它会出现在你的收据上，并代收适用的销售税或增值税。结账页会先显示总价，再让你确认。我看不到你的卡号。`
-          : `Payment is handled by ${seller}, which appears on your receipt and collects any sales tax or VAT that applies. You’ll see the total before you confirm. I never see your card number.`}</p>
+          ? `标价是美元，可能不含税。按你所在的地区，结账时可能另加销售税或增值税，确认付款前会显示最终总额。如果用其他货币付款，汇率和金额以结账页为准。`
+          : `Prices are in US dollars and may not include tax. Depending on where you are, sales tax or VAT may be added at checkout, and you’ll see the final total before you confirm. If you pay in another currency, the rate and amount shown at checkout apply.`}</p>
+        <p>{zh
+          ? `付款由${seller}处理，它会出现在你的收据上，并代收这些税款。我看不到你的卡号。`
+          : `Payment is handled by ${seller}, which appears on your receipt and collects that tax. I never see your card number.`}</p>
+      </Fold>
+      <Fold id="account" title={zh ? '需要注册账号吗？' : 'Do I need an account?'}>
+        <p>{zh
+          ? `免费版和 Tidesnip 不用。Pro 和批改包${onSale ? '要' : '开售后会需要'}用邮箱登录，这样才能记录次数，Pro 还要靠它同步草稿。`
+          : `Not for the free plan or Tidesnip. Pro and the Review Pack ${onSale ? 'need' : 'will need'} an email sign-in to keep track of your reviews and, with Pro, to sync your drafts.`}</p>
       </Fold>
       <Fold id="cancel" title={zh ? '怎么取消订阅？' : 'How do I cancel?'}>
         <p>{zh
