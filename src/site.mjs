@@ -1,7 +1,7 @@
 import { free, pack, pro, refundDays, reviewModel } from './pricing.mjs';
 
 export const origin = 'https://aswaveby.com';
-export const legalName = 'ASWAVEBY LLC';
+export const legalName = 'Aswaveby LLC';
 export const email = 'hello@aswaveby.com';
 export const studio = 'https://github.com/AsWaveBy';
 export const founder = 'https://github.com/Hixz12-ASW';
@@ -124,10 +124,10 @@ export const pages = {
   pricing: page('pricing/', '2026-12-24',
     ['Pricing', 'Pricing · Swash Free, Pro and Review Pack · Aswaveby', `One free Swash review a day, up to ${free.words} words. For papers of up to ${pro.words} words, Swash Pro is ${pro.price} a month with ${pro.reviews} reviews, and the Review Pack is ${pack.price} once with ${pack.reviews}. Tidesnip is free.`],
     ['价格', '价格 · Swash 免费版、Pro 与批改包 · Aswaveby', `Swash 每天免费批改 ${free.reviewsPerDay} 篇，${free.words} 词以内。要改最多 ${pro.words} 词的长文，Pro 每月 ${pro.price}，含 ${pro.reviews} 次；批改包一次付 ${pack.price}，含 ${pack.reviews} 次。Tidesnip 免费开源。`]),
-  about: page('about/', '2026-12-23',
+  about: page('about/', '2026-12-24',
     ['About', `About ${legalName} and founder ${founderName} · Aswaveby`, `I’m ${founderName} (${handle}), a chemistry student learning to code. Aswaveby is my one-person software studio, operated by ${legalName}, a Missouri company formed in 2026.`],
     ['关于', `关于 ${legalName} 与创始人 ${founderName} · Aswaveby`, `我是 ${founderName}（${handle}），化学专业的学生，也在学写代码。Aswaveby 是我一个人的软件工作室，由 2026 年在美国密苏里州成立的 ${legalName} 运营。`]),
-  contact: page('contact/', '2026-12-23',
+  contact: page('contact/', '2026-12-24',
     ['Contact', `Contact ${legalName} · Aswaveby`, `Email ${email} about Swash, Tidesnip, orders, partnerships or privacy. I usually reply within 24 hours, and within 2 business days for orders and refunds.`],
     ['联系', `联系 ${legalName} · Aswaveby`, `Swash、Tidesnip、订单、合作或隐私方面的问题，都可以发邮件到 ${email}。一般问题通常 24 小时内回复，订单和退款申请 2 个工作日内回复。`]),
   privacy: page('privacy/', '2026-12-24',
