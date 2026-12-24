@@ -5,7 +5,7 @@ const { lang } = Astro.props;
 const zh = lang === 'zh';
 // Everything that depends on onSale switches automatically once checkout opens; update the effective date above the text then.
 const seller = merchant || (zh ? '我们的销售商（merchant of record）' : 'our merchant of record');
-const paddlePrivacyUrl = ''; // 待确认：填入确认后的 Paddle 隐私政策官方 URL
+const paddlePrivacyUrl = 'https://www.paddle.com/legal/privacy';
 ---
 <article class="reading">
   <h1>{zh ? '隐私政策' : 'Privacy Policy'}</h1>
@@ -98,8 +98,8 @@ const paddlePrivacyUrl = ''; // 待确认：填入确认后的 Paddle 隐私政�
     ? '付费方案上线后，付款将由 Paddle 作为销售记录商户（merchant of record）处理。届时 Paddle 是交易的销售方，发票（或收据）以及账单描述上都会显示 Paddle 的名称。'
     : 'Once paid plans launch, payments will be processed by Paddle as our merchant of record. Paddle will be the seller for those purchases, and Paddle’s name will appear on invoices or receipts and on billing statements.'}</p>
   <p>{zh
-    ? <>结账付款时，Paddle 会收集处理订单所需的信息，包括邮箱地址、账单所在国家或地区以及付款方式信息；我们不接触、也不存储完整卡号。Paddle 按其自身的隐私政策处理所收集的信息（{paddlePrivacyUrl ? <a href={paddlePrivacyUrl}>Paddle 隐私政策</a> : '[Paddle 隐私政策链接占位，待确认]'}）。</>
-    : <>At checkout, Paddle will collect the information needed to process your order, including your email address, billing country or region, and payment method details. We do not access or store your full card number. Paddle handles the information it collects under its own privacy policy ({paddlePrivacyUrl ? <a href={paddlePrivacyUrl}>Paddle’s Privacy Policy</a> : '[Paddle privacy policy link placeholder — to be confirmed]'}).</>}</p>
+    ? <>结账付款时，Paddle 会收集处理订单所需的信息，包括邮箱地址、账单所在国家或地区以及付款方式信息；我们不接触、也不存储完整卡号。Paddle 按<a href={paddlePrivacyUrl}>其隐私政策</a>处理所收集的信息。</>
+    : <>At checkout, Paddle will collect the information needed to process your order, including your email address, billing country or region, and payment method details. We do not access or store your full card number. Paddle handles the information it collects under <a href={paddlePrivacyUrl}>its own privacy policy</a>.</>}</p>
   <p>{zh
     ? '我们从 Paddle 接收的信息仅限开通和维护对应权益所需：订单与订阅状态、购买的方案、退款与取消状态，以及用于关联 Swash 账号的邮箱地址。'
     : 'The information we receive from Paddle will be limited to what is needed to activate and maintain your access: order and subscription status, the plan purchased, refund and cancellation status, and the email address used to link the purchase to your Swash account.'}</p>

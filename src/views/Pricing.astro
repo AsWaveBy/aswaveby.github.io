@@ -1,7 +1,7 @@
 ---
 import Fold from '../components/Fold.astro';
 import { email, href, swash, tidesnip } from '../site.mjs';
-import { checkout, free, merchant, onSale, pack, pro, refundDays, reviewModel } from '../pricing.mjs';
+import { checkout, free, merchant, onSale, pack, packOnSale, pro, proOnSale, refundDays, reviewModel } from '../pricing.mjs';
 
 const { lang } = Astro.props;
 const zh = lang === 'zh';
@@ -12,7 +12,7 @@ const notOpen = zh ? '尚未开售' : 'Not open yet';
 const notify = zh ? '开售时通知我' : 'Notify me';
 
 // Before checkout opens, the free plan is the main action and no paid plan is recommended.
-// Once both checkout links are set, onSale moves the highlight to Swash Pro by itself.
+// Each paid card opens independently via proOnSale and packOnSale.
 const plans = [
   {
     name: zh ? '免费版' : 'Free', price: free.price, unit: '',
@@ -26,21 +26,21 @@ const plans = [
     name: 'Swash Pro', price: pro.price, unit: zh ? '/月' : '/month',
     tagline: zh ? '经常写长文、要反复打磨几稿？选这个' : 'Writing longer papers you revise a few times? Go with Pro',
     items: zh
-      ? [`每月 ${pro.reviews} 次批改`, `单篇最多 ${pro.words} 词`, '分段逐句精查 + 全篇结构、衔接与语气总评', '后台批改，中途可以离开页面', '草稿和错题本多设备云同步', '随时取消']
-      : [`${pro.reviews} reviews a month`, `Up to ${pro.words} words each`, 'Section-by-section checks + notes on structure, flow and tone', 'Runs in the background, so you can leave the page', 'Cloud sync across devices for drafts and practice', 'Cancel any time'],
-    paid: true, featured: onSale, primary: onSale,
-    action: onSale ? (zh ? '订阅 Pro' : 'Get Pro') : notify,
-    url: onSale ? checkout.pro : mail(zh ? '开售时通知我：Swash Pro' : 'Notify me: Swash Pro'),
+      ? [`每月 ${pro.reviews} 次批改，失败不扣`, `单篇最多 ${pro.words} 词（${pro.single} 词内扣 1 次，${pro.doubleFrom}–${pro.words} 词扣 2 次）`, '分段逐句精查 + 全篇结构、衔接与语气总评', '后台批改，中途可以离开页面', '草稿和错题本多设备云同步', '随时取消']
+      : [`${pro.reviews} reviews a month, failed ones don’t count`, `Up to ${pro.words} words (1 review up to ${pro.single}; 2 for ${pro.doubleFrom}–${pro.words})`, 'Section-by-section checks + notes on structure, flow and tone', 'Runs in the background, so you can leave the page', 'Cloud sync across devices for drafts and practice', 'Cancel any time'],
+    paid: true, open: proOnSale, featured: proOnSale, primary: proOnSale,
+    action: proOnSale ? (zh ? '订阅 Pro' : 'Get Pro') : notify,
+    url: proOnSale ? checkout.pro : mail(zh ? '开售时通知我：Swash Pro' : 'Notify me: Swash Pro'),
   },
   {
     name: zh ? '批改包' : 'Review Pack', price: pack.price, unit: zh ? '一次付清' : 'one time',
     tagline: zh ? '临时急用？没问题！一次付清，不绑月费' : 'In a crunch? No problem! Pay once, no subscription',
     items: zh
-      ? [`${pack.reviews} 次批改`, `单篇最多 ${pro.words} 词`, '批改深度与 Pro 一致（不含多设备同步）', `${pack.months} 个月内有效`, '不自动续费']
-      : [`${pack.reviews} reviews`, `Up to ${pro.words} words each`, 'Same review depth as Pro (no sync across devices)', `Valid for ${pack.months} months`, 'Never renews'],
-    paid: true,
-    action: onSale ? (zh ? '购买批改包' : 'Buy the pack') : notify,
-    url: onSale ? checkout.pack : mail(zh ? '开售时通知我：批改包' : 'Notify me: Review Pack'),
+      ? [`${pack.reviews} 次批改，失败不扣`, `单篇最多 ${pro.words} 词（${pro.single} 词内扣 1 次，${pro.doubleFrom}–${pro.words} 词扣 2 次）`, '批改深度与 Pro 一致（不含多设备同步）', `${pack.months} 个月内有效`, '不自动续费']
+      : [`${pack.reviews} reviews, failed ones don’t count`, `Up to ${pro.words} words (1 review up to ${pro.single}; 2 for ${pro.doubleFrom}–${pro.words})`, 'Same review depth as Pro (no sync across devices)', `Valid for ${pack.months} months`, 'Never renews'],
+    paid: true, open: packOnSale, featured: !proOnSale && packOnSale, primary: !proOnSale && packOnSale,
+    action: packOnSale ? (zh ? '购买批改包' : 'Buy the pack') : notify,
+    url: packOnSale ? checkout.pack : mail(zh ? '开售时通知我：批改包' : 'Notify me: Review Pack'),
   },
 ];
 ---
@@ -55,7 +55,7 @@ const plans = [
   <div class="wrap plan-grid">
     {plans.map(plan => (
       <section class:list={['plan-card', { featured: plan.featured }]} aria-label={plan.name}>
-        <h2>{plan.name}{plan.featured && <span class="tag">{zh ? '推荐' : 'Recommended'}</span>}{plan.paid && !onSale && <span class="tag">{notOpen}</span>}</h2>
+        <h2>{plan.name}{plan.featured && <span class="tag">{zh ? '推荐' : 'Recommended'}</span>}{plan.paid && !plan.open && <span class="tag">{notOpen}</span>}</h2>
         <p class="plan-price"><strong>{plan.price}</strong> {plan.unit}</p>
         <p class="plan-model"><span>{zh ? '批改模型' : 'Review model'}</span> <strong>{reviewModel}</strong></p>
         <p class="plan-for">{plan.tagline}</p>
@@ -66,9 +66,13 @@ const plans = [
       </section>
     ))}
   </div>
-  {!onSale && <p class="wrap plan-note">{zh
-    ? 'Pro 和批改包还没开售，现在能用的只有免费版。上面列的功能已经做好，正在内部测试，等付款也测好了才会开始收款。'
-    : 'Pro and the Review Pack aren’t on sale yet, so only the free plan is available now. Everything listed above is built and in private testing. I’ll open checkout once payments are tested too.'}</p>}
+  {(!proOnSale || !packOnSale) && <p class="wrap plan-note">{!onSale
+    ? (zh
+      ? 'Pro 和批改包还没开售，现在能用的只有免费版。上面列的功能都已经做好，等销售商的结账通道审核完成后开放购买。'
+      : 'Pro and the Review Pack aren’t on sale yet, so only the free plan is available now. Everything listed above is built, and checkout will open once merchant verification is complete.')
+    : (!packOnSale
+      ? (zh ? '批改包暂未开放购买，目前可以先订阅 Swash Pro 或使用免费版。' : 'The Review Pack isn’t open for purchase yet. Swash Pro and the free plan are available now.')
+      : (zh ? 'Swash Pro 暂未开放订阅，目前可以先购买批改包或使用免费版。' : 'Swash Pro isn’t open for subscription yet. The Review Pack and the free plan are available now.'))}</p>}
 
   <aside class="wrap callout">
     <p>{zh
@@ -113,8 +117,8 @@ const plans = [
       </Fold>
       <Fold id="refunds" title={zh ? '买了觉得不合适，能退吗？' : 'Can I get my money back if it isn’t for me?'}>
         <p>{zh
-          ? <>能。付款或续费后 {refundDays} 天内可以全额退款，已付的税款也一起退，不用说明理由。发邮件申请后，我会在 2 个工作日内回复。我提交退款后，对应的 Pro 权益或批改次数会立即停用。<a href={href('refund', lang)}>查看退款政策</a>。</>
-          : <>Yes. Within {refundDays} days of a purchase or renewal you can get a full refund, including any tax you paid, and you don’t have to give a reason. Email me and I’ll reply within 2 business days. Once I submit the refund, the Pro features or pack reviews it covers stop working. <a href={href('refund', lang)}>Read the refund policy</a>.</>}</p>
+          ? <>能。付款或续费后 {refundDays} 天内可以全额退款，已付的税款也一起退，不用说明理由。可以通过收据里的订单链接自助申请，或者发邮件给我（2 个工作日内回复）。退款提交或处理后，对应的 Pro 权益或批改次数会立即停用。<a href={href('refund', lang)}>查看退款政策</a>。</>
+          : <>Yes. Within {refundDays} days of a purchase or renewal you can get a full refund, including any tax you paid, and you don’t have to give a reason. You can request it from the order link in your receipt or by emailing me (I’ll reply within 2 business days). Once a refund is submitted or processed, the Pro features or pack reviews it covers stop working. <a href={href('refund', lang)}>Read the refund policy</a>.</>}</p>
       </Fold>
       <Fold id="free-tier" title={zh ? '免费版以后会取消吗？' : 'Will the free plan go away later?'}>
         <p>{zh ? '我打算一直留着。额度以后可能会调整，有变动我会写在这一页。' : 'I plan to keep it. If the allowance changes, I’ll update this page.'}</p>

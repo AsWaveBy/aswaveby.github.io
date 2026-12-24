@@ -121,7 +121,7 @@ export const pages = {
   tidesnip: page('projects/tidesnip/', '2026-12-23',
     ['Tidesnip', 'Tidesnip · Join snips from several PDFs into one image · Aswaveby', 'Box what you need in several PDFs and copy it as one long image with file names and page numbers. Click a card to return to its page. Free, open source, and your files stay on your computer.'],
     ['Tidesnip', 'Tidesnip 跨 PDF 摘录拼图 · 带文件名和页码 · Aswaveby', '在几份 PDF 里框出要用的内容，拼成一张带文件名和页码的长图。点一下卡片，就能跳回原页。免费开源，文件不离开你的电脑。']),
-  pricing: page('pricing/', '2026-12-23',
+  pricing: page('pricing/', '2026-12-24',
     ['Pricing', 'Pricing · Swash Free, Pro and Review Pack · Aswaveby', `One free Swash review a day, up to ${free.words} words. For papers of up to ${pro.words} words, Swash Pro is ${pro.price} a month with ${pro.reviews} reviews, and the Review Pack is ${pack.price} once with ${pack.reviews}. Tidesnip is free.`],
     ['价格', '价格 · Swash 免费版、Pro 与批改包 · Aswaveby', `Swash 每天免费批改 ${free.reviewsPerDay} 篇，${free.words} 词以内。要改最多 ${pro.words} 词的长文，Pro 每月 ${pro.price}，含 ${pro.reviews} 次；批改包一次付 ${pack.price}，含 ${pack.reviews} 次。Tidesnip 免费开源。`]),
   about: page('about/', '2026-12-23',
@@ -136,7 +136,7 @@ export const pages = {
   terms: page('terms/', '2026-12-24',
     ['Terms of Service', 'Terms of Service · Aswaveby, Swash and Tidesnip', `The terms for using Swash and Tidesnip from ${legalName}, including review limits, paid plans, AI feedback and open-source licenses.`],
     ['使用条款', '使用条款 · Aswaveby、Swash 与 Tidesnip', `使用 Swash 和 Tidesnip 的条款，由 ${legalName} 提供，包括批改限额、付费方案、AI 建议的使用和开源许可。`]),
-  refund: page('refund/', '2026-12-23',
+  refund: page('refund/', '2026-12-24',
     ['Refund Policy', 'Refund Policy · Aswaveby', `Swash Pro and the Review Pack come with a full refund within ${refundDays} days, tax included. How to ask, how long it takes and how to cancel a subscription.`],
     ['退款政策', '退款政策 · Aswaveby', `Swash Pro 和批改包付款后 ${refundDays} 天内可以全额退款，含已付税款。这里写明怎么申请、多久到账，以及怎么取消订阅。`]),
 };

@@ -1,8 +1,8 @@
 ---
-// One collapsed question. Links to its id open it (see the script in Layout).
-const { id, title } = Astro.props;
+// One question card (collapsed by default unless `open` is true). Links to its id open it (see the script in Layout).
+const { id, title, open = false } = Astro.props;
 ---
-<details id={id}>
+<details id={id} open={open}>
   <summary>{title}</summary>
   <div class="fold-body"><slot /></div>
 </details>
