@@ -35,8 +35,8 @@ const seller = merchant || (zh ? '第三方销售商（merchant of record）' : 
     <p>AI can miss mistakes or misunderstand what you meant. Compare each suggestion with your draft before deciding whether to accept it. Before submitting, read <a href={href('privacy', lang) + '#swash'}>how Swash handles drafts and reviews</a>.</p>
   )}
   <p>{zh
-    ? '请只提交你自己写的草稿（或你有权使用的文字），并遵守所在学校、课程或机构的学术诚信规定。Swash 只对已有的文稿给出修改建议和讲解，不提供代写或考试评分。请勿提交违法、侵权或他人的保密内容，也不要用自动化脚本批量调用或绕过批改限额。'
-    : 'Submit only your own writing or text you have the right to use, and follow your school’s or institution’s academic integrity rules. Swash suggests and explains edits on an existing draft. It doesn’t write essays for you or score exams. Don’t submit unlawful, infringing or confidential third-party content, and don’t use automated scripts to call the service or bypass usage limits.'}</p>
+    ? '请只提交你自己写的草稿（或你有权使用的文字），并遵守所在学校、课程或机构的学术诚信规定。Swash 只对已有的文稿给出修改建议和讲解，不代写，也不提供备考课程、试题、评分或成绩预测。请勿提交违法、侵权或他人的保密内容，也不要用自动化脚本批量调用或绕过批改限额。'
+    : 'Submit only your own writing or text you have the right to use, and follow your school’s or institution’s academic integrity rules. Swash suggests and explains edits on an existing draft. It doesn’t write essays for you, and it doesn’t offer test-prep courses, exam questions, scores or score predictions. Don’t submit unlawful, infringing or confidential third-party content, and don’t use automated scripts to call the service or bypass usage limits.'}</p>
 
   <h2 id="tidesnip">{zh ? '使用 Tidesnip' : 'Using Tidesnip'}</h2>
   {zh ? (
@@ -84,10 +84,6 @@ const seller = merchant || (zh ? '第三方销售商（merchant of record）' : 
   <p>{zh
     ? 'Swash 的截图和录屏展示了它对虚构范文的修改建议，Tidesnip 的截图和录屏使用虚构的示例讲义。第三方素材的权利仍归各自权利人所有。转载或改编本站内容时，请遵守相应的许可条件，必要时先向我们或相关权利人取得授权。'
     : 'Swash screenshots and recordings show feedback on a fictional essay, and those of Tidesnip use fictional sample handouts. Any third-party materials remain the property of their respective rights holders. If you republish or adapt content from this site, follow the applicable license and ask us or the relevant rights holder for permission when required.'}</p>
-
-  <p>{zh
-    ? `IELTS（雅思）是其权利人的注册商标，大学英语四级（CET-4）和六级（CET-6）由中国相关主管部门组织实施。Swash 和 ${legalName} 与 IELTS 及其权利人、四六级考试主管部门没有任何关联或合作关系，也未获其授权、认可或背书。Swash 中的上述场景预设仅用于调整批改风格和预期篇幅，不提供备考课程、官方试题、官方评分或成绩预测。`
-    : `IELTS is a registered trademark of its respective owners. CET-4 and CET-6 are administered by the relevant authorities in China. Swash and ${legalName} are not affiliated with, authorized or endorsed by, or connected to IELTS, its owners, or the CET examination authorities. In Swash, these context presets only adjust feedback style and expected length; Swash does not provide test-prep courses, official questions, official scores or score predictions.`}</p>
 
   <h2>{zh ? '开源许可' : 'Open-source licenses'}</h2>
   {zh ? (
