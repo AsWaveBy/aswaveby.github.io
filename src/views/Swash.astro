@@ -67,13 +67,13 @@ const points = zh ? [reviewModel, '语法纠错 + 地道润色', '中英文讲�
           ? '可以，两个分开设置，比如界面用英文，讲解看中文。改了设置，从下一次批改开始生效，以前的反馈还是原来的语言。'
           : 'Yes. You set them separately, for example an English interface with Chinese explanations. A new setting applies from your next review, and saved feedback keeps its language.'}</p>
       </Fold>
-      <Fold title={zh ? '有哪些写作场景？' : 'Which writing settings are there?'}>
+      <Fold id="settings" title={zh ? '有哪些写作场景？' : 'Which writing settings are there?'}>
         <p>{zh
-          ? '通用、学术、商务邮件、日常交流，以及四级（CET-4）、六级（CET-6）和雅思（IELTS）写作。选不同的场景，批改的侧重点会不一样。'
-          : 'General, academic, business email and everyday English, plus CET-4, CET-6 and IELTS writing. The setting changes what the review focuses on.'}</p>
+          ? '通用、学术、商务邮件、日常交流，以及四级（CET-4）、六级（CET-6）和雅思（IELTS）写作。Swash 只批改你自己写的草稿，不代写，也不提供试题。'
+          : 'General, academic, business email and everyday English, plus CET-4, CET-6 and IELTS writing. Swash only reviews drafts you wrote yourself. It doesn’t write essays or supply exam questions.'}</p>
         <p>{zh
-          ? 'Swash 只批改你自己写的草稿，不代写，不提供试题，也不打分或预测成绩。CET-4、CET-6、IELTS 等名称归各自权利人所有。Swash 是独立的写作工具，和任何考试机构都没有关联，也没有获得它们的认可。'
-          : 'Swash only reviews drafts you wrote yourself. It doesn’t write essays, supply exam questions, give scores or predict results. CET-4, CET-6 and IELTS are names of their respective owners. Swash is an independent writing tool and isn’t affiliated with or endorsed by any exam body.'}</p>
+          ? `IELTS 是其权利人的注册商标，大学英语四级（CET-4）和六级（CET-6）由中国相关主管部门组织实施。Swash 和 ${legalName} 与 IELTS 及其权利人、四六级考试主管部门没有任何关联或合作关系，也未获其认可或背书。这些场景预设仅用于调整批改风格和预期篇幅，Swash 不提供官方评分或成绩预测。`
+          : `IELTS is a registered trademark of its respective owners. CET-4 and CET-6 are administered by the relevant authorities in China. Swash and ${legalName} are not affiliated with, endorsed by, or connected to IELTS, its owners, or the CET examination authorities. These context presets only adjust feedback style and expected length; Swash does not provide official scores or score predictions.`}</p>
       </Fold>
       <Fold title={zh ? 'Swash 会代写吗？' : 'Does Swash write for me?'}>
         <p>{zh

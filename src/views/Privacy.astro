@@ -3,15 +3,14 @@ import { email, founderName, handle, href, legalName, swash, tidesnip } from '..
 import { merchant, onSale } from '../pricing.mjs';
 const { lang } = Astro.props;
 const zh = lang === 'zh';
-// Everything that depends on onSale is a draft. It appears by itself once checkout opens, so before that:
-// update the effective date above the text.
+// Everything that depends on onSale switches automatically once checkout opens; update the effective date above the text then.
 const seller = merchant || (zh ? '我们的销售商（merchant of record）' : 'our merchant of record');
-const recordYears = 3; // Swash deletes them by itself after this long.
+const paddlePrivacyUrl = ''; // 待确认：填入确认后的 Paddle 隐私政策官方 URL
 ---
 <article class="reading">
   <h1>{zh ? '隐私政策' : 'Privacy Policy'}</h1>
   <p class="effective">
-    <time datetime="2026-12-23">{zh ? '2026 年 12 月 23 日生效' : 'Effective December 23, 2026'}</time>
+    <time datetime="2026-12-24">{zh ? '2026 年 12 月 24 日生效' : 'Effective December 24, 2026'}</time>
   </p>
   <p>{zh
     ? `本政策中的「我们」指 ${legalName}，一家由 ${founderName}（${handle}）创办的美国密苏里州有限责任公司。我们运营官网 aswaveby.com、Swash（swash.aswaveby.com）和 Tidesnip（tidesnip.aswaveby.com）。官网本身不接收作文或文件。`
@@ -86,21 +85,29 @@ const recordYears = 3; // Swash deletes them by itself after this long.
     ? '使用批改次数时，批改在服务器后台进行。长文会分成几段提交，没有成功的部分可能再试一次。为了让你离开页面后还能取回结果，原文和批改结果会暂存在服务器上。页面取回结果或批改失败后就会删除，最多保留 1 小时。'
     : 'Reviews that use credits run in the background on our server. Longer essays are submitted in several parts, and a part that fails may be tried once more. So that you can leave the page and come back, your essay and the feedback are kept on the server for a short time. They’re deleted once the page collects them or the review fails, and after one hour at most.'}</p>
   {zh ? (
-    <p>账号信息和使用记录会保留到你删除账号为止。你可以在 Swash 的「账号」窗口里自行删除，也可以用注册邮箱发邮件到 <a href={`mailto:${email}`}>{email}</a> 申请。邮箱、登录状态、剩余次数、使用记录和云端作文会立即一起删除，无法恢复，浏览器里的作文不受影响。为了在故障后恢复服务，Cloudflare 会为数据库保留最多 30 天的历史版本。已删除的内容可能还留在这些历史版本里，过了这段时间才会彻底清除。上面提到的暂存原文和批改结果也一样。{onSale && <>付款记录会另外保留，见<a href="#payments">下文</a>。</>}</p>
+    <p>账号信息和使用记录会保留到你删除账号为止。你可以在 Swash 的「账号」窗口里自行删除，也可以用注册邮箱发邮件到 <a href={`mailto:${email}`}>{email}</a> 申请。邮箱、登录状态、剩余次数、使用记录和云端作文会立即一起删除，无法恢复，浏览器里的作文不受影响。为了在故障后恢复服务，Cloudflare 会为数据库保留最多 30 天的历史版本。已删除的内容可能还留在这些历史版本里，过了这段时间才会彻底清除。上面提到的暂存原文和批改结果也一样。</p>
   ) : (
-    <p>We keep your account details and usage records until you delete your account. You can do that yourself in the “Account” window in Swash, or ask us by writing to <a href={`mailto:${email}`}>{email}</a> from the address you signed up with. Your email address, sign-ins, remaining credits, usage records and cloud copies of essays are then removed at once and can’t be recovered. The essays in your browser aren’t affected. So that service can be restored after a failure, Cloudflare keeps a history of our databases for up to 30 days. Deleted content may stay in that history until the period has passed, and is then gone for good. The same goes for the essays and feedback held briefly for reviews, as described above.{onSale && <> Payment records are kept separately, as described <a href="#payments">below</a>.</>}</p>
+    <p>We keep your account details and usage records until you delete your account. You can do that yourself in the “Account” window in Swash, or ask us by writing to <a href={`mailto:${email}`}>{email}</a> from the address you signed up with. Your email address, sign-ins, remaining credits, usage records and cloud copies of essays are then removed at once and can’t be recovered. The essays in your browser aren’t affected. So that service can be restored after a failure, Cloudflare keeps a history of our databases for up to 30 days. Deleted content may stay in that history until the period has passed, and is then gone for good. The same goes for the essays and feedback held briefly for reviews, as described above.</p>
   )}
 
-  {onSale && <h2 id="payments">{zh ? '付款与订阅' : 'Payments and subscriptions'}</h2>}
-  {onSale && <p>{zh
-    ? `付款由${seller}处理。结账页面由它提供，你填写的邮箱、姓名、国家或地区、邮编、税号和卡号等信息直接交给它，我们不会收到完整卡号。只有在你点了购买或打开付款链接时，Swash 才会从它的服务器加载结账程序。它会收到你的 IP 地址和浏览器信息，也可能使用 Cookie。它按自己的隐私政策处理和保存这些信息。`
-    : `Payments are handled by ${seller}, which also provides the checkout page. The details you enter there, such as your email address, name, country, postal code, tax number and card number, go straight to it. We never receive your full card number. Swash loads the checkout from its servers only when you choose to buy or open a payment link. It then receives your IP address and browser details and may use cookies. It handles and keeps this information under its own privacy policy.`}</p>}
-  {onSale && <p>{zh
-    ? '下单时，我们会把你的登录邮箱和一个随机生成的账号编号交给它。邮箱用来预填结账页，你可以改成别的。付款、续费、取消、退款或拒付时，它会通知我们。我们会保存订单号、订阅编号、客户编号、商品、金额、税额、手续费、币种、状态和时间，用来开通权益、处理退款和对账。次数只发给下单时登录的账号，和付款邮箱无关。发生拒付时，我们会在账号上做标记。在它的后台，我们还能看到付款人的邮箱、姓名、国家或地区和卡号后四位，只在处理订单和退款时查看。'
-    : 'When you place an order, we give it your sign-in email address and a random account number. The address fills in the checkout page for you, and you can change it there. It tells us when a payment, renewal, cancellation, refund or chargeback happens. We store the order, subscription and customer numbers, the product, amount, tax, fee, currency, status and time, and use them to give you access, handle refunds and keep our accounts. Reviews go to the account that placed the order, whatever email address was used to pay. If there is a chargeback, we mark the account. In its dashboard we can also see the payer’s email address, name, country and last four card digits. We look at them only to handle orders and refunds.'}</p>}
-  {onSale && <p>{zh
-    ? `删除账号前，要先取消还在续费的订阅。删除账号后，付款记录会继续保留，里面没有你的邮箱、作文和批改内容，但其中的编号仍能在销售商的后台对应到付款人。我们保留这些记录 ${recordYears} 年，用来记账、报税和处理争议，之后删除。`
-    : `Cancel any subscription that still renews before you delete your account. After that, the payment records stay. They don’t contain your email address, essays or feedback, but the numbers in them can still be matched to the payer in the seller’s dashboard. We keep these records for ${recordYears} years for bookkeeping, taxes and disputes, and then delete them.`}</p>}
+  <h2 id="payments">{zh ? '付款与销售记录商户' : 'Payments and merchant of record'}</h2>
+  {!onSale && <p>{zh
+    ? 'Swash 的付费方案（Swash Pro 和批改包）目前尚未开售，现阶段没有通过 Paddle 产生任何交易。本节所述安排在付费方案正式上线后生效。'
+    : 'Swash’s paid plans (Swash Pro and the Review Pack) are not on sale yet, and no transactions have taken place through Paddle. The arrangements below take effect once paid plans launch.'}</p>}
+  <p>{zh
+    ? '付费方案上线后，付款将由 Paddle 作为销售记录商户（merchant of record）处理。届时 Paddle 是交易的销售方，发票（或收据）以及账单描述上都会显示 Paddle 的名称。'
+    : 'Once paid plans launch, payments will be processed by Paddle as our merchant of record. Paddle will be the seller for those purchases, and Paddle’s name will appear on invoices or receipts and on billing statements.'}</p>
+  <p>{zh
+    ? <>结账付款时，Paddle 会收集处理订单所需的信息，包括邮箱地址、账单所在国家或地区以及付款方式信息；我们不接触、也不存储完整卡号。Paddle 按其自身的隐私政策处理所收集的信息（{paddlePrivacyUrl ? <a href={paddlePrivacyUrl}>Paddle 隐私政策</a> : '[Paddle 隐私政策链接占位，待确认]'}）。</>
+    : <>At checkout, Paddle will collect the information needed to process your order, including your email address, billing country or region, and payment method details. We do not access or store your full card number. Paddle handles the information it collects under its own privacy policy ({paddlePrivacyUrl ? <a href={paddlePrivacyUrl}>Paddle’s Privacy Policy</a> : '[Paddle privacy policy link placeholder — to be confirmed]'}).</>}</p>
+  <p>{zh
+    ? '我们从 Paddle 接收的信息仅限开通和维护对应权益所需：订单与订阅状态、购买的方案、退款与取消状态，以及用于关联 Swash 账号的邮箱地址。'
+    : 'The information we receive from Paddle will be limited to what is needed to activate and maintain your access: order and subscription status, the plan purchased, refund and cancellation status, and the email address used to link the purchase to your Swash account.'}</p>
+  {zh ? (
+    <p>付费方案上线后，取消订阅或申请退款可通过 Paddle 的买家门户办理，也可以发邮件联系 <a href={`mailto:${email}`}>{email}</a>。取消订阅后不再自动续费，当期已付权益可用到计费周期结束；退款提交或完成后，对应的付费权益或剩余批改次数即失效停用（若退款未成功则恢复），详见<a href={href('refund', lang)}>退款政策</a>。</p>
+  ) : (
+    <p>Once paid plans launch, you will be able to cancel a subscription or request a refund through Paddle’s buyer portal or by contacting <a href={`mailto:${email}`}>{email}</a>. Canceling a subscription stops future renewals while keeping access until the end of the current billing period. Once a refund is submitted or completed, the corresponding paid access or remaining pack reviews stop working (and are restored if the refund does not go through), as described in our <a href={href('refund', lang)}>Refund Policy</a>.</p>
+  )}
 
   <h2 id="sync">{zh ? 'Swash 跨设备同步' : 'Sync across devices in Swash'}</h2>
   <p>{zh
