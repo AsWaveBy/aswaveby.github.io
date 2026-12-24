@@ -15,11 +15,11 @@ function swashLinks(lang) {
     beta: `${url}?lang=${lang}`, example: `${url}?example=1&lang=${lang}`,
     image: `/assets/swash/review${suffix}.png?v=20261214-bilingual`,
     clip: {
-      src: `/assets/swash/demo-review${suffix}.gif`, still: `/assets/swash/demo-review${suffix}.png`, width: 1160, height: 884,
-      phone: { src: `/assets/swash/demo-mobile${suffix}.gif`, still: `/assets/swash/demo-mobile${suffix}.png`, width: 390, height: 810 },
+      src: `/assets/swash/demo-review${suffix}.webp?v=20261224`, still: `/assets/swash/demo-review${suffix}.png?v=20261224`, width: 1160, height: 884,
+      phone: { src: `/assets/swash/demo-mobile${suffix}.webp?v=20261224`, still: `/assets/swash/demo-mobile${suffix}.png?v=20261224`, width: 390, height: 810 },
     },
-    practice: { src: `/assets/swash/demo-practice${suffix}.gif`, still: `/assets/swash/demo-practice${suffix}.png`, width: 590, height: 570 },
-    card: `/assets/home-hero-swash-${lang}.webp?v=20261215`,
+    practice: { src: `/assets/swash/demo-practice${suffix}.webp?v=20261224`, still: `/assets/swash/demo-practice${suffix}.png?v=20261224`, width: 590, height: 570 },
+    card: `/assets/home-hero-swash-${lang}.webp?v=20261224`,
   };
 }
 
@@ -67,13 +67,13 @@ export const swash = {
 // The beta reads ?lang= once, remembers it and returns the address to /.
 function tidesnipLinks(lang) {
   const en = lang === 'en';
-  const version = en ? '20261215-bilingual' : '20261215';
+  const version = '20261224';
   return {
     beta: `https://tidesnip.aswaveby.com/?lang=${lang}`,
-    clip: { src: `/assets/tidesnip/demo${en ? '-en' : ''}.gif`, still: `/assets/tidesnip/workspace${en ? '-en' : ''}.png?v=${version}`, width: 1060, height: 596 },
-    card: `/assets/home-hero-tidesnip-${lang}.webp?v=20261215`,
+    clip: { src: `/assets/tidesnip/demo${en ? '-en' : ''}.webp?v=${version}`, still: `/assets/tidesnip/workspace${en ? '-en' : ''}.png?v=${version}`, width: 1280, height: 720 },
+    card: `/assets/home-hero-tidesnip-${lang}.webp?v=20261224`,
     workspace: { src: `/assets/tidesnip/workspace${en ? '-en' : ''}.png?v=${version}`, width: 1280, height: 768 },
-    result: { src: `/assets/tidesnip/result${en ? '-en' : ''}.png?v=${version}`, width: en ? 1397 : 2088, height: en ? 892 : 1109 },
+    result: { src: `/assets/tidesnip/result${en ? '-en' : ''}.png?v=${version}`, width: 1397, height: 892 },
   };
 }
 
@@ -109,16 +109,16 @@ function page(path, lastmod, en, zh) {
 
 // Update the date of a page pair only when its content changes.
 export const pages = {
-  home: page('', '2026-12-23',
+  home: page('', '2026-12-24',
     ['Home', 'Swash for English writing, Tidesnip for PDFs · Aswaveby', `Swash marks up your English draft with ${reviewModel}, explains the grammar and lets you practice your mistakes. Tidesnip joins snips from several PDFs and takes you back to the page. Both are free to try without signing up.`],
     ['首页', 'Swash 英文批改与 Tidesnip PDF 摘录 · Aswaveby', `Swash 用 ${reviewModel} 逐句批注英文，讲清语法，错句还能反复练。Tidesnip 从几份 PDF 里框选拼成长图，点一下就跳回原页。免注册，打开就能试。`]),
-  projects: page('projects/', '2026-12-23',
+  projects: page('projects/', '2026-12-24',
     ['Projects', 'Projects · Swash and Tidesnip · Aswaveby', 'The tools I’ve built so far, all open source under the MIT License: Swash for English writing and Tidesnip for snipping PDFs.'],
     ['项目', '项目 · Swash 与 Tidesnip · Aswaveby', '我目前做好的工具，都按 MIT 许可开源：批改英文写作的 Swash，摘录和拼接 PDF 的 Tidesnip。']),
   swash: page('projects/swash/', '2026-12-24',
     ['Swash', `Swash · English writing feedback with ${reviewModel} · Aswaveby`, `Swash uses ${reviewModel} to find grammar mistakes and suggest smoother phrasing, explained in Chinese or English. Practice your mistakes again after 10 minutes, 1, 3 and 7 days. One free review a day, up to ${free.words} words.`],
     ['Swash', `Swash 英文批改 · 接入 ${reviewModel} · Aswaveby`, `Swash 用 ${reviewModel} 找语法错误、给更地道的说法，中文英文讲解任选。错句收进错题本，隔 10 分钟、1 天、3 天、7 天重练。每天免费批改 ${free.reviewsPerDay} 篇，${free.words} 词以内。`]),
-  tidesnip: page('projects/tidesnip/', '2026-12-23',
+  tidesnip: page('projects/tidesnip/', '2026-12-24',
     ['Tidesnip', 'Tidesnip · Join snips from several PDFs into one image · Aswaveby', 'Box what you need in several PDFs and copy it as one long image with file names and page numbers. Click a card to return to its page. Free, open source, and your files stay on your computer.'],
     ['Tidesnip', 'Tidesnip 跨 PDF 摘录拼图 · 带文件名和页码 · Aswaveby', '在几份 PDF 里框出要用的内容，拼成一张带文件名和页码的长图。点一下卡片，就能跳回原页。免费开源，文件不离开你的电脑。']),
   pricing: page('pricing/', '2026-12-24',

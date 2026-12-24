@@ -483,6 +483,11 @@ html:lang(zh) body { line-height: 28px; }
 }
 .lang-toggle.preferred { background: var(--tint); border-color: var(--link); }
 
+/* The bar reaches past the text column, so the logo and language link line up with the page below. */
+@media (min-width: 768px) {
+  .nav { width: calc(min(100% - 2 * var(--gutter), 1200px) + 42px); padding-inline: 20px; }
+  .nav-logo { margin-left: -6px; }
+}
 .menu { display: none; }
 .menu[aria-expanded="true"] .open-icon, .menu[aria-expanded="false"] .close-icon { display: none; }
 
@@ -1488,6 +1493,7 @@ html:lang(zh) body { line-height: 28px; }
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
+  line-height: 1;
 }
 .pdf i { height: 4px; border-radius: 3px; background: #E3ECF5; }
 .pdf .short { width: 60%; }

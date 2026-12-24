@@ -17,11 +17,11 @@ const points = zh ? [reviewModel, '语法纠错 + 地道润色', '中英文讲�
     <div>
       <p class="product-name">{swash.name}</p>
       <h1>{zh
-        ? <>用 <span class="model">{reviewModel}</span> <wbr />逐句批注<wbr />你的英文草稿</>
-        : <><span class="model">{reviewModel}</span> marks up your English draft, sentence by sentence</>}</h1>
+        ? <>以学习为导向<wbr />批注你的作文</>
+        : 'Writing feedback built for learning'}</h1>
       <p class="lede">{zh
-        ? '讲清每处修改背后的语法规则，中文和英文习惯不同的地方也会点出来。'
-        : 'See the grammar rule behind each edit, and where Chinese and English do things differently.'}</p>
+        ? '标出问题——改对语法——理顺行文。中文和英文习惯不同的地方也会点出来。'
+        : 'Spot the problem, fix the grammar, smooth the flow. Swash also points out where Chinese and English do things differently.'}</p>
       <ul class="tags" aria-label={zh ? '重点' : 'Highlights'}>{points.map(point => <li class="tag">{point}</li>)}</ul>
       <div class="hero-actions">
         <a class="btn btn-primary" href={copy.beta}>{copy.try}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
